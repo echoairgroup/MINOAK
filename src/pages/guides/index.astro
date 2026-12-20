@@ -6,7 +6,7 @@ const guides = [
   { title: 'Writing a clearer page title and description', category: 'Web publishing · 3 min read', desc: 'Simple ways to make search snippets more descriptive and useful.', href: '/guides/page-metadata/' },
 ];
 ---
-<SiteLayout title="Guides" description="Practical guides to image formats, file privacy and web publishing, written to help you use Minoak tools well.">
+<SiteLayout title="Free guides to images, PDFs and web publishing" description="Practical guides to image formats, browser-based PDF processing, page titles and meta descriptions. Clear advice for everyday online tasks.">
   <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Guides</span></div><div class="eyebrow" style="margin-top:19px">Notes and know-how</div><h1>A little context goes a long way.</h1><p>Short, practical guides that explain the choices behind everyday digital work.</p></div></section>
   <section class="section"><div class="container"><div class="guide-cards">{guides.map((guide) => <a class="guide-card" href={guide.href}><small>{guide.category}</small><h3>{guide.title}</h3><p>{guide.desc}</p></a>)}</div></div></section>
 </SiteLayout>
