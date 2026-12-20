@@ -132,11 +132,11 @@ test('text counters handle empty text and Unicode characters', () => {
     readingMinutes: 0,
   });
 
-  const stats = getTextStatistics('Hi 👋 world\n\nAgain!');
+  const stats = getTextStatistics('Hi 👋 world.\n\nAgain!');
   assert.equal(stats.words, 4);
-  assert.equal(stats.characters, countCharacters('Hi 👋 world\n\nAgain!'));
-  assert.equal(stats.characters, 18);
-  assert.equal(stats.noSpaces, 14);
+  assert.equal(stats.characters, countCharacters('Hi 👋 world.\n\nAgain!'));
+  assert.equal(stats.characters, 19);
+  assert.equal(stats.noSpaces, 15);
   assert.equal(stats.sentences, 2);
   assert.equal(stats.lines, 3);
   assert.equal(stats.paragraphs, 2);
