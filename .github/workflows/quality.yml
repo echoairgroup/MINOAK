@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Astro checks and production build
+    name: Tests, Astro checks and production build
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -29,6 +29,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Test browser tool logic
+        run: npm test
 
       - name: Check and build the website
         run: npm run build
