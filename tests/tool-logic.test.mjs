@@ -14,6 +14,7 @@ import {
   parseMetaPreviewAddress,
   validatePdfSelection,
   validateQrRequest,
+  transformText,
 } from '../src/lib/tool-logic.ts';
 
 test('image resizing fits both limits without changing the aspect ratio', () => {
@@ -170,4 +171,12 @@ test('meta tag output escapes user-controlled HTML and quotes', () => {
   const tags = buildMetaTags('</title><script>alert(1)</script>', 'A "quote" & a <tag>');
   assert.ok(!tags.includes('<script>'));
   assert.ok(tags.includes('&lt;script&gt;'));
+});
+
+test('text transformations preserve order and remove exact duplicate lines', () => {
+  assert.equal(transformText('  hello   world  \n\n second line ', 'trim'), 'hello world\nsecond line');
+  assert.equal(transformText('one\ntwo\none\nTwo', 'lines'), 'one\ntwo\nTwo');
+  assert.equal(transformText('Hello WORLD', 'lower'), 'hello world');
+  assert.equal(transformText('Hello world', 'upper'), 'HELLO WORLD');
+  assert.equal(transformText('hello WORLD\nsecond LINE', 'title'), 'Hello World\nSecond Line');
 });
