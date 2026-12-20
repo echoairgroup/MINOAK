@@ -12,10 +12,10 @@ const {
   description = 'A considered collection of practical browser tools. No installation, no account required for the basics.',
   canonical = Astro.url.pathname,
 } = Astro.props;
-const fullTitle = title.includes('Minoak') ? title : `${title} — Minoak`;
+const fullTitle = title.includes('Minoak') ? title : title + ' — Minoak';
 const basePath = import.meta.env.BASE_URL;
-const canonicalPath = `${basePath}${canonical.replace(/^\\/+/, '')}`;
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://minoak-73d16.web.app').toString();
+const canonicalPath = basePath + canonical.replace(/^\/+/, '');
+const canonicalUrl = new URL(canonicalPath, Astro.site || 'https://minoak-73d16.web.app').toString();
 ---
 <!doctype html>
 <html lang="en">
