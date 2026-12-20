@@ -9,7 +9,11 @@ export default defineConfig({
     ? 'https://minoak-73d16.web.app'
     : 'https://echoairgroup.github.io',
   base: isFirebaseBuild ? '/' : '/MINOAK',
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    // Firebase is the canonical public site. The GitHub Pages copy is a noindex fallback.
+    ...(isFirebaseBuild ? [sitemap()] : []),
+  ],
   output: 'static',
   build: {
     format: 'directory',
