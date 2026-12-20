@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   canonical?: string;
+  indexable?: boolean;
 }
 
 const {
   title = 'Minoak — Small tools. Properly made.',
   description = 'Free online tools for images, PDFs, QR codes, colours and text. Practical browser utilities with no account required for the basics.',
   canonical = Astro.url.pathname,
+  indexable = true,
 } = Astro.props;
 
 const fullTitle = title.toLowerCase().includes('minoak') ? title : title + ' | Minoak';
@@ -22,7 +24,7 @@ const routePath = canonical
   .replace(/^\/+/, '');
 const canonicalUrl = new URL(routePath, `${primaryOrigin}/`).toString();
 const isPrimarySite = Astro.site?.hostname === 'minoak-73d16.web.app';
-const robotsContent = isPrimarySite ? 'index,follow,max-image-preview:large' : 'noindex,follow';
+const robotsContent = isPrimarySite && indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow';
 const isHomepage = routePath === '';
 
 const pageStructuredData = {
