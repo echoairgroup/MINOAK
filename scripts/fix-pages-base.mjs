@@ -42,7 +42,9 @@ const origin = TARGET === 'firebase'
 const sitemapPath = TARGET === 'firebase'
   ? '/sitemap-index.xml'
   : BASE_PATH + '/sitemap-index.xml';
-const robots = 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + sitemapPath + '\n';
+const robots = TARGET === 'firebase'
+  ? 'User-agent: *\\nAllow: /\\n\\nSitemap: ' + origin + sitemapPath + '\\n'
+  : 'User-agent: *\\nAllow: /\\n';
 
 await writeFile(join(DIST, 'robots.txt'), robots, 'utf8');
 console.log('Static output prepared for ' + TARGET + '.');
