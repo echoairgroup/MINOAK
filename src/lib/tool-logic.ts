@@ -41,6 +41,8 @@ export interface TextStatistics {
   readingMinutes: number;
 }
 
+export type TextTransform = 'upper' | 'lower' | 'title' | 'trim' | 'lines';
+
 function readOptionalDimension(value: string, label: string): number | null {
   if (!value.trim()) return null;
 
@@ -221,6 +223,27 @@ export function getTextStatistics(value: string): TextStatistics {
     paragraphs,
     readingMinutes: words ? Math.max(1, Math.ceil(words / 225)) : 0,
   };
+}
+
+export function transformText(value: string, mode: TextTransform): string {
+  switch (mode) {
+    case 'upper':
+      return value.toLocaleUpperCase();
+    case 'lower':
+      return value.toLocaleLowerCase();
+    case 'title':
+      return value.toLocaleLowerCase().replace(/(^|\s)(\p{L})/gu, (_match, space: string, letter: string) =>
+        space + letter.toLocaleUpperCase(),
+      );
+    case 'trim':
+      return value
+        .split(/\r\n|\r|\n/u)
+        .map((line) => line.trim().replace(/\s+/gu, ' '))
+        .filter(Boolean)
+        .join('\n');
+    case 'lines':
+      return [...new Set(value.split(/\r\n|\r|\n/u)].join('\n');
+  }
 }
 
 export interface MetaPreviewAddress {
