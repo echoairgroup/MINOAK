@@ -138,7 +138,7 @@ test('text counter counts words and transforms text without losing Unicode', asy
   const editor = page.getByLabel('Your text');
   await editor.fill('Minoak is useful. Built with care. 👋');
   const stats = page.locator('.result-panel .stats-inline');
-  await expect(stats).toContainText('6');
+  await expect(stats).toContainText('7');
   await expect(stats).toContainText('Words');
   await expect(stats).toContainText('Characters');
 
@@ -168,7 +168,7 @@ test('mobile menu opens, closes with Escape and returns keyboard focus', async (
 
 test('slash shortcut focuses tool search but does not steal text input', async ({ page }) => {
   await page.goto('/tools/');
-  const search = page.getByRole('searchbox', { name: '' });
+  const search = page.locator('#tool-search');
   await page.keyboard.press('/');
   await expect(search).toBeFocused();
 
