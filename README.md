@@ -8,8 +8,7 @@ A static-first collection of practical browser tools. The first release is inten
 
 - Astro (static pages and SEO-friendly routes)
 - React islands for interactive tools
-- TypeScript
-- CSS design system owned by the project
+- TypeScript and a project-owned CSS design system
 - `pdf-lib` for local PDF merging
 - `qrcode` for local QR generation
 - Canvas APIs for local image processing
@@ -30,19 +29,21 @@ npm run build
 npm run preview
 ```
 
-Build output: `dist/`.
+Build output: `dist/`. The build runs Astro diagnostics, generates the static site and applies the GitHub Pages project path to internal links.
 
-## Firebase Hosting (free Spark plan)
+## Free GitHub Pages deployment
 
-The project is configured for static Firebase Hosting. It does not use App Hosting, Cloud Functions, Cloud Run, a database or any paid Google Cloud product. Use the no-cost Spark plan and do not attach a Cloud Billing account. Google states that the Spark plan requires no payment method; Firebase Hosting currently includes up to 10 GB stored content and 10 GB/month data transfer. If a Spark project reaches its Hosting limit, deployment or serving can be suspended rather than silently switching to paid usage. Check the current limits before launch.
+- Public repository: `echoairgroup/MINOAK`
+- Public site URL: https://echoairgroup.github.io/MINOAK/
+- Static output: `dist/`
+- Deployment: GitHub Actions
+- Required paid services, billing account, bank account or card: none
 
-1. Create a Firebase project on the Spark plan and choose a unique Project ID.
-2. If the ID is not `minoak-tools`, update the site URL in `astro.config.mjs`, `src/layouts/SiteLayout.astro` and `public/robots.txt` to `https://YOUR_PROJECT_ID.web.app`.
-3. Install the Firebase CLI: `npm install -g firebase-tools`.
-4. Run `firebase login`, then `npm install` and `npm run build`.
-5. Deploy with `firebase deploy --only hosting --project YOUR_PROJECT_ID`.
+In repository settings, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow at `.github/workflows/deploy.yml` installs dependencies, runs the Astro build and deploys `dist/` on pushes to `main`.
 
-The initial version does not require environment variables, a database, a paid API or a payment provider. Do not select the Blaze plan or link a billing account for this initial static release.
+Astro uses `base: '/MINOAK'`. A post-build path fixer ensures navigation, favicon and canonical links work under the repository path.
+
+No custom domain, Firebase project, billing profile or paid API is required for the static first release. GitHub Pages and Actions have platform limits; monitor usage and do not enable paid services.
 
 ## Current tools
 
@@ -59,16 +60,12 @@ The initial version does not require environment variables, a database, a paid A
 - No file upload backend for tools that can run locally.
 - No third-party font, icon or analytics request in the initial build.
 - No fake ratings, usage numbers, testimonials or payment buttons.
-- Pricing, account features, analytics and monetization will be added only after the free tool experience is validated and the required account ownership/payment arrangements are ready.
+- Pricing, accounts and monetization will be added only after the free tools are validated and the required account/payment arrangements are ready.
 
 ## Source and reuse
 
-The repository is intended to be public for transparency. No open-source licence is included in this initial release; public visibility alone does not grant permission to reuse the MINOAK name, branding or source code. Add a licence only after deciding how the code may be reused.
-
-## Deployment
-
-This project is configured for static Firebase Hosting with `dist` as the public directory. The configured `minoak-tools.web.app` address is a proposed Firebase project hostname, not a created or reserved project.
+The repository is public for transparency. No open-source licence is included in this initial release; public visibility alone does not grant permission to reuse the MINOAK name, branding or source code.
 
 ## Brand note
 
-MINOAK is a working brand name selected after a preliminary web search. This is not a legal trademark clearance. A separate creative/handcraft use of the name surfaced in the search; do not file or invest in the brand without a proper EUIPO/BOIP/WIPO review.
+MINOAK is a working brand name, not a confirmed trademark clearance. Review official trademark registers and domain availability before investing in the name.

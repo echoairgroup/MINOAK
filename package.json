@@ -1,11 +1,11 @@
 {
   "name": "minoak",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts/fix-pages-base.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

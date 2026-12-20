@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://minoak-tools.web.app/sitemap-index.xml
+
+Sitemap: https://echoairgroup.github.io/MINOAK/sitemap-index.xml

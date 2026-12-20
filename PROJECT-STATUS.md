@@ -1,6 +1,6 @@
-# Project status — MINOAK 0.1.0
+# Project status — MINOAK 0.1.1
 
-## Built in this source release
+## Included
 
 - Editorial brand direction, custom wordmark and SVG favicon.
 - Responsive homepage, primary navigation, mobile navigation and footer.
@@ -8,10 +8,12 @@
 - Six interactive browser tools: image compressor, PDF merger, QR generator, colour palette, meta preview and text counter.
 - Three original help articles.
 - About, privacy, terms and not-found pages.
-- Static SEO metadata, sitemap integration and robots.txt.
-- Firebase Hosting configuration for a static `dist` deployment.
+- Static SEO metadata and sitemap integration.
+- GitHub Pages project-site configuration using Astro's `base: '/MINOAK'`.
+- Post-build correction for root-relative internal links and canonical hostnames.
+- Automated Astro build and GitHub Pages deployment workflow.
 
-## Intentionally not active yet
+## Not active yet
 
 - No user accounts or database.
 - No advertising scripts or consent manager.
@@ -19,26 +21,16 @@
 - No paid APIs or file-processing server.
 - No analytics or tracking scripts.
 
-These are deliberate first-release boundaries. Paid features should only be added after the free tools have been tested with real users and the legal/payment setup is ready.
+## Deployment diagnosis
 
-## Checks completed in the workspace
+The failing Pages run was using GitHub's built-in Jekyll builder on an Astro repository. Jekyll tried to parse `.astro` source files as YAML front matter and failed. A custom GitHub Actions workflow now builds Astro and publishes the generated `dist/` directory.
 
-- JSON parsing for project and Firebase configuration.
-- TypeScript/JSX syntax transpilation for all six React tool components.
-- CSS parsing.
-- Astro/HTML named-tag balance check.
-- Local Astro import checks.
-- Internal page-link checks.
+One repository setting remains: **Settings → Pages → Build and deployment → Source → GitHub Actions**. This changes Pages from the automatic Jekyll branch build to the custom Astro workflow.
 
-## Checks not yet completed
+## Verification still required
 
-A complete `astro check`, dependency installation, production build and browser runtime test have not been completed. The npm registry was unreachable from this workspace, so the project dependencies could not be installed. Run `npm install`, `npm run check` and `npm run build` in a network-enabled development environment before deployment.
+- The next GitHub Actions run must confirm `npm install`, `astro check` and `astro build` pass.
+- A live deployment must be checked on desktop and mobile.
+- Browser runtime tests for file processing and internal navigation remain required.
 
-## External setup still required
-
-- Create a new public GitHub repository and push this source.
-- Create a Firebase project on the Spark plan without linking Cloud Billing.
-- Replace the proposed `minoak-tools.web.app` URL if a different Firebase Project ID is selected.
-- Deploy the built `dist` directory and test the live site.
-- Review the working brand name in official trademark registers before investing in it.
-- Complete legal operator and support details before public commercial use.
+A local dependency installation was not possible in the work environment because external package-registry DNS was unavailable. The GitHub-hosted workflow will perform the real build.

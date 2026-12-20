@@ -1,50 +1,43 @@
-# First public deployment
+# Deploy MINOAK to GitHub Pages for free
 
-## 1. Create the public GitHub repository
+## 1. Repository
 
-Create a new **public** repository named `minoak` at https://github.com/new. Do not pre-create a README, licence or `.gitignore` because those files are already in this project.
+The public repository is https://github.com/echoairgroup/MINOAK.
 
-From this project folder, run:
+The project uses Astro and builds a static website into `dist/`. Do not use the branch/Jekyll publishing method: it tries to parse `.astro` source files as Jekyll/YAML and causes the error previously seen in Actions.
 
-```bash
-git init -b main
-git add .
-git commit -m "Initial MINOAK website"
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/minoak.git
-git push -u origin main
-```
+## 2. Select GitHub Actions as the Pages source
 
-Replace `YOUR_GITHUB_USERNAME` with the account that owns the new public repository.
+1. Open the MINOAK repository on GitHub.
+2. Select **Settings**.
+3. Open **Pages** in the sidebar.
+4. Under **Build and deployment → Source**, select **GitHub Actions**.
 
-## 2. Create Firebase Hosting on the Spark plan
+This one-time setting switches Pages away from the automatic Jekyll build. The workflow at `.github/workflows/deploy.yml` then builds and deploys Astro.
 
-1. Open https://console.firebase.google.com/ and create a Firebase project.
-2. Keep the project on the **Spark (no-cost)** plan. Do not attach a Cloud Billing account and do not select Blaze.
-3. Choose a unique Project ID. Firebase provides `PROJECT_ID.web.app` and `PROJECT_ID.firebaseapp.com` hostnames.
-4. If the ID is not `minoak-tools`, replace `https://minoak-tools.web.app` with `https://YOUR_PROJECT_ID.web.app` in `astro.config.mjs`, `src/layouts/SiteLayout.astro` and `public/robots.txt`.
+## 3. Automatic deployment
 
-## 3. Build and deploy
+Every push to `main` runs these steps:
 
-Install Node.js 22 or later, then from the project directory run:
+1. Check out the repository and set up Node.js 22.
+2. Install dependencies.
+3. Run `npm run build` (Astro diagnostics, Astro build and GitHub Pages path correction).
+4. Upload the generated `dist/` directory.
+5. Deploy the site to GitHub Pages.
 
-```bash
-npm install
-npm run check
-npm run build
-npm install -g firebase-tools
-firebase login
-firebase deploy --only hosting --project YOUR_PROJECT_ID
-```
+Public site URL: https://echoairgroup.github.io/MINOAK/
 
-Firebase Hosting uses the `firebase.json` configuration in this repository and publishes the `dist` folder.
+## 4. Costs
 
-## 4. Keep the account on the no-cost plan
-
-Firebase Hosting's Spark plan currently includes 10 GB of stored site content and 10 GB/month of data transfer. Monitor usage in the Firebase console. Do not link a billing account. When the no-cost limit is reached, Hosting can be suspended until the quota period resets or the plan is deliberately changed; the project must not be upgraded automatically.
-
-## Important
-
+- Uses GitHub Pages from this public repository.
 - No custom domain is purchased.
-- No billing account, bank account or card is configured by these files.
-- No payment, advertising or user-account functionality is active in version 0.1.0.
-- Before commercial monetization, review the legal operator, advertising/payment provider age requirements, tax and consumer terms, and obtain appropriate adult assistance where required.
+- No Firebase project is required.
+- No billing account, bank account or payment card is configured.
+- No paid API or external file-processing service is required for the static tools.
+- Do not enable a paid hosting plan or add billing details for this project.
+
+GitHub Pages and Actions have platform limits. Review the free option before enabling any paid service.
+
+## 5. Verify
+
+Open the **Actions** tab and inspect the latest **Deploy MINOAK to GitHub Pages** run. A successful deployment completes both the build and deploy jobs. Then test the homepage and nested routes on the public URL, including Image Compressor, PDF Merger and QR Generator.

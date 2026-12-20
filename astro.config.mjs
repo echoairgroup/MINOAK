@@ -3,7 +3,8 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://minoak-tools.web.app',
+  site: 'https://echoairgroup.github.io',
+  base: '/MINOAK',
   integrations: [react(), sitemap()],
   output: 'static',
   build: {
