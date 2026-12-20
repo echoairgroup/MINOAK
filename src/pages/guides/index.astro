@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const guides = [
+  { title: 'Choosing the right image format', category: 'Images · 4 min read', desc: 'A practical guide to JPEG, PNG and WebP, and when each one makes sense.', href: '/guides/image-formats/' },
+  { title: 'What happens when you edit a PDF online?', category: 'Privacy · 3 min read', desc: 'Understand the difference between browser-side processing and uploading a document to a service.', href: '/guides/pdf-privacy/' },
+  { title: 'Writing a clearer page title and description', category: 'Web publishing · 3 min read', desc: 'Simple ways to make search snippets more descriptive and useful.', href: '/guides/page-metadata/' },
+];
+---
+<SiteLayout title="Guides" description="Practical guides to image formats, file privacy and web publishing, written to help you use Minoak tools well.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Guides</span></div><div class="eyebrow" style="margin-top:19px">Notes and know-how</div><h1>A little context goes a long way.</h1><p>Short, practical guides that explain the choices behind everyday digital work.</p></div></section>
+  <section class="section"><div class="container"><div class="guide-cards">{guides.map((guide) => <a class="guide-card" href={guide.href}><small>{guide.category}</small><h3>{guide.title}</h3><p>{guide.desc}</p></a>)}</div></div></section>
+</SiteLayout>

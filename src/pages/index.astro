@@ -1,0 +1,74 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+const tools = [
+  { title: 'Image compressor', description: 'Make image files smaller without a complicated editing app.', category: 'Images', href: '/tools/image-compressor/', icon: 'image' },
+  { title: 'PDF merger', description: 'Bring several PDF documents together in the order you choose.', category: 'PDF', href: '/tools/pdf-merger/', icon: 'pdf' },
+  { title: 'QR code generator', description: 'Create a clean QR code for a link, note or contact detail.', category: 'QR codes', href: '/tools/qr-generator/', icon: 'qr' },
+  { title: 'Colour palette', description: 'Build a five-colour palette from a colour you already like.', category: 'Design', href: '/tools/color-palette/', icon: 'palette' },
+  { title: 'Meta preview', description: 'Draft a page title and description before publishing.', category: 'Web', href: '/tools/meta-preview/', icon: 'web' },
+  { title: 'Text counter', description: 'Count words and characters, then tidy up your copy.', category: 'Text', href: '/tools/text-counter/', icon: 'text' },
+];
+---
+<SiteLayout title="Small tools. Properly made." description="A considered collection of practical browser tools. Compress images, merge PDFs, make QR codes and tidy text. No account needed for the basics.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">A small collection of useful things</div>
+        <h1 class="display-title">A few good tools.<br/><em>Ready when you are.</em></h1>
+        <p class="lede">The little digital jobs don’t need to become big projects. Get them done with straightforward tools that work right in your browser.</p>
+        <div class="hero-links"><a class="primary-button" href="/tools/">Browse all tools <Icon name="arrow" size={14}/></a><a class="text-link" href="/about/">Why Minoak? <Icon name="external" size={14}/></a></div>
+        <div class="hero-note"><Icon name="shield" size={14}/> No account for the basics. Files stay on your device in supported tools.</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of the Minoak image tool">
+        <div class="hero-stamp"><Icon name="sparkle" size={16}/><span>Made to be useful</span></div>
+        <a class="tool-sheet" href="/tools/image-compressor/" aria-label="Open the image compressor">
+          <div class="sheet-top"><span class="sheet-label">MINOAK / TOOL 001</span><span class="sheet-count">BROWSER TOOL</span></div>
+          <h2 class="sheet-title">Image compressor</h2>
+          <p class="sheet-sub">A smaller image, without the fuss.</p>
+          <div class="sheet-drop"><Icon name="image" size={27}/><strong>Compress an image</strong><span>Choose a file on the tool page to get started</span></div>
+          <div class="sheet-bottom"><span>JPG · PNG · WEBP</span><span class="sheet-button">OPEN TOOL ↗</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="container">
+      <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>Start with what you need.</h2></div><p>A focused collection for files, pages, colours and words. Open a tool and get straight to work.</p></div>
+      <div class="tools-grid">
+        {tools.map((tool, index) => <a class="tool-card" href={tool.href}>
+          <span class="tool-icon">
+            {tool.icon === 'image' && <Icon name="image" size={18}/>} {tool.icon === 'pdf' && <Icon name="pdf" size={18}/>} {tool.icon === 'qr' && <Icon name="qr" size={18}/>} {tool.icon === 'palette' && <Icon name="palette" size={18}/>} {tool.icon === 'web' && <Icon name="code" size={18}/>} {tool.icon === 'text' && <Icon name="text" size={18}/>}
+          </span>
+          <span style="color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:16px">{tool.category} / 0{index + 1}</span>
+          <h3>{tool.title}</h3><p>{tool.description}</p>
+          <div class="tool-card-foot"><span>Open tool</span><Icon name="external" size={15}/></div>
+        </a>)}
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:24px"><a class="text-link" href="/tools/">See the whole collection <Icon name="arrow" size={14}/></a></div>
+    </div>
+  </section>
+
+  <section class="section principles">
+    <div class="container">
+      <div class="section-header"><div><div class="eyebrow">The Minoak way</div><h2>Useful first. Always.</h2></div><p>We think a good tool should explain itself, respect your time and leave you with something you can actually use.</p></div>
+      <div class="principle-grid">
+        <article class="principle"><span class="principle-number">01 / STRAIGHTFORWARD</span><h3>No learning curve.</h3><p>One clear job, sensible settings and a result you can understand. No account wall before you begin.</p></article>
+        <article class="principle"><span class="principle-number">02 / PRIVATE BY DESIGN</span><h3>Your work stays yours.</h3><p>Where a task can run in your browser, it does. Your files do not need a trip to a server to be useful.</p></article>
+        <article class="principle"><span class="principle-number">03 / CAREFULLY MADE</span><h3>Small details matter.</h3><p>Clear limits, helpful errors and sensible downloads are part of the tool, not extras to add later.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container guides-row">
+      <div><div class="eyebrow">A little know-how</div><h2 style="font-family:Georgia,serif;font-weight:400;font-size:39px;letter-spacing:-.045em;margin:12px 0 23px">Good work starts with<br/>good information.</h2><div class="guide-list">
+        <a class="guide-link" href="/guides/image-formats/"><span>Choosing the right image format<small>IMAGES · 4 MIN READ</small></span><Icon name="external" size={16}/></a>
+        <a class="guide-link" href="/guides/pdf-privacy/"><span>What happens when you edit a PDF online?<small>PRIVACY · 3 MIN READ</small></span><Icon name="external" size={16}/></a>
+        <a class="guide-link" href="/guides/page-metadata/"><span>Writing a clearer page title and description<small>WEB PUBLISHING · 3 MIN READ</small></span><Icon name="external" size={16}/></a>
+      </div></div>
+      <aside class="note-panel"><div><div class="eyebrow">A note from Minoak</div><h3>Less fiddling. More finished.</h3><p>We’re building a tidy set of browser tools for the everyday work that deserves a better shortcut.</p></div><a class="text-link" href="/about/">A little more about us <Icon name="arrow" size={14}/></a></aside>
+    </div>
+  </section>
+</SiteLayout>

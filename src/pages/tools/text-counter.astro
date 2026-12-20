@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TextCounter from '../../components/tools/TextCounter';
+---
+<SiteLayout title="Text counter and cleaner" description="Count words, characters, sentences and lines. Convert letter case, clean whitespace and remove duplicate lines locally in your browser.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Text counter</span></div><div class="eyebrow" style="margin-top:19px">Text tools / 006</div><h1>Text counter</h1><p>Count words and characters, tidy spacing and change letter case. Your text stays in this page.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><TextCounter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>How it works</h3><p>Paste text into the editor. Counts update as you type. Use the quick actions to change the text or copy the result.</p></div><div class="aside-block"><h3>Counting notes</h3><ul><li>Words are separated by whitespace.</li><li>Characters include spaces and line breaks.</li><li>Reading time is a rough estimate at 225 words per minute.</li><li>Text is processed locally in your browser.</li></ul></div></aside></div></section>
+</SiteLayout>

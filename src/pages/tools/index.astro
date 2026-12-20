@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+const items = [
+  { title: 'Image compressor', category: 'Images', description: 'Compress, convert and resize an image in your browser.', href: '/tools/image-compressor/', icon: 'image', state: 'Available' },
+  { title: 'PDF merger', category: 'PDF & documents', description: 'Combine several PDF files and arrange their order.', href: '/tools/pdf-merger/', icon: 'pdf', state: 'Available' },
+  { title: 'QR code generator', category: 'QR codes', description: 'Create a downloadable QR code for a link or text.', href: '/tools/qr-generator/', icon: 'qr', state: 'Available' },
+  { title: 'Colour palette', category: 'Design', description: 'Build a coordinated palette from a starting colour.', href: '/tools/color-palette/', icon: 'palette', state: 'Available' },
+  { title: 'Meta preview', category: 'Web', description: 'Draft a search title and description with a live preview.', href: '/tools/meta-preview/', icon: 'code', state: 'Available' },
+  { title: 'Text counter', category: 'Text', description: 'Count, format and clean up text in a few clicks.', href: '/tools/text-counter/', icon: 'text', state: 'Available' },
+];
+---
+<SiteLayout title="All tools" description="Browse the Minoak collection of practical browser tools for images, PDFs, QR codes, design, web publishing and text.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection</div><h1>Tools for the work in front of you.</h1><p>A small, growing set of focused utilities. Pick a task, open the tool and get on with your day.</p></div></section>
+  <section class="section"><div class="container">
+    <div class="tools-search-row">
+      <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
+      <span class="tools-count" id="tools-count" aria-live="polite">6 tools</span>
+    </div>
+    <div class="tools-grid" id="tools-grid">
+      {items.map((item, index) => <a class="tool-card" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`.toLowerCase()}><span class="tool-icon"><Icon name={item.icon} size={18}/></span><span style="color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:16px">{item.category} / 0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p><div class="tool-card-foot"><span>Open tool</span><Icon name="external" size={15}/></div></a>)}
+    </div>
+    <p class="tools-empty" id="tools-empty" hidden>No tools match that search. Try another word.</p>
+  </div></section>
+  <script>
+    const searchField = document.querySelector<HTMLInputElement>('#tool-search');
+    const toolCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
+    const toolCount = document.querySelector<HTMLElement>('#tools-count');
+    const emptyState = document.querySelector<HTMLElement>('#tools-empty');
+    function filterTools() {
+      const query = searchField?.value.trim().toLowerCase() ?? '';
+      let visible = 0;
+      toolCards.forEach((card) => {
+        const match = (card.dataset.search ?? '').includes(query);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (toolCount) toolCount.textContent = `${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+      if (emptyState) emptyState.hidden = visible !== 0;
+    }
+    searchField?.addEventListener('input', filterTools);
+    if (window.location.hash === '#tool-search') searchField?.focus();
+  </script>
+</SiteLayout>

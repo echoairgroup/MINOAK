@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Choosing the right image format" description="Understand the practical differences between JPEG, PNG and WebP, and choose a suitable format for photographs, graphics and transparent images.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Image formats</span></div><div class="eyebrow" style="margin-top:19px">Images · 4 min read</div><h1>Choosing the right image format.</h1><p>The best format depends on what the image contains and where you plan to use it.</p></div></section>
+  <section class="content-wrap"><div class="container content-narrow">
+    <p>There is no single image format that is best for every job. Photographs, logos, illustrations and interface graphics have different needs. The useful starting point is to choose a format that preserves the details you care about without making the file unnecessarily large.</p>
+    <h2>JPEG for photographs</h2><p>JPEG is widely supported and works well for photographs and complex images with many colours. It uses lossy compression, which means some visual information is discarded to reduce file size. Repeatedly saving a JPEG can introduce more compression artefacts, so keep an original when the image matters.</p>
+    <h2>PNG for sharp edges and transparency</h2><p>PNG uses lossless compression and supports transparency. It is often a sensible choice for screenshots, interface graphics, line art and logos with transparent backgrounds. For a full-colour photograph, a PNG file can be much larger than a comparable JPEG or WebP export.</p>
+    <h2>WebP for modern web delivery</h2><p>WebP supports both lossy and lossless compression and can include transparency. It is useful for website images when the audience's browsers support it. Keep an original file and check that any publishing workflow or downstream system accepts WebP before replacing existing assets.</p>
+    <h2>A practical decision</h2><ul><li>Photographs: start with JPEG or WebP.</li><li>Logos and transparent graphics: consider PNG or WebP.</li><li>Screenshots with text and sharp edges: compare PNG and WebP output carefully.</li><li>When a file will be edited again: keep a high-quality original.</li></ul>
+    <p>The <a href="/tools/image-compressor/" style="color:var(--rust-dark);text-decoration:underline">Minoak image compressor</a> lets you compare WebP, JPEG and PNG exports in your browser. The result depends on the source image, chosen dimensions and quality setting.</p>
+  </div></section>
+</SiteLayout>

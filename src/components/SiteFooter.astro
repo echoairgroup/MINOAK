@@ -1,0 +1,37 @@
+---
+import BrandMark from './BrandMark.astro';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <BrandMark />
+        <p>Small tools for the little digital jobs that get in the way. Made to be useful, simple to use and respectful of your files.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/tools/">All tools</a>
+        <a href="/tools/image-compressor/">Image compressor</a>
+        <a href="/tools/pdf-merger/">PDF merger</a>
+        <a href="/tools/qr-generator/">QR generator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/guides/image-formats/">Image formats</a>
+        <a href="/guides/pdf-privacy/">PDF privacy</a>
+        <a href="/about/">About Minoak</a>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/about/#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} MINOAK. Built with care.</span>
+      <span>Files stay on your device when a tool supports local processing.</span>
+    </div>
+  </div>
+</footer>

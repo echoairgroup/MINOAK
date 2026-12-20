@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import QrGenerator from '../../components/tools/QrGenerator';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="QR code generator" description="Create a QR code for a website link or text, customize its colours and download a PNG image. Generated locally in your browser.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>QR code generator</span></div><div class="eyebrow" style="margin-top:19px">QR tools / 003</div><h1>QR code generator</h1><p>Create a scannable code for a website, a short message or contact information. Make it your own and download it as a PNG.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><QrGenerator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>How it works</h3><p>Enter the content, choose foreground and background colours, then update and download the QR code.</p></div><div class="aside-block"><h3>Before you print</h3><ul><li>Keep strong contrast between code and background.</li><li>Leave a clear margin around the code.</li><li>Scan the downloaded image with another device before sharing or printing.</li><li>Longer content creates a denser code.</li></ul></div><div class="aside-block"><div class="privacy-note"><Icon name="shield" size={14}/> QR generation runs locally. The content you enter is not sent to a server.</div></div></aside></div></section>
+</SiteLayout>

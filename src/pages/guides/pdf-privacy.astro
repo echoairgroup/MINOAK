@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="What happens when you edit a PDF online?" description="Learn the difference between browser-local PDF processing and uploading a document to a remote service, and what browser tools can and cannot guarantee.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>PDF privacy</span></div><div class="eyebrow" style="margin-top:19px">Privacy · 3 min read</div><h1>What happens when you edit a PDF online?</h1><p>“Online” does not always mean “uploaded”. The way a tool is built makes a difference.</p></div></section>
+  <section class="content-wrap"><div class="container content-narrow">
+    <p>Some web services send your file to a remote server for processing. Other tools download the code needed for the task and then work with the file inside your browser. Both approaches can be useful, but they have different privacy and reliability considerations.</p>
+    <h2>Browser-local processing</h2><p>A browser tool can read a file selected through the file picker and process its contents in memory. In that design, the service does not need to receive the document. The file may remain in the browser's temporary memory until the page is closed or the result is downloaded.</p>
+    <h2>What local processing does not mean</h2><p>It does not automatically make every website private. A page may still load analytics, embedded services or remote scripts. A browser extension may have its own permissions. The device itself may also be shared or managed by someone else. The actual network behaviour and privacy policy matter.</p>
+    <h2>Check the result</h2><p>PDF operations can affect features such as forms, bookmarks, signatures, annotations or document metadata. A merged PDF should be opened and checked before it is relied on. Do not treat merging or rearranging pages as secure redaction: removed content may remain embedded in a document in some workflows.</p>
+    <p>The <a href="/tools/pdf-merger/" style="color:var(--rust-dark);text-decoration:underline">Minoak PDF merger</a> processes selected input files in the browser. It is intended for ordinary page merging, not for sanitising sensitive documents or guaranteeing preservation of every advanced PDF feature.</p>
+  </div></section>
+</SiteLayout>

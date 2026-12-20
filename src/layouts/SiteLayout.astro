@@ -1,0 +1,41 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+const {
+  title = 'Minoak — Small tools. Properly made.',
+  description = 'A considered collection of practical browser tools. No installation, no account required for the basics.',
+  canonical = Astro.url.pathname,
+} = Astro.props;
+const fullTitle = title.includes('Minoak') ? title : `${title} — Minoak`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={`https://minoak-tools.web.app${canonical}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Minoak" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`https://minoak-tools.web.app${canonical}`} />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <SiteHeader />
+      <main><slot /></main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>
