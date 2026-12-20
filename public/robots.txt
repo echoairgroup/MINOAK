@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://echoairgroup.github.io/MINOAK/sitemap-index.xml
+# The deployment build adds the canonical sitemap URL for Firebase.
