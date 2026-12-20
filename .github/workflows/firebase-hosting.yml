@@ -35,6 +35,12 @@ jobs:
         env:
           SITE_TARGET: firebase
 
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test tools and navigation in Chromium
+        run: npm run test:e2e
+
       - name: Check Firebase deploy credentials
         id: firebase-auth
         env:
