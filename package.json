@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/fix-pages-base.mjs",
+    "build": "astro check && astro build && node scripts/fix-pages-base.mjs && node scripts/validate-seo-output.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --experimental-strip-types --test",
