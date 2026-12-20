@@ -15,13 +15,19 @@ async function walk(directory) {
       await walk(filePath);
       continue;
     }
+
     const dot = entry.name.lastIndexOf('.');
     const extension = dot >= 0 ? entry.name.slice(dot) : '';
     if (!REWRITABLE.has(extension)) continue;
+
     const original = await readFile(filePath, 'utf8');
     let output = original;
-    output = output.replace(/\\b(href|src|action)=([\"'])\\/(?!\\/|MINOAK\\/)/g, (_match, attr, quote) => attr + '=' + quote + BASE_PATH + '/');
-    output = output.replace(/(['\"])\\/(tools|guides|about|privacy|terms)(\\/|#|['\"])/g, (_match, quote, route, suffix) => quote + BASE_PATH + '/' + route + suffix);
+
+    output = output.replace(/\b(href|src|action)=(["'])\/(?!\/|MINOAK\/)/g,
+      (_match, attr, quote) => attr + '=' + quote + BASE_PATH + '/');
+    output = output.replace(/(["'])\/(tools|guides|about|privacy|terms)(\/|#|["'])/g,
+      (_match, quote, route, suffix) => quote + BASE_PATH + '/' + route + suffix);
+
     if (output !== original) await writeFile(filePath, output, 'utf8');
   }
 }
@@ -35,10 +41,8 @@ const origin = TARGET === 'firebase'
   : 'https://echoairgroup.github.io';
 const sitemapPath = TARGET === 'firebase'
   ? '/sitemap-index.xml'
-  : `${BASE_PATH}/sitemap-index.xml`;
-await writeFile(
-  join(DIST, 'robots.txt'),
-  `User-agent: *\\nAllow: /\\n\\nSitemap: ${origin}${sitemapPath}\\n`,
-  'utf8'
-);
-console.log(`Static output prepared for ${TARGET}.`);
+  : BASE_PATH + '/sitemap-index.xml';
+const robots = 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + sitemapPath + '\n';
+
+await writeFile(join(DIST, 'robots.txt'), robots, 'utf8');
+console.log('Static output prepared for ' + TARGET + '.');
