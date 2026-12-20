@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Tests, Astro checks and production build
+    name: Unit tests, browser tests and production build
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -33,5 +33,13 @@ jobs:
       - name: Test browser tool logic
         run: npm test
 
-      - name: Check and build the website
+      - name: Build Firebase preview for browser tests
         run: npm run build
+        env:
+          SITE_TARGET: firebase
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test tools and navigation in Chromium
+        run: npm run test:e2e
