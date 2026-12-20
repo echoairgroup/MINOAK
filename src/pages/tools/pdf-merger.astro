@@ -3,7 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import PdfMerger from '../../components/tools/PdfMerger';
 import Icon from '../../components/Icon.astro';
 ---
-<SiteLayout title="PDF merger" description="Merge PDF documents in your browser. Arrange files, combine pages and download one PDF. Files are processed locally.">
+<SiteLayout title="Merge PDF files online – free PDF merger" description="Combine multiple PDF files into one document for free. Arrange their order, merge up to 15 files and download the result. Processing stays in your browser.">
   <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>PDF merger</span></div><div class="eyebrow" style="margin-top:19px">PDF tools / 002</div><h1>PDF merger</h1><p>Bring several PDF files together in one document. Set the order first; Minoak takes care of the pages.</p></div></section>
   <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><PdfMerger client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>How it works</h3><p>Add two or more PDF files, arrange them with the arrow controls and merge them into one download.</p></div><div class="aside-block"><h3>Good to know</h3><ul><li>Up to 15 files at a time.</li><li>100 MB combined input limit.</li><li>Password-protected or damaged PDFs may not open.</li><li>Interactive forms and some document features may not be retained.</li></ul></div><div class="aside-block"><div class="privacy-note"><Icon name="shield" size={14}/> PDFs are read and combined in your browser. They are not sent to a Minoak server.</div></div></aside></div></section>
 </SiteLayout>
