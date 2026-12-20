@@ -28,7 +28,15 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test browser tool logic
         run: npm test
-      - name: Check and build Astro site
+      - name: Build Firebase preview for browser tests
+        run: npm run build
+        env:
+          SITE_TARGET: firebase
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test tools and navigation in Chromium
+        run: npm run test:e2e
+      - name: Build for GitHub Pages
         run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
