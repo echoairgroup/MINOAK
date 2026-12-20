@@ -18,28 +18,62 @@ const nav = [
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <span>Find a tool</span><kbd>/</kbd>
       </a>
-      <button class="mobile-menu" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>
+      <button class="mobile-menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="minoak-mobile-nav" data-menu-toggle>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
-  <nav class="mobile-nav" aria-label="Mobile navigation" data-mobile-nav hidden>
-    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  <nav class="mobile-nav" id="minoak-mobile-nav" aria-label="Mobile navigation" data-mobile-nav hidden>
+    {nav.map((item) => <a href={item.href} aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
   </nav>
 </header>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const mobileNav = document.querySelector<HTMLElement>('[data-mobile-nav]');
+
+  function closeMobileNavigation(returnFocus = false) {
+    if (!toggle || !mobileNav) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    mobileNav.hidden = true;
+    if (returnFocus) toggle.focus();
+  }
+
   toggle?.addEventListener('click', () => {
     if (!mobileNav) return;
     const isOpen = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!isOpen));
     mobileNav.hidden = isOpen;
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
-      event.preventDefault();
-      window.location.href = '/tools/#tool-search';
+
+  mobileNav?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      closeMobileNavigation();
     }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMobileNavigation(true);
+      return;
+    }
+
+    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey) return;
+
+    const target = event.target;
+    const isEditing = target instanceof HTMLElement && (
+      target.isContentEditable || target.matches('input, textarea, select, [contenteditable="true"]')
+    );
+    if (isEditing) return;
+
+    event.preventDefault();
+    if (window.location.pathname.endsWith('/tools/')) {
+      const search = document.querySelector<HTMLInputElement>('#tool-search');
+      if (search) {
+        search.focus();
+        return;
+      }
+    }
+
+    window.location.href = '/tools/#tool-search';
   });
 </script>
