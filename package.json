@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build && node scripts/fix-pages-base.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --experimental-strip-types --test"
   },
   "dependencies": {
     "@astrojs/react": "^4.4.2",
