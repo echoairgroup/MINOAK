@@ -12,7 +12,9 @@ export default defineConfig({
   integrations: [
     react(),
     // Firebase is the canonical public site. The GitHub Pages copy is a noindex fallback.
-    ...(isFirebaseBuild ? [sitemap()] : []),
+    ...(isFirebaseBuild
+      ? [sitemap({ filter: (page) => !page.endsWith('/404.html') })]
+      : []),
   ],
   output: 'static',
   build: {
