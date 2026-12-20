@@ -91,7 +91,8 @@ async function main() {
       throw new Error('Missing or incorrect canonical URL on ' + relativePath + ': ' + (canonical ?? 'none'));
     }
 
-    const expectedRobots = TARGET === 'firebase'
+    const isNotFoundPage = relativePath === '404.html';
+    const expectedRobots = TARGET === 'firebase' && !isNotFoundPage
       ? 'index,follow,max-image-preview:large'
       : 'noindex,follow';
 
