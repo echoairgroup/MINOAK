@@ -42,6 +42,8 @@ Build output: `dist/`. The build targets GitHub Pages by default. Set `SITE_TARG
 
 The project stays on Firebase's no-cost Spark plan. Do not attach a Cloud Billing account or switch to Blaze. The workflow builds on every push; it deploys only when the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT` exists. Create a deploy-only service account with Firebase Hosting deploy permission and add its JSON key as that repository secret. Never commit the key or paste it into chat.
 
+To trigger a deployment manually, open the repository's **Actions** tab, select **Deploy MINOAK to Firebase Hosting**, click **Run workflow**, choose `main`, and click **Run workflow** again.
+
 Firebase Hosting's currently documented no-cost quota is 10 GB of stored Hosting content and 10 GB/month of data transfer. On Spark, reaching the quota disables the affected Hosting service until the quota period resets; it does not automatically bill an overage. Monitor actual use.
 
 ### GitHub Pages (backup target)
