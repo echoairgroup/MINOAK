@@ -242,7 +242,7 @@ export function transformText(value: string, mode: TextTransform): string {
         .filter(Boolean)
         .join('\n');
     case 'lines':
-      return [...new Set(value.split(/\r\n|\r|\n/u)].join('\n');
+      return [...new Set(value.split(/\r\n|\r|\n/u))].join('\n');
   }
 }
 
