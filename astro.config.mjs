@@ -2,9 +2,13 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
+const isFirebaseBuild = process.env.SITE_TARGET === 'firebase';
+
 export default defineConfig({
-  site: 'https://echoairgroup.github.io',
-  base: '/MINOAK',
+  site: isFirebaseBuild
+    ? 'https://minoak-73d16.web.app'
+    : 'https://echoairgroup.github.io',
+  base: isFirebaseBuild ? '/' : '/MINOAK',
   integrations: [react(), sitemap()],
   output: 'static',
   build: {

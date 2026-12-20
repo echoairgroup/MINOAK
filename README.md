@@ -29,21 +29,28 @@ npm run build
 npm run preview
 ```
 
-Build output: `dist/`. The build runs Astro diagnostics, generates the static site and applies the GitHub Pages project path to internal links.
+Build output: `dist/`. The build targets GitHub Pages by default. Set `SITE_TARGET=firebase` when building for Firebase Hosting.
 
-## Free GitHub Pages deployment
+## Free hosting
 
-- Public repository: `echoairgroup/MINOAK`
-- Public site URL: https://echoairgroup.github.io/MINOAK/
-- Static output: `dist/`
-- Deployment: GitHub Actions
-- Required paid services, billing account, bank account or card: none
+### Firebase Hosting (primary target)
 
-In repository settings, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. The workflow at `.github/workflows/deploy.yml` installs dependencies, runs the Astro build and deploys `dist/` on pushes to `main`.
+- Firebase project: `minoak-73d16`
+- Public URL: https://minoak-73d16.web.app
+- Build output: `dist/`
+- Deployment workflow: `.github/workflows/firebase-hosting.yml`
 
-Astro uses `base: '/MINOAK'`. A post-build path fixer ensures navigation, favicon and canonical links work under the repository path.
+The project stays on Firebase's no-cost Spark plan. Do not attach a Cloud Billing account or switch to Blaze. The workflow builds on every push; it deploys only when the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT` exists. Create a deploy-only service account with Firebase Hosting deploy permission and add its JSON key as that repository secret. Never commit the key or paste it into chat.
 
-No custom domain, Firebase project, billing profile or paid API is required for the static first release. GitHub Pages and Actions have platform limits; monitor usage and do not enable paid services.
+Firebase Hosting's currently documented no-cost quota is 10 GB of stored Hosting content and 10 GB/month of data transfer. On Spark, reaching the quota disables the affected Hosting service until the quota period resets; it does not automatically bill an overage. Monitor actual use.
+
+### GitHub Pages (backup target)
+
+- Repository: `echoairgroup/MINOAK`
+- Public URL: https://echoairgroup.github.io/MINOAK/
+- Workflow: `.github/workflows/deploy.yml`
+
+GitHub Pages remains available as a separate fallback. Each hosting target gets its own correct base path and canonical URL.
 
 ## Current tools
 
