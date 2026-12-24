@@ -180,3 +180,61 @@ test('text transformations preserve order and remove exact duplicate lines', () 
   assert.equal(transformText('Hello world', 'upper'), 'HELLO WORLD');
   assert.equal(transformText('hello WORLD\nsecond LINE', 'title'), 'Hello World\nSecond Line');
 });
+
+
+import {
+  buildLineDiff,
+  buildPaletteCss,
+  buildPaletteJson,
+  buildSocialMetaTags,
+  getReadabilityMetrics,
+  parsePdfPageGroups,
+  suggestAccessibleForeground,
+} from '../src/lib/tool-logic.ts';
+
+test('PDF page groups parse pages, comma lists and multiple output groups', () => {
+  assert.deepEqual(parsePdfPageGroups('1-3, 5; 7-8', 8), [
+    { label: 'Part 1', pages: [0, 1, 2, 4] },
+    { label: 'Part 2', pages: [6, 7] },
+  ]);
+  assert.throws(() => parsePdfPageGroups('1-9', 8), /between 1 and 8/);
+  assert.throws(() => parsePdfPageGroups('2-1', 8), /ascending order/);
+  assert.throws(() => parsePdfPageGroups('1, 1', 8), /more than once/);
+});
+
+test('line diff reports additions, removals and stable lines', () => {
+  const diff = buildLineDiff('alpha\nbeta\nkeep', 'alpha\nchanged\nkeep\nextra');
+  assert.equal(diff.added, 2);
+  assert.equal(diff.removed, 1);
+  assert.equal(diff.unchanged, 2);
+  assert.deepEqual(diff.lines.map((line) => line.kind), ['same', 'removed', 'added', 'same', 'added']);
+  assert.throws(() => buildLineDiff('a\nb\nc', 'a', 2), /up to 2 lines/);
+});
+
+test('readability estimate is bounded and handles empty text', () => {
+  assert.equal(getReadabilityMetrics('').score, null);
+  const result = getReadabilityMetrics('The cat sat. The dog ran.');
+  assert.ok(result.score !== null && result.score >= 0 && result.score <= 100);
+  assert.ok(result.averageSentenceLength > 0);
+});
+
+test('contrast suggestion meets WCAG AA with minimal dark/light adjustment', () => {
+  const suggestion = suggestAccessibleForeground('#EEEEEE', '#FFFFFF');
+  assert.ok(getContrastRatio(suggestion, '#FFFFFF') >= 4.5);
+  assert.equal(suggestAccessibleForeground('#222222', '#FFFFFF'), '#222222');
+});
+
+test('social meta tags escape content and include share image tags only for safe URLs', () => {
+  const unsafe = buildSocialMetaTags('<script>', 'A & B', 'https://example.com', 'javascript:alert(1)');
+  assert.ok(!unsafe.includes('<script>'));
+  assert.ok(!unsafe.includes('og:image'));
+  const safe = buildSocialMetaTags('Title', 'Description', 'https://example.com', 'https://example.com/social.png');
+  assert.ok(safe.includes('og:image'));
+  assert.ok(safe.includes('summary_large_image'));
+});
+
+test('palette exports CSS and JSON with all five swatches', () => {
+  const palette = buildPalette('#B96C50');
+  assert.match(buildPaletteCss(palette), /--colour-anchor: #[0-9A-F]{6}/);
+  assert.equal(JSON.parse(buildPaletteJson(palette)).length, 5);
+});

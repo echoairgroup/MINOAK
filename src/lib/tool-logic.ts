@@ -276,3 +276,186 @@ export function escapeMetaAttribute(value: string): string {
 export function buildMetaTags(title: string, description: string): string {
   return `<title>${escapeMetaAttribute(title)}</title>\n<meta name="description" content="${escapeMetaAttribute(description)}">`;
 }
+
+
+export interface PdfPageGroup {
+  label: string;
+  pages: number[];
+}
+
+/** Parse semicolon-separated output groups and comma/range page selectors. */
+export function parsePdfPageGroups(value: string, pageCount: number): PdfPageGroup[] {
+  if (!Number.isSafeInteger(pageCount) || pageCount < 1) throw new Error('The PDF does not contain readable pages.');
+  const rawGroups = value.split(';').map((part) => part.trim()).filter(Boolean);
+  if (!rawGroups.length) throw new Error('Enter one or more page numbers, for example 1-3; 4-6.');
+
+  return rawGroups.map((group, groupIndex) => {
+    const pages: number[] = [];
+    const seen = new Set<number>();
+    for (const token of group.split(',').map((part) => part.trim()).filter(Boolean)) {
+      const match = token.match(/^(\d+)\s*(?:-\s*(\d+))?$/);
+      if (!match) throw new Error('Use page numbers and ranges such as 1-3, 5, 8-10.');
+      const start = Number(match[1]);
+      const end = match[2] ? Number(match[2]) : start;
+      if (start < 1 || end < start || end > pageCount) {
+        throw new Error('Every page must be between 1 and ' + pageCount + ', and ranges must be in ascending order.');
+      }
+      for (let page = start; page <= end; page += 1) {
+        if (seen.has(page)) throw new Error('A page appears more than once in the same output group.');
+        seen.add(page);
+        pages.push(page - 1);
+      }
+    }
+    if (!pages.length) throw new Error('Each output group must contain at least one page.');
+    return { label: 'Part ' + (groupIndex + 1), pages };
+  });
+}
+
+export type DiffKind = 'same' | 'added' | 'removed';
+export interface DiffLine {
+  kind: DiffKind;
+  value: string;
+  oldLine?: number;
+  newLine?: number;
+}
+export interface TextDiffResult {
+  lines: DiffLine[];
+  added: number;
+  removed: number;
+  unchanged: number;
+}
+
+/** Bounded LCS line diff. The cap keeps work predictable in a browser tab. */
+export function buildLineDiff(before: string, after: string, maxLines = 400): TextDiffResult {
+  const oldLines = before.replace(/\r\n?/gu, '\n').split('\n');
+  const newLines = after.replace(/\r\n?/gu, '\n').split('\n');
+  if (oldLines.length > maxLines || newLines.length > maxLines) {
+    throw new Error('Compare up to ' + maxLines + ' lines on each side at a time.');
+  }
+
+  const width = newLines.length + 1;
+  const table = new Uint16Array((oldLines.length + 1) * width);
+  for (let i = oldLines.length - 1; i >= 0; i -= 1) {
+    for (let j = newLines.length - 1; j >= 0; j -= 1) {
+      const index = i * width + j;
+      table[index] = oldLines[i] === newLines[j]
+        ? table[(i + 1) * width + j + 1] + 1
+        : Math.max(table[(i + 1) * width + j], table[i * width + j + 1]);
+    }
+  }
+
+  const lines: DiffLine[] = [];
+  let i = 0;
+  let j = 0;
+  let oldNumber = 1;
+  let newNumber = 1;
+  let added = 0;
+  let removed = 0;
+  let unchanged = 0;
+
+  while (i < oldLines.length || j < newLines.length) {
+    if (i < oldLines.length && j < newLines.length && oldLines[i] === newLines[j]) {
+      lines.push({ kind: 'same', value: oldLines[i], oldLine: oldNumber++, newLine: newNumber++ });
+      unchanged += 1;
+      i += 1;
+      j += 1;
+    } else if (i < oldLines.length && (j >= newLines.length || table[(i + 1) * width + j] >= table[i * width + j + 1])) {
+      lines.push({ kind: 'removed', value: oldLines[i], oldLine: oldNumber++ });
+      removed += 1;
+      i += 1;
+    } else {
+      lines.push({ kind: 'added', value: newLines[j], newLine: newNumber++ });
+      added += 1;
+      j += 1;
+    }
+  }
+
+  return { lines, added, removed, unchanged };
+}
+
+export interface ReadabilityMetrics {
+  score: number | null;
+  averageSentenceLength: number;
+  syllablesPerWord: number;
+  label: string;
+}
+
+/** Flesch Reading Ease is an English-language estimate; syllables are heuristic. */
+export function getReadabilityMetrics(value: string): ReadabilityMetrics {
+  const words = value.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?/gu) ?? [];
+  const sentences = (value.match(/[.!?]+(?:\s|$)/gu) ?? []).length || (words.length ? 1 : 0);
+  if (!words.length) return { score: null, averageSentenceLength: 0, syllablesPerWord: 0, label: 'Add text to estimate readability' };
+
+  const syllables = words.reduce((sum, word) => {
+    const groups = word.replace(/(?:e|es)$/u, '').match(/[aeiouy]+/gu);
+    return sum + Math.max(1, groups?.length ?? 0);
+  }, 0);
+  const averageSentenceLength = words.length / sentences;
+  const syllablesPerWord = syllables / words.length;
+  const score = Math.max(0, Math.min(100, 206.835 - 1.015 * averageSentenceLength - 84.6 * syllablesPerWord));
+  const label = score >= 90 ? 'Very easy' : score >= 80 ? 'Easy' : score >= 70 ? 'Fairly easy' : score >= 60 ? 'Plain English' : score >= 50 ? 'Fairly difficult' : score >= 30 ? 'Difficult' : 'Very difficult';
+  return { score: Math.round(score), averageSentenceLength: Math.round(averageSentenceLength * 10) / 10, syllablesPerWord: Math.round(syllablesPerWord * 10) / 10, label };
+}
+
+function mixHex(first: string, second: string, amount: number): string {
+  const a = parseHexColour(first);
+  const b = parseHexColour(second);
+  return '#' + a.map((channel, index) => Math.round(channel + (b[index] - channel) * amount).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+/** Finds the smallest RGB blend towards black or white that reaches the requested ratio. */
+export function suggestAccessibleForeground(foreground: string, background: string, target = 4.5): string {
+  if (getContrastRatio(foreground, background) >= target) return foreground.toUpperCase();
+  const candidates: Array<{ colour: string; distance: number }> = [];
+  for (const endpoint of ['#000000', '#FFFFFF']) {
+    if (getContrastRatio(endpoint, background) < target) continue;
+    let low = 0;
+    let high = 1;
+    for (let iteration = 0; iteration < 24; iteration += 1) {
+      const middle = (low + high) / 2;
+      if (getContrastRatio(mixHex(foreground, endpoint, middle), background) >= target) high = middle;
+      else low = middle;
+    }
+    const colour = mixHex(foreground, endpoint, high);
+    const start = parseHexColour(foreground);
+    const end = parseHexColour(colour);
+    const distance = Math.sqrt(start.reduce((sum, channel, index) => sum + (channel - end[index]) ** 2, 0));
+    candidates.push({ colour, distance });
+  }
+  candidates.sort((a, b) => a.distance - b.distance);
+  if (!candidates.length) throw new Error('No accessible foreground colour could be found for this background.');
+  return candidates[0].colour;
+}
+
+export function buildSocialMetaTags(title: string, description: string, url: string, image = ''): string {
+  const safeTitle = escapeMetaAttribute(title);
+  const safeDescription = escapeMetaAttribute(description);
+  const safeUrl = escapeMetaAttribute(url);
+  const validImage = parseMetaPreviewAddress(image) ? image.trim() : '';
+  const tags = [
+    '<title>' + safeTitle + '</title>',
+    '<meta name="description" content="' + safeDescription + '">',
+    '<meta property="og:type" content="website">',
+    '<meta property="og:title" content="' + safeTitle + '">',
+    '<meta property="og:description" content="' + safeDescription + '">',
+    '<meta property="og:url" content="' + safeUrl + '">',
+    '<meta name="twitter:card" content="' + (validImage ? 'summary_large_image' : 'summary') + '">',
+    '<meta name="twitter:title" content="' + safeTitle + '">',
+    '<meta name="twitter:description" content="' + safeDescription + '">',
+  ];
+  if (validImage) {
+    const safeImage = escapeMetaAttribute(validImage);
+    tags.push('<meta property="og:image" content="' + safeImage + '">');
+    tags.push('<meta name="twitter:image" content="' + safeImage + '">');
+  }
+  return tags.join('\n');
+}
+
+export function buildPaletteCss(palette: readonly PaletteSwatch[]): string {
+  const names = ['shade', 'support', 'anchor', 'accent', 'highlight'];
+  return ':root {\n' + palette.map((swatch, index) => '  --colour-' + names[index] + ': ' + swatch.hex + ';').join('\n') + '\n}';
+}
+
+export function buildPaletteJson(palette: readonly PaletteSwatch[]): string {
+  return JSON.stringify(palette.map((swatch) => ({ name: swatch.label, hex: swatch.hex })), null, 2);
+}
