@@ -166,7 +166,7 @@ test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ p
 
   await page.getByRole('button', { name: 'Swap foreground and background colours' }).click();
   await expect(page.getByLabel('Text / foreground')).toHaveValue('#F5F4EF');
-  await expect(page.getByLabel('Background')).toHaveValue('#6E6E6E');
+  await expect(page.locator('#contrast-background')).toHaveValue('#6E6E6E');
   await expect(ratio).toHaveText('4.63:1');
 });
 
