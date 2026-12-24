@@ -44,7 +44,7 @@ const categories = ['All tools', ...Array.from(new Set(items.map((item) => item.
       <span class="tools-count" id="tools-count" aria-live="polite">31 tools</span>
     </div>
     <div class="tool-category-filters" aria-label="Filter tools by category">
-      {categories.map((category, index) => <button type="button" class={index === 0 ? 'tool-category-filter active' : 'tool-category-filter'} data-category-filter={category}>{category}{index === 0 ? ' · 31' : ''}</button>)}
+      {categories.map((category, index) => <button type="button" class={index === 0 ? 'tool-category-filter active' : 'tool-category-filter'} id={'category-' + index} data-category-filter={category}>{category}{index === 0 ? ' · 31' : ''}</button>)}
     </div>
     <section class="recent-tools-section" id="recent-tools" hidden aria-labelledby="recent-tools-title">
       <div class="recent-tools-heading"><div><span class="eyebrow">On this device</span><h2 id="recent-tools-title">Recently used</h2></div><button class="quiet-button" id="clear-recent-tools" type="button">Clear history</button></div>
