@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Copy, RefreshCw } from 'lucide-react';
+import { ArrowLeftRight, Copy } from 'lucide-react';
 import { decodeBase64, encodeBase64 } from '../../lib/extra-tools';
 
 type Mode = 'base64' | 'url' | 'html';

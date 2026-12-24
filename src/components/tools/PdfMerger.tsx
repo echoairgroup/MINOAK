@@ -6,10 +6,6 @@ import { PDF_LIMITS, validatePdfSelection } from '../../lib/tool-logic';
 type Source = { id: string; file: File; pageCount: number };
 type MergePage = { id: string; sourceId: string; pageIndex: number; rotation: number };
 
-function sizeLabel(bytes: number) {
-  return bytes < 1024 * 1024 ? (bytes / 1024).toFixed(1) + ' KB' : (bytes / 1048576).toFixed(2) + ' MB';
-}
-
 export default function PdfMerger() {
   const [sources, setSources] = useState<Source[]>([]);
   const [pages, setPages] = useState<MergePage[]>([]);

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Link2, RefreshCw } from 'lucide-react';
+import { Copy, Link2 } from 'lucide-react';
 import { slugify } from '../../lib/extra-tools';
 
 export default function SlugGenerator() {
