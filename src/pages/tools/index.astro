@@ -3,26 +3,48 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 const items = [
   { title: 'Image compressor', category: 'Images', description: 'Compress, convert and resize up to 20 images in one browser session.', href: '/tools/image-compressor/', keywords: 'batch webp jpg jpeg png resize optimize' },
-  { title: 'PDF merger', category: 'PDF & documents', description: 'Combine documents, reorder individual pages and rotate them before export.', href: '/tools/pdf-merger/', keywords: 'combine join rotate reorder documents' },
-  { title: 'QR code generator', category: 'QR codes', description: 'Create a downloadable PNG or SVG QR code for a link or text.', href: '/tools/qr-generator/', keywords: 'barcode url link' },
-  { title: 'Colour palette', category: 'Design', description: 'Build five coordinated colours and export CSS variables or JSON.', href: '/tools/color-palette/', keywords: 'colors colours css json swatches' },
-  { title: 'Meta preview', category: 'Web', description: 'Preview search snippets and social cards, then copy Open Graph tags.', href: '/tools/meta-preview/', keywords: 'seo open graph twitter x social meta tags' },
-  { title: 'Text counter', category: 'Text', description: 'Count, format and clean up text, with an English readability estimate.', href: '/tools/text-counter/', keywords: 'word character sentence readability read time' },
-  { title: 'Contrast checker', category: 'Design', description: 'Check colour pairs against WCAG and suggest a more readable text colour.', href: '/tools/contrast-checker/', keywords: 'accessibility wcag aa aaa color colour' },
-  { title: 'PDF splitter', category: 'PDF & documents', description: 'Split a PDF into separate documents using page numbers and ranges.', href: '/tools/pdf-splitter/', keywords: 'extract pages separate divide' },
-  { title: 'Image cropper', category: 'Images', description: 'Crop an image with exact percentage coordinates or common aspect ratios.', href: '/tools/image-cropper/', keywords: 'crop square portrait landscape aspect ratio' },
-  { title: 'Text diff', category: 'Text', description: 'Compare two versions line by line and inspect additions and removals.', href: '/tools/text-diff/', keywords: 'compare difference changes edits version history' },
-  { title: 'Favicon generator', category: 'Web', description: 'Create favicon ICO, SVG and app-icon PNG sizes from initials or artwork.', href: '/tools/favicon-generator/', keywords: 'website tab browser icon app icon' },
-  { title: 'QR templates', category: 'QR codes', description: 'Create QR codes for Wi-Fi, email, phone, SMS or a contact card.', href: '/tools/qr-templates/', keywords: 'wifi wireless password mailto vcard contact' },
-  { title: 'JSON formatter', category: 'Developer tools', description: 'Validate, format, minify and optionally sort JSON data.', href: '/tools/json-formatter/', keywords: 'developer programming api pretty print validate minify' },
+  { title: 'Image cropper', category: 'Images', description: 'Crop images with exact coordinates or practical aspect-ratio presets.', href: '/tools/image-cropper/', keywords: 'crop square portrait landscape aspect ratio' },
+  { title: 'PDF merger', category: 'Documents & PDF', description: 'Combine documents, reorder individual pages and rotate them before export.', href: '/tools/pdf-merger/', keywords: 'combine join rotate reorder documents' },
+  { title: 'PDF splitter', category: 'Documents & PDF', description: 'Split a PDF into separate documents using page numbers and ranges.', href: '/tools/pdf-splitter/', keywords: 'extract pages separate divide' },
+  { title: 'PDF watermark', category: 'Documents & PDF', description: 'Stamp every page with custom text, position, colour and opacity.', href: '/tools/pdf-watermark/', keywords: 'mark stamp confidential draft' },
+  { title: 'Invoice builder', category: 'Documents & PDF', description: 'Create a simple invoice PDF with line items, tax and totals.', href: '/tools/invoice-builder/', keywords: 'business invoice bill accounting estimate quote' },
+  { title: 'QR code generator', category: 'QR & sharing', description: 'Create a downloadable PNG or SVG QR code for a link or text.', href: '/tools/qr-generator/', keywords: 'barcode url link' },
+  { title: 'QR templates', category: 'QR & sharing', description: 'Create QR codes for Wi-Fi, email, phone, SMS or a contact card.', href: '/tools/qr-templates/', keywords: 'wifi wireless password mailto vcard contact' },
+  { title: 'Colour palette', category: 'Design & colour', description: 'Build five coordinated colours and export CSS variables or JSON.', href: '/tools/color-palette/', keywords: 'colors colours css json swatches' },
+  { title: 'Contrast checker', category: 'Design & colour', description: 'Check colour pairs against WCAG and suggest a more readable text colour.', href: '/tools/contrast-checker/', keywords: 'accessibility wcag aa aaa color colour' },
+  { title: 'Favicon generator', category: 'Design & colour', description: 'Create favicon ICO, SVG and app-icon PNG sizes from initials or artwork.', href: '/tools/favicon-generator/', keywords: 'website tab browser icon app icon' },
+  { title: 'CSS gradient builder', category: 'Design & colour', description: 'Build a custom gradient, preview it and export its CSS.', href: '/tools/css-gradient-builder/', keywords: 'linear gradient design background css' },
+  { title: 'Colour converter', category: 'Design & colour', description: 'Convert colour values between HEX, RGB and HSL.', href: '/tools/color-converter/', keywords: 'hex rgb hsl convert color picker' },
+  { title: 'Text counter', category: 'Writing & text', description: 'Count, format and clean up text, with an English readability estimate.', href: '/tools/text-counter/', keywords: 'word character sentence readability read time' },
+  { title: 'Text diff', category: 'Writing & text', description: 'Compare two versions line by line and inspect additions and removals.', href: '/tools/text-diff/', keywords: 'compare difference changes edits version history' },
+  { title: 'Lorem Ipsum generator', category: 'Writing & text', description: 'Generate placeholder paragraphs and sentences for layouts.', href: '/tools/lorem-generator/', keywords: 'dummy filler copy design mockup prototype' },
+  { title: 'Markdown studio', category: 'Writing & text', description: 'Write Markdown with a live formatted preview and download.', href: '/tools/markdown-studio/', keywords: 'readme notes documentation editor markdown html preview' },
+  { title: 'JSON formatter', category: 'Developer & data', description: 'Validate, format, minify and optionally sort JSON data.', href: '/tools/json-formatter/', keywords: 'developer programming api pretty print validate minify' },
+  { title: 'CSV & JSON converter', category: 'Developer & data', description: 'Convert CSV tables to JSON or JSON objects to CSV.', href: '/tools/csv-json-converter/', keywords: 'spreadsheet excel import export data csv tsv' },
+  { title: 'XML formatter', category: 'Developer & data', description: 'Format XML with indentation or minify its whitespace.', href: '/tools/xml-formatter/', keywords: 'markup parser validate minifier pretty print' },
+  { title: 'Text encoder', category: 'Developer & data', description: 'Encode or decode Base64, URL components and HTML entities.', href: '/tools/text-encoder/', keywords: 'base64 url encoding decoding escape html unicode' },
+  { title: 'UUID generator', category: 'Developer & data', description: 'Generate batches of cryptographically random UUID v4 identifiers.', href: '/tools/uuid-generator/', keywords: 'unique id identifier random guid' },
+  { title: 'Calculator', category: 'Everyday & planning', description: 'Calculate everyday sums and scientific expressions safely.', href: '/tools/calculator/', keywords: 'math maths scientific arithmetic percentage square root' },
+  { title: 'Unit converter', category: 'Everyday & planning', description: 'Convert length, mass, temperature, area, volume, speed, time and data.', href: '/tools/unit-converter/', keywords: 'measurement metric imperial celsius fahrenheit kb mib' },
+  { title: 'Date calculator', category: 'Everyday & planning', description: 'Find days between dates or add and subtract calendar days.', href: '/tools/date-calculator/', keywords: 'calendar deadline days duration date difference' },
+  { title: 'Focus timer', category: 'Everyday & planning', description: 'Use Pomodoro sessions, short breaks, long breaks or a custom timer.', href: '/tools/focus-timer/', keywords: 'pomodoro productivity study countdown work rest' },
+  { title: 'Password generator', category: 'Security & files', description: 'Create random passwords with browser cryptographic randomness.', href: '/tools/password-generator/', keywords: 'secure passphrase strong symbols numbers uppercase lowercase' },
+  { title: 'Hash generator', category: 'Security & files', description: 'Create SHA-256, SHA-384 or SHA-512 fingerprints from text or files.', href: '/tools/hash-generator/', keywords: 'checksum digest sha256 sha512 file verify' },
+  { title: 'File inspector', category: 'Security & files', description: 'Inspect file metadata, image dimensions, PDF pages and SHA-256.', href: '/tools/file-inspector/', keywords: 'metadata mime type size image dimensions fingerprint properties' },
+  { title: 'Meta preview', category: 'Web & publishing', description: 'Preview search snippets and social cards, then copy Open Graph tags.', href: '/tools/meta-preview/', keywords: 'seo open graph twitter x social meta tags snippet' },
+  { title: 'Slug generator', category: 'Web & publishing', description: 'Turn page titles into clean, readable URL paths.', href: '/tools/slug-generator/', keywords: 'seo url permalink lowercase hyphen separator' },
 ];
+const categories = ['All tools', ...Array.from(new Set(items.map((item) => item.category)))];
 ---
-<SiteLayout title="Free online tools for everyday work" description="Explore 13 free browser tools for images, PDFs, QR codes, colours, web metadata, text and JSON. Files and text stay on your device for local processing.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection · 13 tools</div><h1>Free online tools for everyday tasks.</h1><p>Compress and crop images, split and merge PDFs, create QR codes, check colours, format JSON and polish text. Choose a tool and get straight to work.</p></div></section>
+<SiteLayout title="31 free online tools for everyday work" description="Explore 31 free browser tools for images, PDFs, QR codes, design, writing, data, planning and security. No account needed; supported files and text are processed locally.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The toolbox · 31 tools · 9 categories</div><h1>A useful tool for almost anything.</h1><p>Work with files, documents, colours, writing, data and everyday calculations. Find a tool, get the job done and keep moving.</p></div></section>
   <section class="section"><div class="container">
     <div class="tools-search-row">
-      <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
-      <span class="tools-count" id="tools-count" aria-live="polite">13 tools</span>
+      <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search 31 tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
+      <span class="tools-count" id="tools-count" aria-live="polite">31 tools</span>
+    </div>
+    <div class="tool-category-filters" aria-label="Filter tools by category">
+      {categories.map((category, index) => <button type="button" class={index === 0 ? 'tool-category-filter active' : 'tool-category-filter'} data-category-filter={category}>{category}{index === 0 ? ' · 31' : ''}</button>)}
     </div>
     <section class="recent-tools-section" id="recent-tools" hidden aria-labelledby="recent-tools-title">
       <div class="recent-tools-heading"><div><span class="eyebrow">On this device</span><h2 id="recent-tools-title">Recently used</h2></div><button class="quiet-button" id="clear-recent-tools" type="button">Clear history</button></div>
@@ -30,13 +52,14 @@ const items = [
       <p class="status-message">Your recent list is stored only in this browser.</p>
     </section>
     <div class="tools-index" id="tools-grid">
-      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-path={item.href} data-title={item.title} data-search={[item.title, item.category, item.description, item.keywords].join(' ').toLowerCase()}>
+      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-path={item.href} data-title={item.title} data-category={item.category} data-search={[item.title, item.category, item.description, item.keywords].join(' ').toLowerCase()}>
         <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
         <div class="tools-index-copy"><span class="tools-index-category">{item.category}</span><h3>{item.title}</h3><span class="tools-index-description">{item.description}</span></div>
         <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
       </a>)}
     </div>
-    <p class="tools-empty" id="tools-empty" hidden>No tools match that search. Try another word.</p>
+    <p class="tools-empty" id="tools-empty" hidden>No tools match that search. Try another word or category.</p>
+    <div class="tool-library-note"><strong>31 tools. One place.</strong><p>From one-off calculations to PDF and data work, MINOAK keeps the practical things close at hand.</p></div>
   </div></section>
   <script>
     const catalogBase = import.meta.env.BASE_URL;
@@ -47,18 +70,28 @@ const items = [
     const recentSection = document.querySelector<HTMLElement>('#recent-tools');
     const recentList = document.querySelector<HTMLElement>('#recent-tools-list');
     const clearRecent = document.querySelector<HTMLButtonElement>('#clear-recent-tools');
+    const categoryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-filter]'));
+    let selectedCategory = 'All tools';
 
     function filterTools() {
       const query = searchField?.value.trim().toLowerCase() ?? '';
       let visible = 0;
       toolCards.forEach((card) => {
-        const match = (card.dataset.search ?? '').includes(query);
+        const categoryMatch = selectedCategory === 'All tools' || card.dataset.category === selectedCategory;
+        const textMatch = (card.dataset.search ?? '').includes(query);
+        const match = categoryMatch && textMatch;
         card.hidden = !match;
         if (match) visible += 1;
       });
       if (toolCount) toolCount.textContent = String(visible) + ' ' + (visible === 1 ? 'tool' : 'tools');
       if (emptyState) emptyState.hidden = visible !== 0;
     }
+
+    categoryButtons.forEach((button) => button.addEventListener('click', () => {
+      selectedCategory = button.dataset.categoryFilter ?? 'All tools';
+      categoryButtons.forEach((item) => item.classList.toggle('active', item === button));
+      filterTools();
+    }));
 
     function renderRecentTools() {
       if (!recentSection || !recentList) return;
