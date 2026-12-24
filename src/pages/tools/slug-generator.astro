@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SlugGenerator from '../../components/tools/SlugGenerator';
+---
+<SiteLayout title="Slug generator – free online tool" description="Turn page titles and phrases into readable URL slugs. Normalise accents, remove punctuation, choose separators and copy the result.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Slug generator</span></div><div class="eyebrow" style="margin-top:19px">Web & publishing / 022</div><h1>Slug generator</h1><p>Turn long titles into tidy, readable paths for pages and articles.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><SlugGenerator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Normalise accents, turn spaces into separators and remove punctuation from the generated path.</h3><p>Changing a URL on an existing live page may require a redirect from the old URL.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import HashGenerator from '../../components/tools/HashGenerator';
+---
+<SiteLayout title="Hash generator – free online tool" description="Create SHA-256, SHA-384 or SHA-512 hashes from text or files with browser Web Crypto. Compare file fingerprints without uploading the source file.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Hash generator</span></div><div class="eyebrow" style="margin-top:19px">Security & developer tools / 020</div><h1>Hash generator</h1><p>Generate a one-way fingerprint from text or a file with browser-native Web Crypto.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><HashGenerator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>SHA-256, SHA-384 and SHA-512. These are hash functions, not encryption.</h3><p>Files up to 50 MB can be hashed locally. The source file is never uploaded.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import TextEncoder from '../../components/tools/TextEncoder';
+---
+<SiteLayout title="Text encoder – free online tool" description="Encode or decode Unicode text using Base64, URL component encoding or HTML entities. Process text locally with clear validation and copyable output.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Text encoder</span></div><div class="eyebrow" style="margin-top:19px">Text & developer tools / 021</div><h1>Text encoder</h1><p>Convert strings between common formats while keeping the original text close at hand.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><TextEncoder client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Base64 using UTF-8 bytes, URL component encoding, and HTML entity escaping and decoding.</h3><p>Encoding is not encryption. It does not keep confidential information secret.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

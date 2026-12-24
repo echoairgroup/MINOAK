@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import MarkdownStudio from '../../components/tools/MarkdownStudio';
+---
+<SiteLayout title="Markdown studio – free online tool" description="Write Markdown and see a live formatted preview. Supports headings, paragraphs, lists, quotations, code blocks, emphasis and safe HTTP links. Download Markdown locally.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Markdown studio</span></div><div class="eyebrow" style="margin-top:19px">Writing / 024</div><h1>Markdown studio</h1><p>A clear writing space for documentation, notes, readme files and formatted content.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><MarkdownStudio client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Headings, paragraphs, emphasis, links, ordered and unordered lists, quotations, horizontal rules and fenced code blocks.</h3><p>HTML is not executed, and links are only opened for HTTP and HTTPS addresses.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

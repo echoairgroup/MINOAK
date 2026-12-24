@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CsvJsonConverter from '../../components/tools/CsvJsonConverter';
+---
+<SiteLayout title="CSV & JSON converter – free online tool" description="Convert CSV tables to JSON arrays or JSON arrays of objects to CSV. Supports comma, semicolon and tab delimiters, quoted cells and embedded newlines.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>CSV & JSON converter</span></div><div class="eyebrow" style="margin-top:19px">Developer & data / 025</div><h1>CSV & JSON converter</h1><p>Move structured rows between spreadsheets, APIs and data files.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><CsvJsonConverter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Comma, semicolon and tab-delimited data. Quoted cells can include commas, quotes and line breaks.</h3><p>JSON arrays of objects are converted using their combined set of property names. Nested objects become JSON strings in CSV cells.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>
