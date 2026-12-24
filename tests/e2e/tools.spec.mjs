@@ -363,7 +363,7 @@ test('colour converter shows matching HEX, RGB and HSL values', async ({ page })
   await page.goto('/tools/color-converter/');
   await expect(page.locator('.colour-values')).toContainText('#B96C50');
   await expect(page.locator('.colour-values')).toContainText('185, 108, 80');
-  await expect(page.locator('.colour-values')).toContainText('13°, 41%, 52%');
+  await expect(page.locator('.colour-values')).toContainText('16°, 43%, 52%');
 });
 
 test('file inspector reads an image and creates a SHA-256 report', async ({ page }) => {
@@ -404,8 +404,9 @@ test('invoice builder calculates totals and exports a PDF', async ({ page }) => 
 test('text encoder converts Unicode text using Base64', async ({ page }) => {
   await page.goto('/tools/text-encoder/');
   await page.getByLabel('Original text').fill('Minoak ✓');
-  await expect(page.locator('.encoder-output')).toContainText('TWlub2FrIOKcky==');
+  await expect(page.locator('.encoder-output')).toContainText('TWlub2FrIOKckw==');
   await page.getByRole('button', { name: 'Decode' }).click();
+  await page.getByLabel('Encoded text').fill('TWlub2FrIOKckw==');
   await expect(page.locator('.encoder-output')).toContainText('Minoak ✓');
 });
 
