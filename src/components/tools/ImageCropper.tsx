@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, ImagePlus, Crop, RefreshCw } from 'lucide-react';
+import { Download, ImagePlus, Crop } from 'lucide-react';
 import { IMAGE_LIMITS } from '../../lib/tool-logic';
 
 type CropState = { x: string; y: string; width: string; height: string };

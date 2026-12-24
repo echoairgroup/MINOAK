@@ -1,8 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import calculator from '../../components/tools/calculator';
+import CalculatorTool from '../../components/tools/Calculator';
 ---
 <SiteLayout title="Scientific calculator – free online tool" description="A free browser calculator with brackets, powers, percentages, constants and scientific functions. Safely evaluates maths expressions locally without executing JavaScript.">
   <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Scientific calculator</span></div><div class="eyebrow" style="margin-top:19px">Everyday maths / 014</div><h1>Calculator</h1><p>From quick sums to scientific expressions, with a history of recent calculations.</p></div></section>
-  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><calculator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Try (125 × 1.21) + 8, sqrt(144), sin(pi / 2) or max(12, 24).</h3><p>Trigonometry uses radians. The calculator supports square roots, logarithms, powers, rounding and min/max. It parses maths tokens rather than executing JavaScript.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><CalculatorTool client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Try (125 × 1.21) + 8, sqrt(144), sin(pi / 2) or max(12, 24).</h3><p>Trigonometry uses radians. The calculator supports square roots, logarithms, powers, rounding and min/max. It parses maths tokens rather than executing JavaScript.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
 </SiteLayout>

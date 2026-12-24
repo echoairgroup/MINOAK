@@ -30,7 +30,7 @@ export default function DateCalculator() {
         <div className="form-group"><label className="field-label" htmlFor="date-from">Start date</label><input className="field" id="date-from" type="date" value={from} onChange={(event) => setFrom(event.target.value)}/></div>
         <div className="form-group"><label className="field-label" htmlFor="date-to">End date</label><input className="field" id="date-to" type="date" value={to} onChange={(event) => setTo(event.target.value)}/></div>
       </div>
-      {'value' in difference ? <div className="date-answer"><strong>{difference.value.days.toLocaleString('en-US')}</strong><span>calendar days apart</span><div className="stats-inline"><span>Weeks: <b>{difference.value.weeks}</b></span><span>Approx. months: <b>{difference.value.monthsApprox}</b></span><span>Approx. years: <b>{difference.value.yearsApprox}</b></span></div></div> : <p className="status-message error">{difference.error}</p>}
+      {difference.value !== undefined ? <div className="date-answer"><strong>{difference.value.days.toLocaleString('en-US')}</strong><span>calendar days apart</span><div className="stats-inline"><span>Weeks: <b>{difference.value.weeks}</b></span><span>Approx. months: <b>{difference.value.monthsApprox}</b></span><span>Approx. years: <b>{difference.value.yearsApprox}</b></span></div></div> : <p className="status-message error">{difference.error}</p>}
     </section>
     <section className="result-panel">
       <div className="workspace-title"><div><h3>Add or subtract days</h3><p>Calculate a date in the past or future.</p></div><CalendarPlus size={19}/></div>

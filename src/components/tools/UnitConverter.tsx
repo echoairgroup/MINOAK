@@ -40,7 +40,7 @@ export default function UnitConverter() {
       <button className="unit-swap" type="button" aria-label="Swap units" onClick={() => { setFrom(to); setTo(from); }}><ArrowDownUp size={16}/></button>
       <div className="form-group"><label className="field-label" htmlFor="unit-to">To</label><select className="select" id="unit-to" value={to} onChange={(event) => setTo(event.target.value)}>{options.map(([id, unit]) => <option value={id} key={id}>{unit.label}</option>)}</select></div>
     </div>
-    <div className="unit-answer"><span>Converted value</span><strong aria-live="polite">{converted && 'result' in converted ? new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12 }).format(converted.result) : '—'}</strong><small>{converted && 'result' in converted ? units[to]?.label : converted?.error ?? 'Enter a value to convert.'}</small></div>
+    <div className="unit-answer"><span>Converted value</span><strong aria-live="polite">{converted && typeof converted.result === 'number' ? new Intl.NumberFormat('en-US', { maximumSignificantDigits: 12 }).format(converted.result) : '—'}</strong><small>{converted && typeof converted.result === 'number' ? units[to]?.label : converted?.error ?? 'Enter a value to convert.'}</small></div>
     {converted && 'error' in converted && <p className="status-message error" role="alert">{converted.error}</p>}
     <p className="privacy-note">Digital storage uses decimal kilobytes (1 KB = 1,000 bytes) and binary kibibytes (1 KiB = 1,024 bytes). Temperature and physical units use standard conversion factors.</p>
   </div>;

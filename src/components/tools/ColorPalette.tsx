@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, Download, Shuffle, SwatchBook } from 'lucide-react';
+import { Copy, Download, Shuffle, SwatchBook } from 'lucide-react';
 import { buildPalette, buildPaletteCss, buildPaletteJson, type PaletteSwatch } from '../../lib/tool-logic';
 
 const DEFAULT_COLOUR = '#B96C50';

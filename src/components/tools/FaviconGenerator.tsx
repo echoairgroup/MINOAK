@@ -25,7 +25,7 @@ async function makeIco(blobs: Blob[]): Promise<Blob> {
   view.setUint16(2, 1, true);
   view.setUint16(4, blobs.length, true);
   let offset = header.length;
-  blobs.forEach((blob, index) => {
+  blobs.forEach((_blob, index) => {
     const entry = 6 + index * 16;
     const size = index === 0 ? 16 : 32;
     header[entry] = size;
