@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FileInspector from '../../components/tools/FileInspector';
+---
+<SiteLayout title="File inspector – free online tool" description="Inspect local file metadata, image dimensions, PDF page counts and SHA-256 fingerprints. Download a JSON report without uploading your file.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>File inspector</span></div><div class="eyebrow" style="margin-top:19px">Files & security / 030</div><h1>File inspector</h1><p>Take a closer look at file details and create a useful inspection report.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><FileInspector client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Inspect the file name, MIME type and size, image dimensions, PDF page count and SHA-256 fingerprint.</h3><p>A file hash can help compare files, but it does not prove that a file is safe to open.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

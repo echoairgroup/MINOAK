@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import InvoiceBuilder from '../../components/tools/InvoiceBuilder';
+---
+<SiteLayout title="Invoice builder – free online tool" description="Create a simple invoice PDF with sender and customer details, line items, quantities, prices, tax and totals. Processed locally in your browser with no account.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Invoice builder</span></div><div class="eyebrow" style="margin-top:19px">Documents / 031</div><h1>Invoice builder</h1><p>Put together a simple invoice and export it as a neat PDF document.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><InvoiceBuilder client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Sender and customer details, invoice dates, up to 12 line items, currency, tax rate, subtotal and total due.</h3><p>Check local invoice requirements, applicable tax rules, registration details and payment terms. This tool is a document builder, not accounting software.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import XmlFormatter from '../../components/tools/XmlFormatter';
+---
+<SiteLayout title="XML formatter – free online tool" description="Format XML with readable indentation, validate well-formedness or minify whitespace. Uses the browser XML parser and keeps source data on your device.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>XML formatter</span></div><div class="eyebrow" style="margin-top:19px">Developer & data / 026</div><h1>XML formatter</h1><p>Turn compact XML into a structure that is easier to inspect and maintain.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><XmlFormatter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Format and minify XML while checking that it is well-formed.</h3><p>Well-formed XML is not necessarily valid against an XSD schema or application-specific rules.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

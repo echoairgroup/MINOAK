@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import GradientBuilder from '../../components/tools/GradientBuilder';
+---
+<SiteLayout title="CSS gradient builder – free online tool" description="Create linear CSS gradients with two to six colour stops, adjustable direction and live preview. Copy the CSS declaration or download a stylesheet.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>CSS gradient builder</span></div><div class="eyebrow" style="margin-top:19px">Design / 027</div><h1>CSS gradient builder</h1><p>Build a gradient visually and take the CSS straight into your project.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><GradientBuilder client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Add two to six stops, set each colour and position, and adjust the direction from 0 to 360 degrees.</h3><p>Exports a standard linear-gradient declaration without libraries or external assets.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

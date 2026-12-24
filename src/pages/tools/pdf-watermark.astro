@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PdfWatermark from '../../components/tools/PdfWatermark';
+---
+<SiteLayout title="PDF watermark – free online tool" description="Add a diagonal or horizontal text watermark to all PDF pages. Adjust colour, font size, opacity and position, then download a new PDF processed in your browser.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>PDF watermark</span></div><div class="eyebrow" style="margin-top:19px">Documents / 028</div><h1>PDF watermark</h1><p>Stamp every page with a clear label while keeping the original document unchanged.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><PdfWatermark client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Choose the text, colour, opacity, font size and placement. The same mark is applied to every page.</h3><p>The output is a separate PDF. Always inspect the new file before sharing it.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>
