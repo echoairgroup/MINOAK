@@ -2,16 +2,52 @@
 
 Small tools. Properly made.
 
-A static-first collection of practical browser tools. The first release is intentionally account-free: supported files and text are processed on the visitor's device, not uploaded to a MINOAK server.
+MINOAK is a static-first collection of practical browser tools. The basic tools do not require an account. Supported documents, images, text and structured data are processed on the visitor's device rather than uploaded to a MINOAK processing server.
 
 ## Stack
 
-- Astro (static pages and SEO-friendly routes)
-- React islands for interactive tools
-- TypeScript and a project-owned CSS design system
-- `pdf-lib` for local PDF merging
-- `qrcode` for local QR generation
-- Canvas APIs for local image processing
+- Astro for static, SEO-friendly pages
+- React islands and TypeScript for interactive tools
+- Project-owned responsive CSS design system
+- `pdf-lib` for local PDF reading, splitting and merging
+- `qrcode` for local QR code generation
+- Browser Canvas APIs for local image processing
+- Web App Manifest and Service Worker for installable/offline app-shell support
+- Browser `localStorage` for a small recent-tools list on the current device
+
+## Current tools
+
+### Images
+- **Image compressor:** batch process up to 20 images; export JPEG, PNG or WebP with optional maximum dimensions and quality settings.
+- **Image cropper:** crop with percentage coordinates or original, square, landscape and portrait presets.
+
+### PDFs
+- **PDF merger:** combine files, reorder individual pages, rotate pages and remove pages before export.
+- **PDF splitter:** select page numbers and ranges, then create separate PDF downloads for each group.
+
+### QR codes
+- **QR generator:** create PNG and SVG QR codes for a URL or text, with colour contrast checks.
+- **QR templates:** create Wi-Fi, URL, email, phone, SMS and vCard QR codes. Treat Wi-Fi codes as credentials: anyone who scans one may be able to read the encoded network details.
+
+### Design and web publishing
+- **Colour palette:** create a five-colour palette and export CSS variables or JSON.
+- **Contrast checker:** test foreground/background pairs against WCAG contrast guidance and get a suggested AA foreground colour.
+- **Meta preview:** preview search snippets and social cards, then copy title, description, Open Graph and X/Twitter tags.
+- **Favicon generator:** create ICO, SVG and PNG favicon/app-icon files from initials or uploaded artwork.
+
+### Text and developer tools
+- **Text counter:** count words, characters, sentences, lines and paragraphs; apply text transformations and view an approximate English Flesch Reading Ease score.
+- **Text diff:** compare two text versions line by line, with additions, removals and unchanged lines.
+- **JSON formatter:** validate, format, minify and optionally sort object keys in JSON.
+
+## Privacy and offline use
+
+- There is **no application backend or database** for the current tool set.
+- File and text processing happens locally in the browser. The source content is not sent to a MINOAK processing API.
+- Recent tools are stored in browser `localStorage`; that history belongs to the current browser profile and is not synced between devices.
+- The Service Worker caches the static app shell and available tool pages/assets for offline navigation. Offline availability depends on the pages and assets having been cached successfully while online; browser storage can be cleared by the user or browser.
+- Offline mode does not back up source files, sync data, or provide cloud storage.
+- The text readability score is an English-language estimate based on heuristic syllable counting. It is an editing aid, not a definitive measure.
 
 ## Development
 
@@ -44,7 +80,7 @@ The project stays on Firebase's no-cost Spark plan. Do not attach a Cloud Billin
 
 To trigger a deployment manually, open the repository's **Actions** tab, select **Deploy MINOAK to Firebase Hosting**, click **Run workflow**, choose `main`, and click **Run workflow** again.
 
-Firebase Hosting's currently documented no-cost quota is 10 GB of stored Hosting content and 10 GB/month of data transfer. On Spark, reaching the quota disables the affected Hosting service until the quota period resets; it does not automatically bill an overage. Monitor actual use.
+Monitor actual usage and the current Firebase Spark Hosting quotas in the Firebase console. Do not enable billing for this project.
 
 ### GitHub Pages (backup target)
 
@@ -52,25 +88,15 @@ Firebase Hosting's currently documented no-cost quota is 10 GB of stored Hosting
 - Public URL: https://echoairgroup.github.io/MINOAK/
 - Workflow: `.github/workflows/deploy.yml`
 
-GitHub Pages remains available as a separate fallback. Each hosting target gets its own correct base path and canonical URL.
-
-## Current tools
-
-- Image compressor: local image decoding and canvas export (JPEG, PNG, WebP), with optional maximum dimensions
-- PDF merger: local PDF parsing, page ordering and merging
-- QR code generator: local PNG generation with adjustable colours
-- Colour palette builder: local colour harmony generation and clipboard copy
-- Meta previewer: local title/description preview and character guidance
-- Text counter: local word, character, sentence and line counts, plus text formatting actions
-- Contrast checker: local foreground/background contrast ratio with WCAG AA and AAA guidance
+GitHub Pages remains available as a separate fallback. Each hosting target gets its own base path and canonical URL.
 
 ## Product decisions
 
-- No login wall for basic tools.
+- No login wall for the current tool set.
 - No file upload backend for tools that can run locally.
-- No third-party font, icon or analytics request in the initial build.
+- No database for local-only preferences or recent tools.
 - No fake ratings, usage numbers, testimonials or payment buttons.
-- Pricing, accounts and monetization will be added only after the free tools are validated and the required account/payment arrangements are ready.
+- Accounts, cloud sync, shared files or other server-dependent features would need a separate backend/data design if added later.
 
 ## Source and reuse
 
