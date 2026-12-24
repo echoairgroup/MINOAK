@@ -44,6 +44,9 @@ export default function QrTemplates() {
     if (template === 'wifi') {
       if (!values.ssid.trim()) throw new Error('Enter the Wi-Fi network name (SSID).');
       const security = values.security === 'nopass' ? 'nopass' : values.security;
+      if (security !== 'nopass' && !values.password) throw new Error('Enter the Wi-Fi password, or choose No password.');
+      if (values.ssid.length > 32) throw new Error('Wi-Fi network names must be 32 characters or fewer.');
+      if (values.password.length > 64) throw new Error('Wi-Fi passwords must be 64 characters or fewer.');
       return 'WIFI:T:' + security + ';S:' + wifiEscape(values.ssid) + ';' + (security === 'nopass' ? '' : 'P:' + wifiEscape(values.password) + ';') + 'H:' + (values.hidden === 'true' ? 'true' : 'false') + ';;';
     }
     if (template === 'email') {
@@ -63,8 +66,8 @@ export default function QrTemplates() {
     if (!values.name.trim()) throw new Error('Enter at least a contact name.');
     if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(values.email.trim())) throw new Error('Enter a valid contact email address.');
     if (values.phone && !/^\+?[0-9 ()-]{6,24}$/u.test(values.phone.trim())) throw new Error('Enter a valid contact phone number.');
-    const escapeVCard = (value: string) => value.replaceAll('\\\\', '\\\\\\\\').replace(/\r?\n/gu, '\\\\n').replace(/([,;])/gu, '\\\\$1');
-    return ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + escapeVCard(values.name.trim()), values.company ? 'ORG:' + escapeVCard(values.company.trim()) : '', values.phone ? 'TEL:' + values.phone.trim() : '', values.email ? 'EMAIL:' + values.email.trim() : '', 'END:VCARD'].filter(Boolean).join('\\r\\n');
+    const escapeVCard = (value: string) => value.replaceAll('\\', '\\\\').replace(/\r?\n/gu, '\\n').replace(/([,;])/gu, '\\$1');
+    return ['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + escapeVCard(values.name.trim()), values.company ? 'ORG:' + escapeVCard(values.company.trim()) : '', values.phone ? 'TEL:' + values.phone.trim() : '', values.email ? 'EMAIL:' + values.email.trim() : '', 'END:VCARD'].filter(Boolean).join('\r\n');
   }
 
   async function generate() {
