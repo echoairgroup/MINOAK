@@ -144,7 +144,7 @@ export default function ContrastChecker() {
           <strong className="contrast-ratio">{ratio.toFixed(2)}<small>:1</small></strong>
         </div>
         <div className="contrast-result-note">
-          <span className="contrast-dot" aria-hidden="true" />
+          <span className={ratio >= 4.5 ? "contrast-dot" : "contrast-dot is-low"} aria-hidden="true" />
           <span>{ratio >= 4.5 ? 'Good contrast for normal text' : ratio >= 3 ? 'Suitable for large text only' : 'Low contrast — choose another colour'}</span>
         </div>
       </div>
