@@ -355,7 +355,12 @@ test('gradient builder updates its preview when a colour changes', async ({ page
   await page.goto('/tools/css-gradient-builder/');
   const preview = page.locator('.gradient-preview');
   await expect(preview).toHaveAttribute('style', /linear-gradient/);
-  await page.getByLabel('Stop 1 colour').fill('#112233');
+  await page.getByLabel('Stop 1 colour').evaluate((element) => {
+    const input = element;
+    input.value = '#112233';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
   await expect(preview).toHaveAttribute('style', /#112233/i);
 });
 
@@ -395,8 +400,11 @@ test('invoice builder calculates totals and exports a PDF', async ({ page }) => 
   await page.goto('/tools/invoice-builder/');
   await page.getByLabel('Customer / recipient name').fill('Example Customer');
   await expect(page.locator('.invoice-total-breakdown')).toContainText('€121.00');
-  const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Create invoice PDF' }).click();
+  const invoiceLink = page.locator('a[download="INV-001.pdf"]');
+  await expect(invoiceLink).toBeVisible();
+  const downloadPromise = page.waitForEvent('download');
+  await invoiceLink.click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('INV-001.pdf');
 });
