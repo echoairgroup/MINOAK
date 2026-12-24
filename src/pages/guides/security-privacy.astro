@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Privacy and security guide – browser tools and safe data" description="Learn what MINOAK processes locally, what browser storage means, how to handle password generation and why hashes and encoded text are not encryption.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Privacy and security</span></div><div class="eyebrow" style="margin-top:19px">Privacy & security · 5 min read</div><h1>Understand what stays on your device.</h1><p>Browser-first tools can reduce file uploads, but it is still worth understanding what they do and do not protect.</p></div></section>
+  <section class="content-wrap"><div class="container content-narrow">
+    <h2>Local processing is not cloud storage</h2><p>MINOAK's supported file and text features run in the current browser. Source files are read locally for the operation and are not sent to a MINOAK processing API. The website itself still has to load its pages and JavaScript assets from hosting.</p>
+    <h2>Offline mode caches the app, not your files</h2><p>The Service Worker can cache available pages and supporting website assets after they have been loaded online. This lets some pages open without a connection. It does not back up source documents, synchronise work or create a cloud account. Browser storage can be cleared by you or by browser settings.</p>
+    <h2>Use password generation carefully</h2><p>The <a href="/tools/password-generator/">password generator</a> uses the browser's cryptographic random-number generator. It does not keep a password vault or store generated values on a MINOAK server. Copy generated passwords into a trusted password manager, do not reuse them across accounts and avoid showing them on shared screens.</p>
+    <h2>A hash is not encryption</h2><p>The <a href="/tools/hash-generator/">hash generator</a> creates a fingerprint using SHA-256, SHA-384 or SHA-512. Hashing is one-way; it does not hide the original content or prove that a file is safe. Similarly, Base64 and URL encoding are formats, not protection. Do not use them to conceal passwords or confidential information.</p>
+    <h2>Review files before sharing</h2><p>A PDF watermark or file metadata report does not certify a document. Inspect the exported result in the software where it will be used. Treat QR codes containing Wi-Fi credentials, email addresses or phone numbers as information that can be read by anyone who scans them.</p>
+    <p><a href="/tools/file-inspector/">Inspect a file</a> or <a href="/tools/">browse all tools</a>.</p>
+  </div></section>
+</SiteLayout>

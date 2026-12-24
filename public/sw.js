@@ -10,7 +10,7 @@ const PRECACHE = [
   'tools/calculator/', 'tools/unit-converter/', 'tools/date-calculator/', 'tools/focus-timer/',
   'tools/password-generator/', 'tools/hash-generator/', 'tools/file-inspector/',
   'tools/meta-preview/', 'tools/slug-generator/',
-  'guides/', 'guides/image-formats/', 'guides/pdf-privacy/', 'guides/page-metadata/', 'guides/qr-codes/', 'guides/offline-tools/'
+  'guides/', 'guides/image-formats/', 'guides/pdf-privacy/', 'guides/page-metadata/', 'guides/qr-codes/', 'guides/offline-tools/', 'guides/everyday-toolbox/', 'guides/security-privacy/'
 ];
 
 async function cachePageAndAssets(cache, pageUrl, response) {
