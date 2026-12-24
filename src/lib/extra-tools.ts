@@ -290,3 +290,116 @@ export function buildGradientCss(angle: number, stops: readonly { color: string;
   }
   return 'linear-gradient(' + angle + 'deg, ' + stops.map((stop) => stop.color.toUpperCase() + ' ' + stop.position + '%').join(', ') + ')';
 }
+
+
+/** Small scientific expression evaluator; never evaluates JavaScript source. */
+export function calculateExpression(source: string): number {
+  if (!source.trim()) throw new Error('Enter a calculation first.');
+  if (source.length > 180) throw new Error('Keep a calculation under 180 characters.');
+  const tokenPattern = /\s*([0-9]+(?:\.[0-9]*)?(?:e[+-]?[0-9]+)?|\.[0-9]+(?:e[+-]?[0-9]+)?|[a-z]+|\*\*|[()+\-*/%,])/iy;
+  const tokens: string[] = [];
+  let offset = 0;
+  while (offset < source.length) {
+    tokenPattern.lastIndex = offset;
+    const match = tokenPattern.exec(source);
+    if (!match) throw new Error('Use numbers, brackets and supported maths operators only.');
+    tokens.push(match[1].toLowerCase());
+    offset = tokenPattern.lastIndex;
+    if (tokens.length > 100) throw new Error('This calculation has too many parts.');
+  }
+
+  let position = 0;
+  const peek = () => tokens[position];
+  const take = () => tokens[position++];
+  const functions: Record<string, (values: number[]) => number> = {
+    abs: ([value]) => Math.abs(value),
+    sqrt: ([value]) => Math.sqrt(value),
+    round: ([value]) => Math.round(value),
+    floor: ([value]) => Math.floor(value),
+    ceil: ([value]) => Math.ceil(value),
+    sin: ([value]) => Math.sin(value),
+    cos: ([value]) => Math.cos(value),
+    tan: ([value]) => Math.tan(value),
+    log: ([value]) => Math.log10(value),
+    ln: ([value]) => Math.log(value),
+    min: (values) => Math.min(...values),
+    max: (values) => Math.max(...values),
+  };
+
+  function primary(): number {
+    const token = take();
+    if (token === undefined) throw new Error('The calculation is incomplete.');
+    if (token === '(') {
+      const value = expression();
+      if (take() !== ')') throw new Error('Add a closing bracket.');
+      return value;
+    }
+    if (token === 'pi') return Math.PI;
+    if (token === 'e') return Math.E;
+    if (/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/u.test(token)) return Number(token);
+    if (functions[token]) {
+      if (take() !== '(') throw new Error('Use ' + token + '(...) for a function.');
+      const values = [expression()];
+      while (peek() === ',') {
+        take();
+        values.push(expression());
+      }
+      if (take() !== ')') throw new Error('Add a closing bracket after ' + token + '().');
+      if ((token === 'min' || token === 'max') ? values.length < 2 : values.length !== 1) {
+        throw new Error(token + ' expects ' + (token === 'min' || token === 'max' ? 'at least two' : 'one') + ' argument(s).');
+      }
+      if (['sqrt', 'log', 'ln'].includes(token) && values[0] < 0 || ['log', 'ln'].includes(token) && values[0] === 0) {
+        throw new Error('This function needs a positive input.');
+      }
+      return functions[token](values);
+    }
+    throw new Error('Unexpected value: ' + token);
+  }
+
+  function unary(): number {
+    if (peek() === '+') {
+      take();
+      return unary();
+    }
+    if (peek() === '-') {
+      take();
+      return -unary();
+    }
+    return primary();
+  }
+
+  function power(): number {
+    const base = unary();
+    if (peek() === '**') {
+      take();
+      return base ** power();
+    }
+    return base;
+  }
+
+  function term(): number {
+    let value = power();
+    while (peek() === '*' || peek() === '/' || peek() === '%') {
+      const operator = take();
+      const right = power();
+      if ((operator === '/' || operator === '%') && right === 0) throw new Error('Division by zero is not allowed.');
+      value = operator === '*' ? value * right : operator === '/' ? value / right : value % right;
+    }
+    return value;
+  }
+
+  function expression(): number {
+    let value = term();
+    while (peek() === '+' || peek() === '-') {
+      const operator = take();
+      const right = term();
+      value = operator === '+' ? value + right : value - right;
+    }
+    return value;
+  }
+
+  const result = expression();
+  if (position !== tokens.length) throw new Error('Unexpected token: ' + peek());
+  if (!Number.isFinite(result)) throw new Error('The result is outside the supported number range.');
+  return result;
+}
