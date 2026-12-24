@@ -167,7 +167,7 @@ test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ p
   await page.getByRole('button', { name: 'Swap foreground and background colours' }).click();
   await expect(page.getByLabel('Text / foreground')).toHaveValue('#F5F4EF');
   await expect(page.getByLabel('Background')).toHaveValue('#6E6E6E');
-  await expect(ratio).toHaveText('4.54:1');
+  await expect(ratio).toHaveText('4.63:1');
 });
 
 test('mobile menu opens, closes with Escape and returns keyboard focus', async ({ page }) => {
