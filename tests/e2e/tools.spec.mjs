@@ -156,8 +156,8 @@ test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ p
   const ratio = page.locator('.contrast-ratio');
   await expect(ratio).toHaveText('13.26:1');
 
-  await page.getByLabel('Text / foreground').fill('#767676');
-  await expect(ratio).toHaveText('4.54:1');
+  await page.getByLabel('Text / foreground').fill('#6E6E6E');
+  await expect(ratio).toHaveText('4.63:1');
 
   const normalAa = page.locator('.contrast-check-row').nth(0);
   const normalAaa = page.locator('.contrast-check-row').nth(1);
@@ -166,7 +166,7 @@ test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ p
 
   await page.getByRole('button', { name: 'Swap foreground and background colours' }).click();
   await expect(page.getByLabel('Text / foreground')).toHaveValue('#F5F4EF');
-  await expect(page.getByLabel('Background')).toHaveValue('#767676');
+  await expect(page.getByLabel('Background')).toHaveValue('#6E6E6E');
   await expect(ratio).toHaveText('4.54:1');
 });
 
