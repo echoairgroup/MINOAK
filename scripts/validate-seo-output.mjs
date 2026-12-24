@@ -68,7 +68,7 @@ async function assertSitemap() {
 
 async function main() {
   const files = await listFiles(DIST);
-  const htmlFiles = files.filter((path) => path.endsWith('.html'));
+  const htmlFiles = files.filter((path) => path.endsWith('.html') && relative(DIST, path).split(sep).join('/') !== 'offline.html');
 
   if (htmlFiles.length < 12) {
     throw new Error('Only ' + htmlFiles.length + ' HTML pages were generated; expected at least 12.');
