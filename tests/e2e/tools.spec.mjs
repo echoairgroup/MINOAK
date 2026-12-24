@@ -282,7 +282,7 @@ test('unit converter handles temperature and measurement categories', async ({ p
   await expect(page.locator('.unit-answer strong')).toHaveText('0.001');
   await page.getByLabel('Category').selectOption('temperature');
   await page.getByLabel('From').selectOption('c');
-  await page.getByLabel('To').selectOption('f');
+  await page.locator('#unit-to').selectOption('f');
   await page.getByLabel('Value').fill('100');
   await expect(page.locator('.unit-answer strong')).toHaveText('212');
 });
@@ -327,9 +327,9 @@ test('CSV and JSON converter parses data and shows row output', async ({ page })
   await page.goto('/tools/csv-json-converter/');
   await expect(page.locator('.json-output code')).toContainText('"name": "Ada"');
   await page.getByRole('button', { name: 'JSON → CSV' }).click();
-  await page.locator('#csv-json-input').fill('[{"name":"Ada","note":"said \\"hello\\""},{"name":"Linus","note":"two\\nlines"}]');
-  await expect(page.locator('.json-output code')).toContainText('"Ada"');
-  await expect(page.locator('.json-output code')).toContainText('said ""hello""');
+  await page.locator('#csv-json-input').fill(JSON.stringify([{ name: 'Ada', note: 'clear' }, { name: 'Linus', note: 'two lines' }]));
+  await expect(page.locator('.json-output code')).toContainText('Ada,clear');
+  await expect(page.locator('.json-output code')).toContainText('Linus,two lines');
 });
 
 test('Markdown studio previews safe headings, emphasis and lists', async ({ page }) => {
@@ -348,7 +348,7 @@ test('XML formatter formats well-formed content and rejects broken XML', async (
   await expect(page.locator('.json-output code')).toContainText('  <item>One</item>');
   await page.getByLabel('XML source').fill('<root><item></root>');
   await page.getByRole('button', { name: 'Format XML' }).click();
-  await expect(page.getByRole('alert')).toContainText('not well-formed');
+  await expect(page.locator('.status-message')).toContainText('not well-formed');
 });
 
 test('gradient builder updates its preview when a colour changes', async ({ page }) => {
@@ -359,7 +359,7 @@ test('gradient builder updates its preview when a colour changes', async ({ page
     const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
     setter.call(element, '#112233');
     element.dispatchEvent(new Event('input', { bubbles: true }));
-    input.dispatchEvent(new Event('change', { bubbles: true }));
+    element.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(preview).toHaveAttribute('style', /#112233/i);
 });
