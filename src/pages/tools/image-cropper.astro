@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ImageCropper from '../../components/tools/ImageCropper';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="Crop images online – free image cropper" description="Crop JPEG, PNG and WebP images online using exact percentage coordinates or common aspect-ratio presets. Preview and download a PNG locally in your browser.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Image cropper</span></div><div class="eyebrow" style="margin-top:19px">Image tools / 009</div><h1>Image cropper</h1><p>Choose the area you need, use a familiar aspect ratio and export a clean cropped image.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><ImageCropper client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>How it works</h3><p>Upload an image, choose a preset or enter the left, top, width and height as percentages of the original image.</p></div><div class="aside-block"><h3>Presets</h3><ul><li>Original image ratio.</li><li>Square 1:1.</li><li>Landscape 16:9.</li><li>Portrait 3:4.</li></ul></div><div class="aside-block"><div class="privacy-note"><Icon name="shield" size={14}/> The image is cropped by your browser and is not uploaded.</div></div></aside></div></section>
+</SiteLayout>

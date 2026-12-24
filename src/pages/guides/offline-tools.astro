@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+---
+<SiteLayout title="How MINOAK works offline and handles your files" description="Understand MINOAK’s installable offline mode, what browser assets are cached and why documents and images remain local to your device.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Offline tools and privacy</span></div><div class="eyebrow" style="margin-top:19px">Privacy · 3 min read</div><h1>Tools that stay close to home.</h1><p>What offline mode saves, what it does not save and where your files are processed.</p></div></section>
+  <section class="content-wrap"><div class="container content-narrow">
+    <h2>What offline mode does</h2><p>After the site has loaded while you are online, MINOAK can cache its pages and supporting files so the app shell and available tool pages can open without a connection. A service worker manages that cache. New versions replace the previous cache when the site updates.</p>
+    <h2>What offline mode does not do</h2><p>Offline mode does not synchronise your documents to a cloud account, create a MINOAK account or guarantee that every browser feature is available without a connection. A browser may clear cached data, and an external resource or permission may still require an internet connection.</p>
+    <h2>Where your files go</h2><p>Image compression, cropping, PDF merging and splitting, QR generation, text comparisons and JSON formatting run on your device. MINOAK does not need a file-processing backend for these tasks. The tools do not send your source files to a MINOAK server.</p>
+    <h2>Recent tools</h2><p>The tools page can remember a short list of recently opened tools using local browser storage. That list stays in this browser profile and can be cleared by removing site data in your browser settings.</p>
+  </div></section>
+</SiteLayout>

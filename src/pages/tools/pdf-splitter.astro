@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PdfSplitter from '../../components/tools/PdfSplitter';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="Split PDF pages online – free PDF splitter" description="Split a PDF into separate documents by page number or range. Create several page groups and download each PDF locally in your browser, without uploading documents.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>PDF splitter</span></div><div class="eyebrow" style="margin-top:19px">PDF tools / 008</div><h1>PDF splitter</h1><p>Choose exact pages or page ranges and create separate PDF files. Your original stays untouched.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><PdfSplitter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>How it works</h3><p>Choose a PDF, enter page ranges and use a semicolon to create a separate output for each group.</p></div><div class="aside-block"><h3>Page format</h3><p><strong>1-3, 5; 6-8</strong> creates two files: pages 1, 2, 3 and 5 in the first, then pages 6, 7 and 8 in the second.</p></div><div class="aside-block"><h3>Limits and privacy</h3><ul><li>One input PDF up to 100 MB.</li><li>Password-protected PDFs may not open.</li><li>The original file is never modified.</li></ul><div class="privacy-note"><Icon name="shield" size={14}/> PDF processing happens locally on your device.</div></div></aside></div></section>
+</SiteLayout>

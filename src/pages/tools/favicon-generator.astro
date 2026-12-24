@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FaviconGenerator from '../../components/tools/FaviconGenerator';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="Favicon generator – create ICO, SVG and app icons" description="Create website favicons and app icons from initials or an image. Export ICO, SVG and multiple PNG sizes in your browser for free, with no account or image upload.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Favicon generator</span></div><div class="eyebrow" style="margin-top:19px">Web tools / 011</div><h1>Favicon generator</h1><p>Make a compact brand mark for browser tabs, bookmarks and mobile home screens.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><FaviconGenerator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>What is included?</h3><ul><li>ICO with 16 px and 32 px images.</li><li>PNG at 16, 32, 48, 180, 192 and 512 px.</li><li>SVG wrapper for flexible embedding.</li></ul></div><div class="aside-block"><h3>Design advice</h3><p>Keep the mark simple and check the smallest preview. Fine details tend to disappear at 16 pixels.</p></div><div class="aside-block"><div class="privacy-note"><Icon name="shield" size={14}/> Image files are processed on your device.</div></div></aside></div></section>
+</SiteLayout>

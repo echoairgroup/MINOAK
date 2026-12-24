@@ -1,0 +1,9 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import JsonFormatter from '../../components/tools/JsonFormatter';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="JSON formatter and validator – pretty print or minify" description="Validate JSON, format it with indentation, minify it or sort object keys. Copy or download the result. The JSON is parsed locally and never sent to a server.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>JSON formatter</span></div><div class="eyebrow" style="margin-top:19px">Developer tools / 013</div><h1>JSON formatter</h1><p>Validate and tidy structured data, or minify it when you need a smaller payload.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><JsonFormatter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Format or minify</h3><p>Format adds readable indentation. Minify removes unnecessary whitespace while keeping the JSON data intact.</p></div><div class="aside-block"><h3>Sort keys</h3><p>Optional alphabetical sorting applies recursively to objects. Array order is preserved.</p></div><div class="aside-block"><div class="privacy-note"><Icon name="shield" size={14}/> JSON stays in your browser. Do not paste secrets into public websites or shared devices.</div></div></aside></div></section>
+</SiteLayout>
