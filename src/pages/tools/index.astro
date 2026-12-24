@@ -12,14 +12,14 @@ const items = [
 ];
 ---
 <SiteLayout title="Free online tools" description="Browse free online tools for image compression, PDF merging, QR codes, colour palettes, WCAG contrast checks, meta previews and word counting.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection</div><h1>Free online tools for everyday tasks.</h1><p>Compress images, merge PDFs, create QR codes, build colour palettes, preview page metadata and count words or characters. Choose a tool and get started.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection</div><h1>Free online tools for everyday tasks.</h1><p>Compress images, merge PDFs, create QR codes, build colour palettes, preview page metadata check colour contrast and count words or characters. Choose a tool and get started.</p></div></section>
   <section class="section"><div class="container">
     <div class="tools-search-row">
       <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
       <span class="tools-count" id="tools-count" aria-live="polite">7 tools</span>
     </div>
     <div class="tools-index" id="tools-grid">
-      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`}>
+      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`.toLowerCase()}>
         <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
         <div class="tools-index-copy">
           <span class="tools-index-category">{item.category}</span>
