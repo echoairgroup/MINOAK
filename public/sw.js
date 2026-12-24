@@ -1,0 +1,71 @@
+const CACHE_NAME = 'minoak-shell-v1';
+const PRECACHE = [
+  '', 'offline.html', 'tools/',
+  'tools/image-compressor/', 'tools/pdf-merger/', 'tools/qr-generator/',
+  'tools/color-palette/', 'tools/meta-preview/', 'tools/text-counter/',
+  'tools/contrast-checker/', 'tools/pdf-splitter/', 'tools/image-cropper/',
+  'tools/text-diff/', 'tools/favicon-generator/', 'tools/qr-templates/',
+  'tools/json-formatter/', 'guides/', 'guides/image-formats/',
+  'guides/pdf-privacy/', 'guides/page-metadata/', 'guides/qr-codes/',
+  'guides/offline-tools/'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const base = self.registration.scope;
+    await Promise.allSettled(PRECACHE.map(async (path) => {
+      const url = new URL(path, base);
+      const response = await fetch(url, { cache: 'reload' });
+      if (response.ok && response.type === 'basic') await cache.put(url, response);
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) => name.startsWith('minoak-') && name !== CACHE_NAME).map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        const offline = await caches.match(new URL('offline.html', self.registration.scope));
+        return offline || new Response('You are offline. Reconnect to load this page.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      return new Response('', { status: 504, statusText: 'Offline' });
+    }
+  })());
+});

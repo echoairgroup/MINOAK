@@ -1,0 +1,12 @@
+{
+  "id": "./",
+  "name": "MINOAK — Small tools. Properly made.",
+  "short_name": "MINOAK",
+  "description": "A focused collection of practical browser tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#f5f4ef",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

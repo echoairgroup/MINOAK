@@ -3,21 +3,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 const tools = [
   { title: 'Image compressor', description: 'Make image files smaller without a complicated editing app.', category: 'Images', href: '/tools/image-compressor/', icon: 'image' },
-  { title: 'PDF merger', description: 'Bring several PDF documents together in the order you choose.', category: 'PDF', href: '/tools/pdf-merger/', icon: 'pdf' },
-  { title: 'QR code generator', description: 'Create a clean QR code for a link, note or contact detail.', category: 'QR codes', href: '/tools/qr-generator/', icon: 'qr' },
-  { title: 'Colour palette', description: 'Build a five-colour palette from a colour you already like.', category: 'Design', href: '/tools/color-palette/', icon: 'palette' },
-  { title: 'Meta preview', description: 'Draft a page title and description before publishing.', category: 'Web', href: '/tools/meta-preview/', icon: 'web' },
-  { title: 'Text counter', description: 'Count words and characters, then tidy up your copy.', category: 'Text', href: '/tools/text-counter/', icon: 'text' },
-  { title: 'Contrast checker', description: 'Check colour pairs against WCAG contrast guidance.', category: 'Design', href: '/tools/contrast-checker/', icon: 'contrast' },
+  { title: 'PDF merger', description: 'Bring several PDF documents together, page by page.', category: 'PDF', href: '/tools/pdf-merger/', icon: 'pdf' },
+  { title: 'QR code generator', description: 'Create a clean QR code for a link or text in PNG or SVG.', category: 'QR codes', href: '/tools/qr-generator/', icon: 'qr' },
+  { title: 'Colour palette', description: 'Build a five-colour palette and export CSS or JSON.', category: 'Design', href: '/tools/color-palette/', icon: 'palette' },
+  { title: 'Meta preview', description: 'Preview search snippets and social sharing cards.', category: 'Web', href: '/tools/meta-preview/', icon: 'web' },
+  { title: 'Text counter', description: 'Count words and characters and estimate reading ease.', category: 'Text', href: '/tools/text-counter/', icon: 'text' },
+  { title: 'Contrast checker', description: 'Check colour pairs and get an accessible colour suggestion.', category: 'Design', href: '/tools/contrast-checker/', icon: 'contrast' },
+  { title: 'PDF splitter', description: 'Extract page ranges into separate PDF downloads.', category: 'PDF', href: '/tools/pdf-splitter/', icon: 'pdf' },
+  { title: 'Image cropper', description: 'Crop images with exact dimensions and practical presets.', category: 'Images', href: '/tools/image-cropper/', icon: 'image' },
+  { title: 'Text diff', description: 'See the difference between two text versions.', category: 'Text', href: '/tools/text-diff/', icon: 'text' },
+  { title: 'Favicon generator', description: 'Create favicon and app-icon files from a mark or image.', category: 'Web', href: '/tools/favicon-generator/', icon: 'web' },
+  { title: 'QR templates', description: 'Make Wi-Fi, contact, email, phone and SMS QR codes.', category: 'QR codes', href: '/tools/qr-templates/', icon: 'qr' },
+  { title: 'JSON formatter', description: 'Validate, format, minify and tidy structured JSON.', category: 'Developer tools', href: '/tools/json-formatter/', icon: 'code' },
 ];
 ---
-<SiteLayout title="Free online tools for images, PDFs and text" description="Use free browser-based tools to compress images, merge PDF files, generate QR codes, build colour palettes, preview meta tags, check colour contrast and count text. No account needed.">
+<SiteLayout title="Free online tools for images, PDFs and text" description="Use 13 free browser-based tools to work with images, PDFs, QR codes, colours, web metadata, text and JSON. No account needed.">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="eyebrow">A small collection of useful things</div>
         <h1 class="display-title">A few good tools.<br/><em>Ready when you are.</em></h1>
-        <p class="lede">Compress a picture, bring PDFs together, make a QR code or check a colour pair. No account is needed, and supported tools do their work right here in your browser.</p>
+        <p class="lede">Crop or compress images, organise PDFs, create QR codes, format JSON or compare text. No account is needed, and supported tools do their work right here in your browser.</p>
         <div class="hero-links"><a class="primary-button" href="/tools/">Browse all tools <Icon name="arrow" size={14}/></a><a class="text-link" href="/about/">Why Minoak? <Icon name="external" size={14}/></a></div>
         <div class="hero-note"><Icon name="shield" size={14}/> No sign-up. No file upload for tools that run locally.</div>
       </div>
@@ -48,7 +54,7 @@ const tools = [
 
   <section class="section" id="tools">
     <div class="container">
-      <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>Start with what you need.</h2></div><p>A focused collection for files, pages, colours and words. Open a tool and get straight to work.</p></div>
+      <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>Start with what you need.</h2></div><p>Thirteen practical tools for files, pages, colours, data and words. Open a tool and get straight to work.</p></div>
       <div class="tools-index">
         {tools.map((tool, index) => <a class="tools-index-item" href={tool.href}>
           <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
@@ -68,9 +74,9 @@ const tools = [
     <div class="container">
       <div class="section-header"><div><div class="eyebrow">A few principles</div><h2>Made for the job at hand.</h2></div><p>Small utilities should be easy to understand, careful with your files and honest about what they can and cannot do.</p></div>
       <div class="principle-grid">
-        <article class="principle"><span class="principle-number">01 / LOCAL BY DEFAULT</span><h3>Your files stay here.</h3><p>Image, PDF and text tasks that can run in the browser are processed on your device, not uploaded to a Minoak app server.</p></article>
+        <article class="principle"><span class="principle-number">01 / LOCAL BY DEFAULT</span><h3>Your files stay here.</h3><p>Image, PDF, QR, text and data tasks that can run in the browser are processed on your device, not uploaded to a MINOAK app server.</p></article>
         <article class="principle"><span class="principle-number">02 / NO ACCOUNT</span><h3>Open and get on with it.</h3><p>The current tools are available without signing up or handing over an email address.</p></article>
-        <article class="principle"><span class="principle-number">03 / CLEAR LIMITS</span><h3>Keep the original.</h3><p>Browser formats and file features have limits. Check the result before you replace a source file or share it.</p></article>
+        <article class="principle"><span class="principle-number">03 / CLEAR LIMITS</span><h3>Keep the original.</h3><p>Browser formats and file features have limits. Check the result before you replace a source file or share it. You can also install MINOAK to open cached tool pages offline.</p></article>
       </div>
     </div>
   </section>

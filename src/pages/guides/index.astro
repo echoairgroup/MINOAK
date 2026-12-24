@@ -4,9 +4,18 @@ const guides = [
   { title: 'Choosing the right image format', category: 'Images · 4 min read', desc: 'A practical guide to JPEG, PNG and WebP, and when each one makes sense.', href: '/guides/image-formats/' },
   { title: 'What happens when you edit a PDF online?', category: 'Privacy · 3 min read', desc: 'Understand the difference between browser-side processing and uploading a document to a service.', href: '/guides/pdf-privacy/' },
   { title: 'Writing a clearer page title and description', category: 'Web publishing · 3 min read', desc: 'Simple ways to make search snippets more descriptive and useful.', href: '/guides/page-metadata/' },
+  { title: 'Make a QR code people can use', category: 'QR codes · 4 min read', desc: 'Pick the right QR format, keep it scannable and share sensitive content carefully.', href: '/guides/qr-codes/' },
+  { title: 'Tools that stay close to home', category: 'Privacy · 3 min read', desc: 'Learn what MINOAK caches for offline use and where your files are processed.', href: '/guides/offline-tools/' },
 ];
 ---
-<SiteLayout title="Free guides to images, PDFs and web publishing" description="Practical guides to image formats, browser-based PDF processing, page titles and meta descriptions. Clear advice for everyday online tasks.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Guides</span></div><div class="eyebrow" style="margin-top:19px">Notes and know-how</div><h1>A little context goes a long way.</h1><p>Short, practical guides that explain the choices behind everyday digital work.</p></div></section>
+<SiteLayout title="MINOAK guides – practical help for everyday digital work" description="Browse practical guides to image formats, PDF privacy, metadata, QR codes and offline browser tools. Clear explanations for common digital tasks.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><span>Guides</span></div><div class="eyebrow" style="margin-top:19px">Notes and know-how</div><h1>A little context goes a long way.</h1><p>Short, practical guides that explain the choices behind everyday digital work and help you use the tools with care.</p></div></section>
   <section class="section"><div class="container"><div class="guide-cards">{guides.map((guide) => <a class="guide-card" href={guide.href}><small>{guide.category}</small><h3>{guide.title}</h3><p>{guide.desc}</p></a>)}</div></div></section>
+  <section class="section"><div class="container content-narrow"><div class="eyebrow">Quick answers</div><h2>Common questions</h2>
+    <details class="guide-faq"><summary>Do my files get uploaded?</summary><p>No. Image, PDF, text, QR and JSON tools on MINOAK perform their supported processing in your browser. The browser may load the website assets, but the selected source files are not sent to a MINOAK processing server.</p></details>
+    <details class="guide-faq"><summary>Does offline mode save my documents?</summary><p>No. Offline mode caches the site pages and supporting files so the app can open without a connection. It does not synchronise your personal files or create a cloud backup.</p></details>
+    <details class="guide-faq"><summary>Can I trust every output format?</summary><p>Check the result in the app where you plan to use it. PDF features, image transparency, browser codecs and QR scanning can differ between applications and devices.</p></details>
+    <details class="guide-faq"><summary>Where is my recent-tools list stored?</summary><p>It is stored in local browser storage on this device. It is not sent to MINOAK and may be removed when browser site data is cleared.</p></details>
+    <p style="margin-top:20px"><a href="/tools/">Browse all 13 tools →</a></p>
+  </div></section>
 </SiteLayout>

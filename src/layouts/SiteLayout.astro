@@ -17,6 +17,8 @@ const {
   indexable = true,
 } = Astro.props;
 
+const publicBasePath = import.meta.env.BASE_URL;
+
 const fullTitle = title.toLowerCase().includes('minoak') ? title : title + ' | Minoak';
 const primaryOrigin = 'https://minoak-73d16.web.app';
 const routePath = canonical
@@ -63,7 +65,8 @@ const structuredData = JSON.stringify(
     <meta name="google-site-verification" content="lV5xsyjtyjuONBALa6pXfqkYJY5syzdBhp6jA_T_GNU" />
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={publicBasePath + 'favicon.svg'} />
+    <link rel="manifest" href={publicBasePath + 'manifest.webmanifest'} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
     <meta property="og:type" content="website" />
@@ -81,8 +84,59 @@ const structuredData = JSON.stringify(
   <body>
     <div class="site-shell">
       <SiteHeader />
+      <div class="pwa-install" id="pwa-install" hidden>
+        <span>Install MINOAK to open your tools offline.</span>
+        <div><button type="button" class="secondary-button" id="pwa-install-button">Install</button><button type="button" class="quiet-button" id="pwa-dismiss-button" aria-label="Dismiss install prompt">Not now</button></div>
+      </div>
       <main><slot /></main>
       <SiteFooter />
     </div>
+  <script>
+    const appBase = import.meta.env.BASE_URL;
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register(new URL('sw.js', new URL(appBase, window.location.origin)), { scope: appBase })
+        .catch(() => { /* The website remains fully usable when offline installation is unavailable. */ });
+    }
+
+    try {
+      const segments = window.location.pathname.split('/').filter(Boolean);
+      const toolsIndex = segments.lastIndexOf('tools');
+      const slug = toolsIndex >= 0 ? segments[toolsIndex + 1] : '';
+      if (slug && slug !== 'index') {
+        const path = '/' + segments.slice(toolsIndex).join('/') + '/';
+        const title = document.querySelector('.page-hero h1')?.textContent?.trim() || slug;
+        const existing = JSON.parse(localStorage.getItem('minoak:recent-tools') || '[]');
+        const records = Array.isArray(existing) ? existing.filter((item) => item && item.path !== path) : [];
+        records.unshift({ path, title });
+        localStorage.setItem('minoak:recent-tools', JSON.stringify(records.slice(0, 5)));
+      }
+    } catch {
+      /* Private browsing or disabled storage must not stop tools from working. */
+    }
+
+    const installBar = document.querySelector<HTMLElement>('#pwa-install');
+    const installButton = document.querySelector<HTMLButtonElement>('#pwa-install-button');
+    const dismissButton = document.querySelector<HTMLButtonElement>('#pwa-dismiss-button');
+    let installPrompt: BeforeInstallPromptEvent | null = null;
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event as BeforeInstallPromptEvent;
+      if (installBar) installBar.hidden = false;
+    });
+    installButton?.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      await installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      if (installBar) installBar.hidden = true;
+    });
+    dismissButton?.addEventListener('click', () => {
+      if (installBar) installBar.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => {
+      if (installBar) installBar.hidden = true;
+      installPrompt = null;
+    });
+  </script>
   </body>
 </html>

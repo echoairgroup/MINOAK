@@ -2,30 +2,37 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 const items = [
-  { title: 'Image compressor', category: 'Images', description: 'Compress, convert and resize an image in your browser.', href: '/tools/image-compressor/', icon: 'image', state: 'Available' },
-  { title: 'PDF merger', category: 'PDF & documents', description: 'Combine several PDF files and arrange their order.', href: '/tools/pdf-merger/', icon: 'pdf', state: 'Available' },
-  { title: 'QR code generator', category: 'QR codes', description: 'Create a downloadable QR code for a link or text.', href: '/tools/qr-generator/', icon: 'qr', state: 'Available' },
-  { title: 'Colour palette', category: 'Design', description: 'Build a coordinated palette from a starting colour.', href: '/tools/color-palette/', icon: 'palette', state: 'Available' },
-  { title: 'Meta preview', category: 'Web', description: 'Draft a search title and description with a live preview.', href: '/tools/meta-preview/', icon: 'code', state: 'Available' },
-  { title: 'Text counter', category: 'Text', description: 'Count, format and clean up text in a few clicks.', href: '/tools/text-counter/', icon: 'text', state: 'Available' },
-  { title: 'Contrast checker', category: 'Design', description: 'Check colour pairs against WCAG contrast guidance.', href: '/tools/contrast-checker/', icon: 'contrast', state: 'Available' },
+  { title: 'Image compressor', category: 'Images', description: 'Compress, convert and resize up to 20 images in one browser session.', href: '/tools/image-compressor/', keywords: 'batch webp jpg jpeg png resize optimize' },
+  { title: 'PDF merger', category: 'PDF & documents', description: 'Combine documents, reorder individual pages and rotate them before export.', href: '/tools/pdf-merger/', keywords: 'combine join rotate reorder documents' },
+  { title: 'QR code generator', category: 'QR codes', description: 'Create a downloadable PNG or SVG QR code for a link or text.', href: '/tools/qr-generator/', keywords: 'barcode url link' },
+  { title: 'Colour palette', category: 'Design', description: 'Build five coordinated colours and export CSS variables or JSON.', href: '/tools/color-palette/', keywords: 'colors colours css json swatches' },
+  { title: 'Meta preview', category: 'Web', description: 'Preview search snippets and social cards, then copy Open Graph tags.', href: '/tools/meta-preview/', keywords: 'seo open graph twitter x social meta tags' },
+  { title: 'Text counter', category: 'Text', description: 'Count, format and clean up text, with an English readability estimate.', href: '/tools/text-counter/', keywords: 'word character sentence readability read time' },
+  { title: 'Contrast checker', category: 'Design', description: 'Check colour pairs against WCAG and suggest a more readable text colour.', href: '/tools/contrast-checker/', keywords: 'accessibility wcag aa aaa color colour' },
+  { title: 'PDF splitter', category: 'PDF & documents', description: 'Split a PDF into separate documents using page numbers and ranges.', href: '/tools/pdf-splitter/', keywords: 'extract pages separate divide' },
+  { title: 'Image cropper', category: 'Images', description: 'Crop an image with exact percentage coordinates or common aspect ratios.', href: '/tools/image-cropper/', keywords: 'crop square portrait landscape aspect ratio' },
+  { title: 'Text diff', category: 'Text', description: 'Compare two versions line by line and inspect additions and removals.', href: '/tools/text-diff/', keywords: 'compare difference changes edits version history' },
+  { title: 'Favicon generator', category: 'Web', description: 'Create favicon ICO, SVG and app-icon PNG sizes from initials or artwork.', href: '/tools/favicon-generator/', keywords: 'website tab browser icon app icon' },
+  { title: 'QR templates', category: 'QR codes', description: 'Create QR codes for Wi-Fi, email, phone, SMS or a contact card.', href: '/tools/qr-templates/', keywords: 'wifi wireless password mailto vcard contact' },
+  { title: 'JSON formatter', category: 'Developer tools', description: 'Validate, format, minify and optionally sort JSON data.', href: '/tools/json-formatter/', keywords: 'developer programming api pretty print validate minify' },
 ];
 ---
-<SiteLayout title="Free online tools" description="Browse free online tools for image compression, PDF merging, QR codes, colour palettes, WCAG contrast checks, meta previews and word counting.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection</div><h1>Free online tools for everyday tasks.</h1><p>Compress images, merge PDFs, create QR codes, build colour palettes, preview page metadata check colour contrast and count words or characters. Choose a tool and get started.</p></div></section>
+<SiteLayout title="Free online tools for everyday work" description="Explore 13 free browser tools for images, PDFs, QR codes, colours, web metadata, text and JSON. Files and text stay on your device for local processing.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection · 13 tools</div><h1>Free online tools for everyday tasks.</h1><p>Compress and crop images, split and merge PDFs, create QR codes, check colours, format JSON and polish text. Choose a tool and get straight to work.</p></div></section>
   <section class="section"><div class="container">
     <div class="tools-search-row">
       <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
-      <span class="tools-count" id="tools-count" aria-live="polite">7 tools</span>
+      <span class="tools-count" id="tools-count" aria-live="polite">13 tools</span>
     </div>
+    <section class="recent-tools-section" id="recent-tools" hidden aria-labelledby="recent-tools-title">
+      <div class="recent-tools-heading"><div><span class="eyebrow">On this device</span><h2 id="recent-tools-title">Recently used</h2></div><button class="quiet-button" id="clear-recent-tools" type="button">Clear history</button></div>
+      <div class="recent-tools-list" id="recent-tools-list"></div>
+      <p class="status-message">Your recent list is stored only in this browser.</p>
+    </section>
     <div class="tools-index" id="tools-grid">
-      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`.toLowerCase()}>
+      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-path={item.href} data-title={item.title} data-search={[item.title, item.category, item.description, item.keywords].join(' ').toLowerCase()}>
         <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
-        <div class="tools-index-copy">
-          <span class="tools-index-category">{item.category}</span>
-          <h3>{item.title}</h3>
-          <span class="tools-index-description">{item.description}</span>
-        </div>
+        <div class="tools-index-copy"><span class="tools-index-category">{item.category}</span><h3>{item.title}</h3><span class="tools-index-description">{item.description}</span></div>
         <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
       </a>)}
     </div>
@@ -36,6 +43,10 @@ const items = [
     const toolCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
     const toolCount = document.querySelector<HTMLElement>('#tools-count');
     const emptyState = document.querySelector<HTMLElement>('#tools-empty');
+    const recentSection = document.querySelector<HTMLElement>('#recent-tools');
+    const recentList = document.querySelector<HTMLElement>('#recent-tools-list');
+    const clearRecent = document.querySelector<HTMLButtonElement>('#clear-recent-tools');
+
     function filterTools() {
       const query = searchField?.value.trim().toLowerCase() ?? '';
       let visible = 0;
@@ -44,10 +55,44 @@ const items = [
         card.hidden = !match;
         if (match) visible += 1;
       });
-      if (toolCount) toolCount.textContent = `${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+      if (toolCount) toolCount.textContent = String(visible) + ' ' + (visible === 1 ? 'tool' : 'tools');
       if (emptyState) emptyState.hidden = visible !== 0;
     }
+
+    function renderRecentTools() {
+      if (!recentSection || !recentList) return;
+      let records: Array<{ path: string; title: string }> = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem('minoak:recent-tools') || '[]') as unknown;
+        if (Array.isArray(parsed)) records = parsed.filter((item): item is { path: string; title: string } =>
+          Boolean(item && typeof item === 'object' && typeof item.path === 'string' && typeof item.title === 'string'));
+      } catch {
+        localStorage.removeItem('minoak:recent-tools');
+      }
+      const known = new Map(toolCards.map((card) => [card.dataset.path ?? '', card.dataset.title ?? '']));
+      recentList.replaceChildren();
+      const valid = records.filter((record) => known.get(record.path) === record.title).slice(0, 5);
+      for (const record of valid) {
+        const link = document.createElement('a');
+        link.className = 'recent-tool-link';
+        link.href = record.path;
+        const label = document.createElement('span');
+        label.textContent = record.title;
+        const arrow = document.createElement('span');
+        arrow.textContent = '↗';
+        arrow.setAttribute('aria-hidden', 'true');
+        link.append(label, arrow);
+        recentList.append(link);
+      }
+      recentSection.hidden = valid.length === 0;
+    }
+
     searchField?.addEventListener('input', filterTools);
+    clearRecent?.addEventListener('click', () => {
+      try { localStorage.removeItem('minoak:recent-tools'); } catch { /* Storage may be disabled. */ }
+      renderRecentTools();
+    });
+    renderRecentTools();
     if (window.location.hash === '#tool-search') searchField?.focus();
   </script>
 </SiteLayout>
