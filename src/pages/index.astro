@@ -11,7 +11,7 @@ const tools = [
   { title: 'Contrast checker', description: 'Check colour pairs against WCAG contrast guidance.', category: 'Design', href: '/tools/contrast-checker/', icon: 'contrast' },
 ];
 ---
-<SiteLayout title="Free online tools for images, PDFs and text" description="Use free browser-based tools to compress images, merge PDF files, generate QR codes, build colour palettes, preview meta tags and count text. No account needed.">
+<SiteLayout title="Free online tools for images, PDFs and text" description="Use free browser-based tools to compress images, merge PDF files, generate QR codes, build colour palettes, preview meta tags, check colour contrast and count text. No account needed.">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -52,11 +52,11 @@ const tools = [
       <div class="tools-index">
         {tools.map((tool, index) => <a class="tools-index-item" href={tool.href}>
           <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
-          <span class="tools-index-copy">
+          <div class="tools-index-copy">
             <span class="tools-index-category">{tool.category}</span>
             <h3>{tool.title}</h3>
             <span class="tools-index-description">{tool.description}</span>
-          </span>
+          </div>
           <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
         </a>)}
       </div>
