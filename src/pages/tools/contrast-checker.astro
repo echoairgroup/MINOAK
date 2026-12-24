@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContrastChecker from '../../components/tools/ContrastChecker';
+import Icon from '../../components/Icon.astro';
+---
+<SiteLayout title="Colour contrast checker – free WCAG contrast test" description="Check the contrast ratio between two HEX colours. Preview text and see WCAG AA and AAA results for normal text, large text and interface elements. Free and local in your browser.">
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Contrast checker</span></div>
+      <div class="eyebrow" style="margin-top:19px">Design tools / 007</div>
+      <h1>Colour contrast checker</h1>
+      <p>Check whether two colours are easy to read together. Compare the ratio, preview real text and see how the pair measures against WCAG contrast guidance.</p>
+    </div>
+  </section>
+  <section class="tool-workspace">
+    <div class="container workspace-grid">
+      <div class="workspace-main"><ContrastChecker client:load /></div>
+      <aside class="workspace-aside">
+        <div class="aside-block">
+          <h3>What the numbers mean</h3>
+          <p>WCAG uses a contrast ratio from 1:1 to 21:1. For normal text, AA starts at 4.5:1 and AAA at 7:1. Large text needs 3:1 for AA and 4.5:1 for AAA.</p>
+        </div>
+        <div class="aside-block">
+          <h3>What counts as large text?</h3>
+          <p>At least 24 CSS pixels at regular weight, or about 19 CSS pixels when bold. The checker uses the same thresholds for the large-text rows.</p>
+        </div>
+        <div class="aside-block">
+          <h3>One useful limit</h3>
+          <p>This checks two solid, opaque HEX colours. It does not inspect images, gradients, transparency, font weight or the rest of a page. Always check the finished design in context.</p>
+        </div>
+        <div class="aside-block">
+          <div class="privacy-note"><Icon name="shield" size={14}/> The calculation runs in your browser. Your colours are not uploaded to Minoak.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
