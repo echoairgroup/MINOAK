@@ -251,3 +251,97 @@ test('line diff handles an empty side without inventing a blank line', () => {
   assert.equal(removed.added, 0);
   assert.deepEqual(removed.lines.map((line) => line.kind), ['removed', 'removed']);
 });
+
+
+import {
+  addCalendarDays,
+  buildGradientCss,
+  calculateExpression,
+  convertUnit,
+  csvToJson,
+  dateDifference,
+  decodeBase64,
+  encodeBase64,
+  hexToRgb,
+  jsonToCsv,
+  parseCsv,
+  parseIsoDate,
+  rgbToHex,
+  rgbToHsl,
+  slugify,
+} from '../src/lib/extra-tools.ts';
+
+test('unit conversion handles metric, imperial, temperature and binary storage', () => {
+  assert.equal(convertUnit(1, 'length', 'km', 'm'), 1000);
+  assert.equal(convertUnit(100, 'temperature', 'c', 'f'), 212);
+  assert.ok(Math.abs(convertUnit(32, 'temperature', 'f', 'c')) < 1e-10);
+  assert.equal(convertUnit(1, 'data', 'KiB', 'B'), 1024);
+  assert.throws(() => convertUnit(1, 'length', 'm', 'kg'), /Choose two units/);
+  assert.throws(() => convertUnit(Number.NaN, 'length', 'm', 'km'), /finite number/);
+});
+
+test('date tools validate calendar dates and handle leap days', () => {
+  assert.equal(parseIsoDate('2024-02-29'), Date.parse('2024-02-29T00:00:00.000Z'));
+  assert.throws(() => parseIsoDate('2025-02-29'), /real calendar date/);
+  assert.equal(addCalendarDays('2024-02-27', 2), '2024-02-29');
+  assert.equal(addCalendarDays('2024-03-01', -1), '2024-02-29');
+  assert.equal(dateDifference('2025-01-01', '2025-01-31').days, 30);
+  assert.throws(() => addCalendarDays('2025-01-01', 1.5), /whole number/);
+});
+
+test('slug generation normalises accents and punctuation', () => {
+  assert.equal(slugify('Crème brûlée & Café 101'), 'creme-brulee-and-cafe-101');
+  assert.equal(slugify('  A tidy URL!  '), 'a-tidy-url');
+});
+
+test('Base64 round-trips UTF-8 Unicode and rejects malformed input', () => {
+  const value = 'MINOAK ✓ – crème brûlée';
+  assert.equal(decodeBase64(encodeBase64(value)), value);
+  assert.throws(() => decodeBase64('%%%'), /valid standard Base64/);
+  assert.throws(() => decodeBase64('/w=='), /encoded data/);
+});
+
+test('CSV parser supports quoted delimiters, escaped quotes and embedded newlines', () => {
+  const csv = 'name,note\n"Ada","said ""hello"""\n"Linus","multi\nline"';
+  assert.deepEqual(parseCsv(csv), [
+    ['name', 'note'],
+    ['Ada', 'said "hello"'],
+    ['Linus', 'multi\nline'],
+  ]);
+  assert.deepEqual(csvToJson(csv), [
+    { name: 'Ada', note: 'said "hello"' },
+    { name: 'Linus', note: 'multi\nline' },
+  ]);
+  const exported = jsonToCsv([{ name: 'Ada', note: 'said "hello"' }, { name: 'Linus', note: 'multi\nline' }]);
+  assert.deepEqual(csvToJson(exported), [
+    { name: 'Ada', note: 'said "hello"' },
+    { name: 'Linus', note: 'multi\nline' },
+  ]);
+  assert.throws(() => csvToJson('name,name\nAda,Bob'), /unique/);
+});
+
+test('colour conversion maps HEX, RGB and HSL accurately', () => {
+  assert.deepEqual(hexToRgb('#FF0000'), [255, 0, 0]);
+  assert.equal(rgbToHex(255, 0, 0), '#FF0000');
+  assert.deepEqual(rgbToHsl(255, 0, 0), [0, 100, 50]);
+  assert.throws(() => rgbToHex(256, 0, 0), /whole numbers/);
+});
+
+test('gradient builder emits valid linear-gradient CSS and validates its stops', () => {
+  assert.equal(buildGradientCss(90, [
+    { color: '#000000', position: 0 },
+    { color: '#FFFFFF', position: 100 },
+  ]), 'linear-gradient(90deg, #000000 0%, #FFFFFF 100%)');
+  assert.throws(() => buildGradientCss(90, [{ color: '#000000', position: 0 }]), /between two and six/);
+  assert.throws(() => buildGradientCss(361, [{ color: '#000000', position: 0 }, { color: '#FFFFFF', position: 100 }]), /angle/);
+});
+
+test('scientific calculator evaluates maths without evaluating source code', () => {
+  assert.equal(calculateExpression('2 + 3 * 4'), 14);
+  assert.equal(calculateExpression('sqrt(144) + max(2, 5)'), 17);
+  assert.ok(Math.abs(calculateExpression('sin(pi / 2)   ') - 1) < 1e-10);
+  assert.equal(calculateExpression('2 ** 3 ** 2'), 512);
+  assert.throws(() => calculateExpression('1 / 0'), /Division by zero/);
+  assert.throws(() => calculateExpression('globalThis.alert(1)'), /supported maths operators/);
+  assert.throws(() => calculateExpression('sqrt(-1)'), /positive input/);
+});
