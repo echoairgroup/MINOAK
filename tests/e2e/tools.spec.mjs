@@ -356,9 +356,9 @@ test('gradient builder updates its preview when a colour changes', async ({ page
   const preview = page.locator('.gradient-preview');
   await expect(preview).toHaveAttribute('style', /linear-gradient/);
   await page.getByLabel('Stop 1 colour').evaluate((element) => {
-    const input = element;
-    input.value = '#112233';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(element, '#112233');
+    element.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
   await expect(preview).toHaveAttribute('style', /#112233/i);
