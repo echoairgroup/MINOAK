@@ -2,51 +2,58 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 const tools = [
-  { title: 'Image compressor', description: 'Make image files smaller without a complicated editing app.', category: 'Images', href: '/tools/image-compressor/', icon: 'image' },
-  { title: 'PDF merger', description: 'Bring several PDF documents together, page by page.', category: 'PDF', href: '/tools/pdf-merger/', icon: 'pdf' },
-  { title: 'QR code generator', description: 'Create a clean QR code for a link or text in PNG or SVG.', category: 'QR codes', href: '/tools/qr-generator/', icon: 'qr' },
-  { title: 'Colour palette', description: 'Build a five-colour palette and export CSS or JSON.', category: 'Design', href: '/tools/color-palette/', icon: 'palette' },
-  { title: 'Meta preview', description: 'Preview search snippets and social sharing cards.', category: 'Web', href: '/tools/meta-preview/', icon: 'web' },
-  { title: 'Text counter', description: 'Count words and characters and estimate reading ease.', category: 'Text', href: '/tools/text-counter/', icon: 'text' },
-  { title: 'Contrast checker', description: 'Check colour pairs and get an accessible colour suggestion.', category: 'Design', href: '/tools/contrast-checker/', icon: 'contrast' },
-  { title: 'PDF splitter', description: 'Extract page ranges into separate PDF downloads.', category: 'PDF', href: '/tools/pdf-splitter/', icon: 'pdf' },
-  { title: 'Image cropper', description: 'Crop images with exact dimensions and practical presets.', category: 'Images', href: '/tools/image-cropper/', icon: 'image' },
-  { title: 'Text diff', description: 'See the difference between two text versions.', category: 'Text', href: '/tools/text-diff/', icon: 'text' },
-  { title: 'Favicon generator', description: 'Create favicon and app-icon files from a mark or image.', category: 'Web', href: '/tools/favicon-generator/', icon: 'web' },
-  { title: 'QR templates', description: 'Make Wi-Fi, contact, email, phone and SMS QR codes.', category: 'QR codes', href: '/tools/qr-templates/', icon: 'qr' },
-  { title: 'JSON formatter', description: 'Validate, format, minify and tidy structured JSON.', category: 'Developer tools', href: '/tools/json-formatter/', icon: 'code' },
+  { title: 'Image compressor', description: 'Compress, convert and resize batches of images.', category: 'Images', href: '/tools/image-compressor/' },
+  { title: 'Image cropper', description: 'Crop images with exact coordinates and presets.', category: 'Images', href: '/tools/image-cropper/' },
+  { title: 'PDF merger', description: 'Combine, reorder and rotate PDF pages.', category: 'Documents & PDF', href: '/tools/pdf-merger/' },
+  { title: 'PDF splitter', description: 'Create separate PDFs from selected page ranges.', category: 'Documents & PDF', href: '/tools/pdf-splitter/' },
+  { title: 'PDF watermark', description: 'Stamp all pages with a clear text watermark.', category: 'Documents & PDF', href: '/tools/pdf-watermark/' },
+  { title: 'Invoice builder', description: 'Create a simple invoice and export a PDF.', category: 'Documents & PDF', href: '/tools/invoice-builder/' },
+  { title: 'QR code generator', description: 'Create a QR image for a link or text.', category: 'QR & sharing', href: '/tools/qr-generator/' },
+  { title: 'QR templates', description: 'Create Wi-Fi, email, phone, SMS and contact QR codes.', category: 'QR & sharing', href: '/tools/qr-templates/' },
+  { title: 'Colour palette', description: 'Build five coordinated colours and export CSS or JSON.', category: 'Design & colour', href: '/tools/color-palette/' },
+  { title: 'Contrast checker', description: 'Check colour contrast and get an accessible suggestion.', category: 'Design & colour', href: '/tools/contrast-checker/' },
+  { title: 'Favicon generator', description: 'Create favicon and app-icon files.', category: 'Design & colour', href: '/tools/favicon-generator/' },
+  { title: 'CSS gradient builder', description: 'Build a gradient and copy ready-to-use CSS.', category: 'Design & colour', href: '/tools/css-gradient-builder/' },
+  { title: 'Colour converter', description: 'Convert HEX, RGB and HSL values.', category: 'Design & colour', href: '/tools/color-converter/' },
+  { title: 'Text counter', description: 'Count, format and clean up text.', category: 'Writing & text', href: '/tools/text-counter/' },
+  { title: 'Text diff', description: 'Compare two versions line by line.', category: 'Writing & text', href: '/tools/text-diff/' },
+  { title: 'Lorem Ipsum generator', description: 'Generate placeholder paragraphs and sentences.', category: 'Writing & text', href: '/tools/lorem-generator/' },
+  { title: 'Markdown studio', description: 'Write Markdown with a live formatted preview.', category: 'Writing & text', href: '/tools/markdown-studio/' },
+  { title: 'JSON formatter', description: 'Validate, format and minify JSON.', category: 'Developer & data', href: '/tools/json-formatter/' },
+  { title: 'CSV & JSON converter', description: 'Convert spreadsheet rows and JSON objects.', category: 'Developer & data', href: '/tools/csv-json-converter/' },
+  { title: 'XML formatter', description: 'Format XML with readable indentation.', category: 'Developer & data', href: '/tools/xml-formatter/' },
+  { title: 'Text encoder', description: 'Encode and decode Base64, URL and HTML strings.', category: 'Developer & data', href: '/tools/text-encoder/' },
+  { title: 'UUID generator', description: 'Generate unique version 4 identifiers.', category: 'Developer & data', href: '/tools/uuid-generator/' },
+  { title: 'Calculator', description: 'Calculate everyday sums and scientific expressions.', category: 'Everyday & planning', href: '/tools/calculator/' },
+  { title: 'Unit converter', description: 'Convert eight kinds of everyday measurements.', category: 'Everyday & planning', href: '/tools/unit-converter/' },
+  { title: 'Date calculator', description: 'Find days between dates or add and subtract days.', category: 'Everyday & planning', href: '/tools/date-calculator/' },
+  { title: 'Focus timer', description: 'Use Pomodoro sessions or a custom timer.', category: 'Everyday & planning', href: '/tools/focus-timer/' },
+  { title: 'Password generator', description: 'Generate random passwords with secure randomness.', category: 'Security & files', href: '/tools/password-generator/' },
+  { title: 'Hash generator', description: 'Create SHA-256, SHA-384 or SHA-512 fingerprints.', category: 'Security & files', href: '/tools/hash-generator/' },
+  { title: 'File inspector', description: 'Inspect metadata, dimensions, PDF pages and hashes.', category: 'Security & files', href: '/tools/file-inspector/' },
+  { title: 'Meta preview', description: 'Preview search snippets and social sharing cards.', category: 'Web & publishing', href: '/tools/meta-preview/' },
+  { title: 'Slug generator', description: 'Turn page titles into clean URL paths.', category: 'Web & publishing', href: '/tools/slug-generator/' },
 ];
 ---
-<SiteLayout title="Free online tools for images, PDFs and text" description="Use 13 free browser-based tools to work with images, PDFs, QR codes, colours, web metadata, text and JSON. No account needed.">
+<SiteLayout title="31 free online tools for almost anything" description="A practical toolbox of 31 free browser tools for images, PDFs, QR codes, design, writing, data, planning, security and web publishing. No account needed.">
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow">A small collection of useful things</div>
-        <h1 class="display-title">A few good tools.<br/><em>Ready when you are.</em></h1>
-        <p class="lede">Crop or compress images, organise PDFs, create QR codes, format JSON or compare text. No account is needed, and supported tools do their work right here in your browser.</p>
-        <div class="hero-links"><a class="primary-button" href="/tools/">Browse all tools <Icon name="arrow" size={14}/></a><a class="text-link" href="/about/">Why Minoak? <Icon name="external" size={14}/></a></div>
-        <div class="hero-note"><Icon name="shield" size={14}/> No sign-up. No file upload for tools that run locally.</div>
+        <div class="eyebrow">Everyday tools, all in one place</div>
+        <h1 class="display-title">A tool for just<br/>about <em>everything.</em></h1>
+        <p class="lede">Thirty-one practical tools for the little jobs that get in the way: work with files, documents, colours, writing, data, calculations and planning. Open one and get straight to it.</p>
+        <div class="hero-links"><a class="primary-button" href="/tools/">Explore all 31 tools <Icon name="arrow" size={14}/></a><a class="text-link" href="/guides/">Browse the guides <Icon name="external" size={14}/></a></div>
+        <div class="hero-note"><Icon name="shield" size={14}/> No sign-up. Browser-first. Files stay on your device for local tools.</div>
       </div>
-      <div class="hero-visual" aria-label="Example of a colour contrast check">
+      <div class="hero-visual" aria-label="MINOAK toolbox overview">
         <div class="hero-specimen">
-          <div class="hero-specimen-head"><span>MINOAK / COLOUR STUDY</span><span>NO. 007</span></div>
-          <div class="specimen-grid">
-            <div class="specimen-sample">
-              <span>TYPE SAMPLE</span>
-              <strong>Aa</strong>
-              <small>Readable by design.</small>
-            </div>
-            <div class="specimen-data">
-              <span>FOREGROUND</span><strong>#252A26</strong>
-              <span>BACKGROUND</span><strong>#F5F4EF</strong>
-              <span class="specimen-ratio">13.26:1</span>
-              <span class="specimen-pass">WCAG AAA · PASS</span>
-            </div>
+          <div class="hero-specimen-head"><span>MINOAK / THE TOOLBOX</span><span>NO. 031</span></div>
+          <div class="toolbox-specimen-grid">
+            <div class="toolbox-number">31</div>
+            <div class="toolbox-specimen-copy"><span>SMALL TOOLS.</span><strong>Properly<br/>made.</strong><small>One useful place for everyday digital work.</small></div>
           </div>
-          <div class="specimen-foot">
-            <span>A quick check before you publish.</span>
-            <a href="/tools/contrast-checker/">Check your colours <Icon name="arrow" size={14}/></a>
-          </div>
+          <div class="toolbox-categories"><span>FILES</span><span>DESIGN</span><span>WRITING</span><span>DATA</span><span>PLANNING</span></div>
+          <div class="specimen-foot"><span>31 tools · 9 categories</span><a href="/tools/">Find your tool <Icon name="arrow" size={14}/></a></div>
         </div>
       </div>
     </div>
@@ -54,29 +61,28 @@ const tools = [
 
   <section class="section" id="tools">
     <div class="container">
-      <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>Start with what you need.</h2></div><p>Thirteen practical tools for files, pages, colours, data and words. Open a tool and get straight to work.</p></div>
-      <div class="tools-index">
+      <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>One place. A lot of little jobs.</h2></div><p>Browse the complete collection, or jump straight to the category that fits what you need.</p></div>
+      <div class="home-category-grid">
+        {['Images','Documents & PDF','QR & sharing','Design & colour','Writing & text','Developer & data','Everyday & planning','Security & files','Web & publishing'].map((category, index) => <a class="home-category" href={'/tools/#category-' + index}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><Icon name="arrow" size={15}/></a>)}
+      </div>
+      <div class="tools-index home-tools-index">
         {tools.map((tool, index) => <a class="tools-index-item" href={tool.href}>
           <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
-          <div class="tools-index-copy">
-            <span class="tools-index-category">{tool.category}</span>
-            <h3>{tool.title}</h3>
-            <span class="tools-index-description">{tool.description}</span>
-          </div>
+          <div class="tools-index-copy"><span class="tools-index-category">{tool.category}</span><h3>{tool.title}</h3><span class="tools-index-description">{tool.description}</span></div>
           <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
         </a>)}
       </div>
-      <div style="display:flex;justify-content:center;margin-top:24px"><a class="text-link" href="/tools/">See the whole collection <Icon name="arrow" size={14}/></a></div>
+      <div style="display:flex;justify-content:center;margin-top:24px"><a class="primary-button" href="/tools/">Search and filter all tools <Icon name="arrow" size={14}/></a></div>
     </div>
   </section>
 
   <section class="section principles">
     <div class="container">
-      <div class="section-header"><div><div class="eyebrow">A few principles</div><h2>Made for the job at hand.</h2></div><p>Small utilities should be easy to understand, careful with your files and honest about what they can and cannot do.</p></div>
+      <div class="section-header"><div><div class="eyebrow">A few principles</div><h2>Useful first. Complicated never.</h2></div><p>MINOAK brings common digital jobs together without adding an account, upload step or unnecessary setup.</p></div>
       <div class="principle-grid">
-        <article class="principle"><span class="principle-number">01 / LOCAL BY DEFAULT</span><h3>Your files stay here.</h3><p>Image, PDF, QR, text and data tasks that can run in the browser are processed on your device, not uploaded to a MINOAK app server.</p></article>
-        <article class="principle"><span class="principle-number">02 / NO ACCOUNT</span><h3>Open and get on with it.</h3><p>The current tools are available without signing up or handing over an email address.</p></article>
-        <article class="principle"><span class="principle-number">03 / CLEAR LIMITS</span><h3>Keep the original.</h3><p>Browser formats and file features have limits. Check the result before you replace a source file or share it. You can also install MINOAK to open cached tool pages offline.</p></article>
+        <article class="principle"><span class="principle-number">01 / LOCAL BY DEFAULT</span><h3>Your files stay here.</h3><p>Supported image, PDF, QR, text and data tasks are processed on your device, not uploaded to a MINOAK processing server.</p></article>
+        <article class="principle"><span class="principle-number">02 / NO ACCOUNT</span><h3>Open and get on with it.</h3><p>The current toolbox is available without signing up or handing over an email address.</p></article>
+        <article class="principle"><span class="principle-number">03 / CLEAR LIMITS</span><h3>Keep the original.</h3><p>Browser formats and file features have limits. Check the result before you replace a source file or share it. Install MINOAK for cached tool pages offline.</p></article>
       </div>
     </div>
   </section>
@@ -88,7 +94,7 @@ const tools = [
         <a class="guide-link" href="/guides/pdf-privacy/"><span>What happens when you edit a PDF online?<small>PRIVACY · 3 MIN READ</small></span><Icon name="external" size={16}/></a>
         <a class="guide-link" href="/guides/page-metadata/"><span>Writing a clearer page title and description<small>WEB PUBLISHING · 3 MIN READ</small></span><Icon name="external" size={16}/></a>
       </div></div>
-      <aside class="note-panel"><div><div class="eyebrow">A note from Minoak</div><h3>Less fiddling. More finished.</h3><p>We’re building a tidy set of browser tools for the everyday work that deserves a better shortcut.</p></div><a class="text-link" href="/about/">A little more about us <Icon name="arrow" size={14}/></a></aside>
+      <aside class="note-panel"><div><div class="eyebrow">A note from Minoak</div><h3>Less fiddling. More finished.</h3><p>A useful collection of browser tools for the everyday work that deserves a better shortcut.</p></div><a class="text-link" href="/about/">A little more about us <Icon name="arrow" size={14}/></a></aside>
     </div>
   </section>
 </SiteLayout>

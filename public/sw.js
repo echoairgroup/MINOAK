@@ -1,20 +1,22 @@
-const CACHE_NAME = 'minoak-shell-v2';
+const CACHE_NAME = 'minoak-shell-v3';
 const PRECACHE = [
   '', 'offline.html', 'manifest.webmanifest', 'favicon.svg', 'tools/',
-  'tools/image-compressor/', 'tools/pdf-merger/', 'tools/qr-generator/',
-  'tools/color-palette/', 'tools/meta-preview/', 'tools/text-counter/',
-  'tools/contrast-checker/', 'tools/pdf-splitter/', 'tools/image-cropper/',
-  'tools/text-diff/', 'tools/favicon-generator/', 'tools/qr-templates/',
-  'tools/json-formatter/', 'guides/', 'guides/image-formats/',
-  'guides/pdf-privacy/', 'guides/page-metadata/', 'guides/qr-codes/',
-  'guides/offline-tools/'
+  'tools/image-compressor/', 'tools/image-cropper/',
+  'tools/pdf-merger/', 'tools/pdf-splitter/', 'tools/pdf-watermark/', 'tools/invoice-builder/',
+  'tools/qr-generator/', 'tools/qr-templates/',
+  'tools/color-palette/', 'tools/contrast-checker/', 'tools/favicon-generator/', 'tools/css-gradient-builder/', 'tools/color-converter/',
+  'tools/text-counter/', 'tools/text-diff/', 'tools/lorem-generator/', 'tools/markdown-studio/',
+  'tools/json-formatter/', 'tools/csv-json-converter/', 'tools/xml-formatter/', 'tools/text-encoder/', 'tools/uuid-generator/',
+  'tools/calculator/', 'tools/unit-converter/', 'tools/date-calculator/', 'tools/focus-timer/',
+  'tools/password-generator/', 'tools/hash-generator/', 'tools/file-inspector/',
+  'tools/meta-preview/', 'tools/slug-generator/',
+  'guides/', 'guides/image-formats/', 'guides/pdf-privacy/', 'guides/page-metadata/', 'guides/qr-codes/', 'guides/offline-tools/'
 ];
 
 async function cachePageAndAssets(cache, pageUrl, response) {
   if (!response.ok || response.type !== 'basic') return;
   await cache.put(pageUrl, response.clone());
   if (!response.headers.get('content-type')?.includes('text/html')) return;
-
   const html = await response.clone().text();
   const matches = html.matchAll(/(?:href|src)=["']([^"']+\.(?:css|js|mjs|woff2?|ttf|svg|png|jpe?g|webp|webmanifest)(?:\?[^"']*)?)["']/giu);
   const assets = new Set();
@@ -22,17 +24,12 @@ async function cachePageAndAssets(cache, pageUrl, response) {
     try {
       const url = new URL(match[1], pageUrl);
       if (url.origin === self.location.origin) assets.add(url.href);
-    } catch {
-      // Ignore malformed asset references in generated HTML.
-    }
+    } catch { /* Ignore malformed asset references in generated HTML. */ }
   }
-
   await Promise.allSettled([...assets].map(async (assetUrl) => {
     const url = new URL(assetUrl);
     const assetResponse = await fetch(url);
-    if (assetResponse.ok && assetResponse.type === 'basic') {
-      await cache.put(url, assetResponse);
-    }
+    if (assetResponse.ok && assetResponse.type === 'basic') await cache.put(url, assetResponse);
   }));
 }
 
@@ -62,7 +59,6 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
-
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -74,15 +70,11 @@ self.addEventListener('fetch', (event) => {
         const cached = await caches.match(request);
         if (cached) return cached;
         const offline = await caches.match(new URL('offline.html', self.registration.scope));
-        return offline || new Response('You are offline. Reconnect to load this page.', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        });
+        return offline || new Response('You are offline. Reconnect to load this page.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
       }
     })());
     return;
   }
-
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
