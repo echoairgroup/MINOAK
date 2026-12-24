@@ -12,7 +12,13 @@ test('all public pages respond and have a page title', async ({ page }) => {
     '/tools/color-palette/', '/tools/meta-preview/', '/tools/text-counter/',
     '/tools/contrast-checker/', '/tools/pdf-splitter/', '/tools/image-cropper/',
     '/tools/text-diff/', '/tools/favicon-generator/', '/tools/qr-templates/',
-    '/tools/json-formatter/', '/guides/', '/guides/image-formats/',
+    '/tools/json-formatter/', '/tools/calculator/', '/tools/unit-converter/',
+    '/tools/date-calculator/', '/tools/focus-timer/', '/tools/password-generator/',
+    '/tools/uuid-generator/', '/tools/hash-generator/', '/tools/text-encoder/',
+    '/tools/slug-generator/', '/tools/lorem-generator/', '/tools/markdown-studio/',
+    '/tools/csv-json-converter/', '/tools/xml-formatter/', '/tools/css-gradient-builder/',
+    '/tools/pdf-watermark/', '/tools/color-converter/', '/tools/file-inspector/',
+    '/tools/invoice-builder/', '/guides/', '/guides/image-formats/',
     '/guides/pdf-privacy/', '/guides/page-metadata/', '/guides/qr-codes/',
     '/guides/offline-tools/', '/about/', '/privacy/', '/terms/',
   ];
@@ -257,4 +263,164 @@ test('slash shortcut focuses tool search but does not steal text input', async (
   await editor.focus();
   await page.keyboard.type('/');
   await expect(editor).toHaveValue('/');
+});
+
+
+test('scientific calculator evaluates expressions and blocks code input', async ({ page }) => {
+  await page.goto('/tools/calculator/');
+  await page.getByLabel('Expression').fill('2 + 3 * 4');
+  await page.getByRole('button', { name: 'Calculate' }).click();
+  await expect(page.locator('.calculator-result strong')).toHaveText('14');
+  await page.getByLabel('Expression').fill('globalThis.alert(1)');
+  await page.getByRole('button', { name: 'Calculate' }).click();
+  await expect(page.locator('.calculator-result strong')).toHaveText('14');
+  await expect(page.getByText('Use numbers, brackets and supported maths operators only.')).toBeVisible();
+});
+
+test('unit converter handles temperature and measurement categories', async ({ page }) => {
+  await page.goto('/tools/unit-converter/');
+  await expect(page.locator('.unit-answer strong')).toHaveText('0.001');
+  await page.getByLabel('Category').selectOption('temperature');
+  await page.getByLabel('From').selectOption('c');
+  await page.getByLabel('To').selectOption('f');
+  await page.getByLabel('Value').fill('100');
+  await expect(page.locator('.unit-answer strong')).toHaveText('212');
+});
+
+test('date calculator counts days and handles added calendar days', async ({ page }) => {
+  await page.goto('/tools/date-calculator/');
+  await page.getByLabel('Start date').fill('2025-01-01');
+  await page.getByLabel('End date').fill('2025-01-31');
+  await expect(page.locator('.date-answer strong')).toHaveText('30');
+  await page.getByLabel('Starting date').fill('2024-02-27');
+  await page.getByLabel('Days (negative to subtract)').fill('2');
+  await expect(page.locator('.date-added-result code')).toHaveText('2024-02-29');
+});
+
+test('password generator makes the requested number of masked passwords', async ({ page }) => {
+  await page.goto('/tools/password-generator/');
+  await page.getByLabel('How many passwords?').selectOption('3');
+  await page.getByRole('button', { name: 'Generate password' }).click();
+  await expect(page.locator('.password-output')).toHaveCount(3);
+  const first = page.locator('.password-output code').first();
+  await expect(first).toContainText('••');
+  await page.getByRole('button', { name: 'Show passwords' }).click();
+  await expect(first).toHaveText(/[A-Za-z0-9!@#$%&*+\-=?_]{20}/);
+});
+
+test('UUID generator produces distinct UUID v4 identifiers', async ({ page }) => {
+  await page.goto('/tools/uuid-generator/');
+  const values = await page.locator('.uuid-row code').allTextContents();
+  expect(values).toHaveLength(5);
+  for (const value of values) expect(value).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
+  expect(new Set(values).size).toBe(5);
+});
+
+test('hash generator returns the known SHA-256 digest for abc', async ({ page }) => {
+  await page.goto('/tools/hash-generator/');
+  await page.locator('#hash-text').fill('abc');
+  await page.getByRole('button', { name: 'Generate hash' }).click();
+  await expect(page.locator('.hash-result code')).toHaveText('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+});
+
+test('CSV and JSON converter parses data and shows row output', async ({ page }) => {
+  await page.goto('/tools/csv-json-converter/');
+  await expect(page.locator('.json-output code')).toContainText('"name": "Ada"');
+  await page.getByRole('button', { name: 'JSON → CSV' }).click();
+  await page.locator('#csv-json-input').fill('[{"name":"Ada","note":"said \\"hello\\""},{"name":"Linus","note":"two\\nlines"}]');
+  await expect(page.locator('.json-output code')).toContainText('"Ada"');
+  await expect(page.locator('.json-output code')).toContainText('said ""hello""');
+});
+
+test('Markdown studio previews safe headings, emphasis and lists', async ({ page }) => {
+  await page.goto('/tools/markdown-studio/');
+  await page.getByLabel('Markdown source').fill('# Hello world\n\nA **bold** sentence.\n\n- One\n- Two');
+  await expect(page.locator('.markdown-content h1')).toHaveText('Hello world');
+  await expect(page.locator('.markdown-content strong')).toHaveText('bold');
+  await expect(page.locator('.markdown-content li')).toHaveCount(2);
+});
+
+test('XML formatter formats well-formed content and rejects broken XML', async ({ page }) => {
+  await page.goto('/tools/xml-formatter/');
+  await page.getByLabel('XML source').fill('<root><item>One</item><item>Two</item></root>');
+  await page.getByRole('button', { name: 'Format XML' }).click();
+  await expect(page.locator('.json-output code')).toContainText('<root>');
+  await expect(page.locator('.json-output code')).toContainText('  <item>One</item>');
+  await page.getByLabel('XML source').fill('<root><item></root>');
+  await page.getByRole('button', { name: 'Format XML' }).click();
+  await expect(page.getByRole('alert')).toContainText('not well-formed');
+});
+
+test('gradient builder updates its preview when a colour changes', async ({ page }) => {
+  await page.goto('/tools/css-gradient-builder/');
+  const preview = page.locator('.gradient-preview');
+  await expect(preview).toHaveAttribute('style', /linear-gradient/);
+  await page.getByLabel('Stop 1 colour').fill('#112233');
+  await expect(preview).toHaveAttribute('style', /#112233/i);
+});
+
+test('colour converter shows matching HEX, RGB and HSL values', async ({ page }) => {
+  await page.goto('/tools/color-converter/');
+  await expect(page.locator('.colour-values')).toContainText('#B96C50');
+  await expect(page.locator('.colour-values')).toContainText('185, 108, 80');
+  await expect(page.locator('.colour-values')).toContainText('13°, 41%, 52%');
+});
+
+test('file inspector reads an image and creates a SHA-256 report', async ({ page }) => {
+  await page.goto('/tools/file-inspector/');
+  await page.locator('.upload-zone input[type="file"]').setInputFiles({
+    name: 'inspect.svg',
+    mimeType: 'image/svg+xml',
+    buffer: svgFixture,
+  });
+  await expect(page.locator('.file-details')).toContainText('32 × 24 px');
+  await expect(page.locator('.hash-result code')).toHaveText(/^[0-9a-f]{64}$/i);
+});
+
+test('PDF watermark tool creates a separate watermarked document', async ({ page }) => {
+  await page.goto('/tools/pdf-watermark/');
+  const source = await PDFDocument.create();
+  source.addPage();
+  await page.locator('input[type="file"]').setInputFiles({
+    name: 'watermark-test.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from(await source.save()),
+  });
+  await page.getByLabel('Watermark text').fill('MINOAK TEST');
+  await page.getByRole('button', { name: 'Create watermarked PDF' }).click();
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toBeVisible();
+});
+
+test('invoice builder calculates totals and exports a PDF', async ({ page }) => {
+  await page.goto('/tools/invoice-builder/');
+  await page.getByLabel('Customer / recipient name').fill('Example Customer');
+  await expect(page.locator('.invoice-total-breakdown')).toContainText('€121.00');
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Create invoice PDF' }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('INV-001.pdf');
+});
+
+test('text encoder converts Unicode text using Base64', async ({ page }) => {
+  await page.goto('/tools/text-encoder/');
+  await page.getByLabel('Original text').fill('Minoak ✓');
+  await expect(page.locator('.encoder-output')).toContainText('TWlub2FrIOKcky==');
+  await page.getByRole('button', { name: 'Decode' }).click();
+  await expect(page.locator('.encoder-output')).toContainText('Minoak ✓');
+});
+
+test('slug generator creates a clean URL path', async ({ page }) => {
+  await page.goto('/tools/slug-generator/');
+  await page.getByLabel('Title or phrase').fill('Crème brûlée & Café 101!');
+  await expect(page.locator('.slug-output code')).toHaveText('creme-brulee-and-cafe-101');
+});
+
+test('focus timer starts and can be paused and reset', async ({ page }) => {
+  await page.goto('/tools/focus-timer/');
+  await page.getByRole('button', { name: 'Start session' }).click();
+  await expect(page.getByText('IN SESSION')).toBeVisible();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: 'Start session' })).toBeVisible();
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.locator('.timer-face > span')).toHaveText('25:00');
 });
