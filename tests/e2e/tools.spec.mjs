@@ -159,8 +159,8 @@ test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ p
   await page.getByLabel('Text / foreground').fill('#767676');
   await expect(ratio).toHaveText('4.54:1');
 
-  const normalAa = page.locator('.contrast-check-row').filter({ hasText: 'Normal text · AA' });
-  const normalAaa = page.locator('.contrast-check-row').filter({ hasText: 'Normal text · AAA' });
+  const normalAa = page.locator('.contrast-check-row').nth(0);
+  const normalAaa = page.locator('.contrast-check-row').nth(1);
   await expect(normalAa.locator('.contrast-status')).toHaveText('Pass');
   await expect(normalAaa.locator('.contrast-status')).toHaveText('Does not pass');
 
