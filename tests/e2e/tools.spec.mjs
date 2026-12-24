@@ -227,7 +227,7 @@ test('PWA manifest is served and recent tools are stored locally', async ({ page
   expect(manifestHref).toBeTruthy();
   const manifest = await page.request.get(new URL(manifestHref, page.url()).toString());
   expect(manifest.ok()).toBeTruthy();
-  const worker = await page.request.get(new URL('sw.js', page.url()).toString());
+  const worker = await page.request.get(new URL('sw.js', new URL(manifestHref, page.url())).toString());
   expect(worker.ok()).toBeTruthy();
   await page.getByRole('button', { name: 'Clear history' }).click();
   await expect(page.getByRole('heading', { name: 'Recently used' })).toBeHidden();
