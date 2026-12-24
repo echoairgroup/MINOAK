@@ -62,6 +62,7 @@ GitHub Pages remains available as a separate fallback. Each hosting target gets 
 - Colour palette builder: local colour harmony generation and clipboard copy
 - Meta previewer: local title/description preview and character guidance
 - Text counter: local word, character, sentence and line counts, plus text formatting actions
+- Contrast checker: local foreground/background contrast ratio with WCAG AA and AAA guidance
 
 ## Product decisions
 
