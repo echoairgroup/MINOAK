@@ -117,10 +117,11 @@ const structuredData = JSON.stringify(
     const installBar = document.querySelector<HTMLElement>('#pwa-install');
     const installButton = document.querySelector<HTMLButtonElement>('#pwa-install-button');
     const dismissButton = document.querySelector<HTMLButtonElement>('#pwa-dismiss-button');
-    let installPrompt: BeforeInstallPromptEvent | null = null;
+    type DeferredInstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string; platform?: string }> };
+    let installPrompt: DeferredInstallPrompt | null = null;
     window.addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();
-      installPrompt = event as BeforeInstallPromptEvent;
+      installPrompt = event as DeferredInstallPrompt;
       if (installBar) installBar.hidden = false;
     });
     installButton?.addEventListener('click', async () => {

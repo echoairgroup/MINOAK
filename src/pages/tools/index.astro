@@ -39,6 +39,7 @@ const items = [
     <p class="tools-empty" id="tools-empty" hidden>No tools match that search. Try another word.</p>
   </div></section>
   <script>
+    const catalogBase = import.meta.env.BASE_URL;
     const searchField = document.querySelector<HTMLInputElement>('#tool-search');
     const toolCards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
     const toolCount = document.querySelector<HTMLElement>('#tools-count');
@@ -67,7 +68,7 @@ const items = [
         if (Array.isArray(parsed)) records = parsed.filter((item): item is { path: string; title: string } =>
           Boolean(item && typeof item === 'object' && typeof item.path === 'string' && typeof item.title === 'string'));
       } catch {
-        localStorage.removeItem('minoak:recent-tools');
+        // Ignore inaccessible or malformed local history.
       }
       const known = new Map(toolCards.map((card) => [card.dataset.path ?? '', card.dataset.title ?? '']));
       recentList.replaceChildren();
@@ -75,7 +76,7 @@ const items = [
       for (const record of valid) {
         const link = document.createElement('a');
         link.className = 'recent-tool-link';
-        link.href = record.path;
+        link.href = new URL(record.path.replace(/^\/+/, ''), new URL(catalogBase, window.location.origin)).toString();
         const label = document.createElement('span');
         label.textContent = record.title;
         const arrow = document.createElement('span');
