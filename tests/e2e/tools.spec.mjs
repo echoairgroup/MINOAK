@@ -11,6 +11,7 @@ test('public pages respond and have a page title', async ({ page }) => {
     '/tools/color-palette/',
     '/tools/meta-preview/',
     '/tools/text-counter/',
+    '/tools/contrast-checker/',
     '/guides/',
     '/guides/image-formats/',
     '/guides/pdf-privacy/',
@@ -147,6 +148,26 @@ test('text counter counts words and transforms text without losing Unicode', asy
 
   await page.getByRole('button', { name: 'Remove duplicates' }).click();
   await expect(editor).toHaveValue('MINOAK IS USEFUL. BUILT WITH CARE. 👋');
+});
+
+test('contrast checker evaluates WCAG levels and swaps colour pairs', async ({ page }) => {
+  await page.goto('/tools/contrast-checker/');
+
+  const ratio = page.locator('.contrast-ratio');
+  await expect(ratio).toHaveText('13.26:1');
+
+  await page.getByLabel('Text / foreground').fill('#767676');
+  await expect(ratio).toHaveText('4.54:1');
+
+  const normalAa = page.locator('.contrast-check-row').filter({ hasText: 'Normal text · AA' });
+  const normalAaa = page.locator('.contrast-check-row').filter({ hasText: 'Normal text · AAA' });
+  await expect(normalAa.locator('.contrast-status')).toHaveText('Pass');
+  await expect(normalAaa.locator('.contrast-status')).toHaveText('Does not pass');
+
+  await page.getByRole('button', { name: 'Swap foreground and background colours' }).click();
+  await expect(page.getByLabel('Text / foreground')).toHaveValue('#F5F4EF');
+  await expect(page.getByLabel('Background')).toHaveValue('#767676');
+  await expect(ratio).toHaveText('4.54:1');
 });
 
 test('mobile menu opens, closes with Escape and returns keyboard focus', async ({ page }) => {
