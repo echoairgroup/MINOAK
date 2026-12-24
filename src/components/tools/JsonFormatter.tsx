@@ -61,13 +61,25 @@ export default function JsonFormatter() {
     }
   }
 
+  function download() {
+    if (!output) return;
+    const url = URL.createObjectURL(new Blob([output], { type: 'application/json' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'formatted.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   return <div>
     <div className="workspace-title"><div><h2>Make JSON easier to read.</h2><p>Validate, pretty-print, minify or sort object keys without sending data anywhere.</p></div><span className="tool-icon"><FileJson size={17}/></span></div>
     <div className="form-group" style={{ marginTop: 0 }}><label className="field-label" htmlFor="json-input">JSON input</label><textarea id="json-input" className="textarea json-editor" rows={11} value={input} onChange={(event) => { setInput(event.target.value); setOutput(''); setMessage(''); setCopied(false); }} placeholder={'{\n  "name": "Example",\n  "active": true\n}'} spellCheck={false}/><div className="range-line"><span>Maximum input size: 1 MB</span><strong>{input.length.toLocaleString('en-US')} / 1,000,000</strong></div></div>
     <div className="form-row"><label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 10 }}><input type="checkbox" checked={sortKeys} onChange={(event) => setSortKeys(event.target.checked)}/> Sort object keys alphabetically</label><span className="status-message" style={{ margin: 0 }}>Arrays keep their original order.</span></div>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}><button className="primary-button" type="button" disabled={!input.trim()} onClick={() => transform('pretty')}><WandSparkles size={14}/> Format JSON</button><button className="secondary-button" type="button" disabled={!input.trim()} onClick={() => transform('compact')}><Minimize2 size={14}/> Minify</button></div>
     {message && <p className={'status-message ' + (output ? 'success' : 'error')} role="status">{message}</p>}
-    {output && <div className="result-panel"><div className="result-top"><strong>{compact ? 'Compact JSON' : 'Formatted JSON'}</strong><span className="result-success">{summary?.kind}{summary?.count ? ' · ' + summary.count + ' top-level entries' : ''}</span></div><pre className="json-output"><code>{output}</code></pre><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}><button className="primary-button" type="button" onClick={copy}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? 'Copied' : 'Copy JSON'}</button><a className="secondary-button" href={URL.createObjectURL(new Blob([output], { type: 'application/json' }))} download="formatted.json"><Download size={14}/> Download .json</a></div></div>}
+    {output && <div className="result-panel"><div className="result-top"><strong>{compact ? 'Compact JSON' : 'Formatted JSON'}</strong><span className="result-success">{summary?.kind}{summary?.count ? ' · ' + summary.count + ' top-level entries' : ''}</span></div><pre className="json-output"><code>{output}</code></pre><div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}><button className="primary-button" type="button" onClick={copy}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? 'Copied' : 'Copy JSON'}</button><button className="secondary-button" type="button" onClick={download}><Download size={14}/> Download .json</button></div></div>}
     <p className="privacy-note" style={{ marginTop: 16 }}>Parsing and formatting run locally in your browser. JSON is not sent to an API or saved to a database.</p>
   </div>;
 }

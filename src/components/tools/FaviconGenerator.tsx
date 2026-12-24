@@ -30,8 +30,6 @@ async function makeIco(blobs: Blob[]): Promise<Blob> {
     const size = index === 0 ? 16 : 32;
     header[entry] = size;
     header[entry + 1] = size;
-    header[entry + 2] = 0;
-    header[entry + 3] = 0;
     view.setUint16(entry + 4, 1, true);
     view.setUint16(entry + 6, 32, true);
     view.setUint32(entry + 8, buffers[index].byteLength, true);
@@ -67,9 +65,9 @@ export default function FaviconGenerator() {
     }
     setBusy(true);
     setMessage('');
+    let sourceUrl = '';
     try {
       const sourceImage = source ? new Image() : null;
-      let sourceUrl = '';
       if (source && sourceImage) {
         sourceUrl = URL.createObjectURL(source);
         sourceImage.src = sourceUrl;
@@ -111,9 +109,12 @@ export default function FaviconGenerator() {
         pngBlobs.push(blob);
         next.push({ size, url: URL.createObjectURL(blob) });
       }
-      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
       const ico = await makeIco(pngBlobs.slice(0, 2));
-      const svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="' + (shape === 'circle' ? '256' : shape === 'rounded' ? '96' : '0') + '" fill="' + background + '"/>' + (source ? '<image href="data:image/png;base64,' + (await blobFromCanvas(await (async () => { const canvas = document.createElement('canvas'); canvas.width=512; canvas.height=512; const c=canvas.getContext("2d"); if (c && sourceImage) { const scale=Math.min(400/sourceImage.naturalWidth,400/sourceImage.naturalHeight); const w=sourceImage.naturalWidth*scale; const h=sourceImage.naturalHeight*scale; c.drawImage(sourceImage,(512-w)/2,(512-h)/2,w,h); } return canvas; })()).arrayBuffer()).toString() + '" x="56" y="56" width="400" height="400"/>' : '<text x="256" y="292" text-anchor="middle" font-family="Arial,sans-serif" font-size="300" font-weight="700" fill="' + foreground + '">' + text.trim().slice(0, 2).replaceAll('&', '&amp;').replaceAll('<', '&lt;') + '</text>') + '</svg>';
+      const sourceBytes = new Uint8Array(await pngBlobs[5].arrayBuffer());
+      let binary = '';
+      for (const byte of sourceBytes) binary += String.fromCharCode(byte);
+      const encodedPng = btoa(binary);
+      const svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image href="data:image/png;base64,' + encodedPng + '" width="512" height="512"/></svg>';
       setResults(next);
       setIcoUrl(URL.createObjectURL(ico));
       setSvgUrl(URL.createObjectURL(new Blob([svgMarkup], { type: 'image/svg+xml' })));
@@ -121,6 +122,7 @@ export default function FaviconGenerator() {
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'The favicon could not be generated.');
     } finally {
+      if (sourceUrl) URL.revokeObjectURL(sourceUrl);
       setBusy(false);
     }
   }
@@ -130,15 +132,12 @@ export default function FaviconGenerator() {
     <div className="tool-two-col">
       <div>
         <div className="form-group" style={{ marginTop: 0 }}><label className="field-label" htmlFor="favicon-text">Initials or short mark</label><input id="favicon-text" className="field" maxLength={2} value={text} onChange={(event) => { setText(event.target.value); if (source) setSource(null); }}/></div>
-        <div className="form-group"><label className="field-label" htmlFor="favicon-source">Or upload an image</label><input ref={inputRef} id="favicon-source" className="field" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { const next = event.target.files?.[0] ?? null; setSource(next); setResults([]); }}/></div>
-        <div className="form-row">
-          <div className="form-group"><label className="field-label" htmlFor="favicon-background">Background</label><input id="favicon-background" className="field" type="color" value={background} onChange={(event) => setBackground(event.target.value)} style={{ height: 42, padding: 4 }}/></div>
-          <div className="form-group"><label className="field-label" htmlFor="favicon-foreground">Text colour</label><input id="favicon-foreground" className="field" type="color" value={foreground} onChange={(event) => setForeground(event.target.value)} style={{ height: 42, padding: 4 }}/></div>
-        </div>
+        <div className="form-group"><label className="field-label" htmlFor="favicon-source">Or upload an image</label><input ref={inputRef} id="favicon-source" className="field" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => { setSource(event.target.files?.[0] ?? null); setResults([]); }}/></div>
+        <div className="form-row"><div className="form-group"><label className="field-label" htmlFor="favicon-background">Background</label><input id="favicon-background" className="field" type="color" value={background} onChange={(event) => setBackground(event.target.value)} style={{ height: 42, padding: 4 }}/></div><div className="form-group"><label className="field-label" htmlFor="favicon-foreground">Text colour</label><input id="favicon-foreground" className="field" type="color" value={foreground} onChange={(event) => setForeground(event.target.value)} style={{ height: 42, padding: 4 }}/></div></div>
         <div className="form-group"><label className="field-label" htmlFor="favicon-shape">Shape</label><select className="select" id="favicon-shape" value={shape} onChange={(event) => setShape(event.target.value as typeof shape)}><option value="square">Square</option><option value="rounded">Rounded square</option><option value="circle">Circle</option></select></div>
         <button className="primary-button" type="button" disabled={busy} onClick={generate}>{busy ? 'Generating…' : 'Generate favicon set'}</button>
       </div>
-      <div className="favicon-sample" style={{ background: background, color: foreground, borderRadius: shape === 'circle' ? '50%' : shape === 'rounded' ? '22%' : 0 }}><span>{source ? 'IMAGE' : text.trim().slice(0, 2).toUpperCase()}</span></div>
+      <div className="favicon-sample" style={{ background, color: foreground, borderRadius: shape === 'circle' ? '50%' : shape === 'rounded' ? '22%' : 0 }}><span>{source ? 'IMAGE' : text.trim().slice(0, 2).toUpperCase()}</span></div>
     </div>
     {results.length > 0 && <div className="result-panel"><div className="result-top"><strong>Generated sizes</strong><a className="secondary-button" href={icoUrl} download="favicon.ico"><Download size={14}/> favicon.ico</a></div><div className="favicon-results">{results.map((result) => <div key={result.size}><img src={result.url} alt={'Favicon at ' + result.size + ' pixels'}/><span>{result.size}px</span><a href={result.url} download={'icon-' + result.size + '.png'}>Download</a></div>)}</div><div style={{ marginTop: 12 }}><a className="secondary-button" href={svgUrl} download="favicon.svg"><Download size={14}/> Download SVG</a></div></div>}
     {message && <p className="status-message" role="status">{message}</p>}
