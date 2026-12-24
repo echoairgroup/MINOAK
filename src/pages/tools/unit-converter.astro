@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import UnitConverter from '../../components/tools/UnitConverter';
+---
+<SiteLayout title="Unit converter – free online tool" description="Convert length, mass, temperature, area, volume, speed, time and digital storage units with one free online unit converter.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Unit converter</span></div><div class="eyebrow" style="margin-top:19px">Everyday maths / 015</div><h1>Unit converter</h1><p>One place for the measurements that come up in everyday life, work and study.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><UnitConverter client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Convert length, mass, temperature, area, volume, speed, time and digital storage.</h3><p>Common physical units use standard conversion factors. Digital storage distinguishes decimal KB from binary KiB.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

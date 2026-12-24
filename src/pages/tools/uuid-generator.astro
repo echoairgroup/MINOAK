@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import UuidGenerator from '../../components/tools/UuidGenerator';
+---
+<SiteLayout title="UUID generator – free online tool" description="Generate one or multiple UUID v4 identifiers with cryptographic randomness. Copy or download IDs locally in your browser.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>UUID generator</span></div><div class="eyebrow" style="margin-top:19px">Developer tools / 019</div><h1>UUID generator</h1><p>Generate reliable version 4 identifiers in batches for apps, records and test data.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><UuidGenerator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Version 4 UUIDs use random bits and include the version and variant markers defined by the UUID format.</h3><p>UUIDs are useful identifiers, but they should not replace a purpose-built authentication or session-token system.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

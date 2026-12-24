@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DateCalculator from '../../components/tools/DateCalculator';
+---
+<SiteLayout title="Date calculator – free online tool" description="Calculate calendar days between two dates or find a date in the past or future by adding or subtracting days.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Date calculator</span></div><div class="eyebrow" style="margin-top:19px">Planning / 016</div><h1>Date calculator</h1><p>Work out deadlines, time between dates and future or past calendar days.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><DateCalculator client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Compare two dates or add and subtract a whole number of days from a starting date.</h3><p>Results use calendar dates rather than elapsed 24-hour periods. Approximate months and years are labelled as estimates.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>

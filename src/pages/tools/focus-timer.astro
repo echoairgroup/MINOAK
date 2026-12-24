@@ -1,0 +1,8 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FocusTimer from '../../components/tools/FocusTimer';
+---
+<SiteLayout title="Focus timer – free online tool" description="Use a simple Pomodoro focus timer with 25-minute sessions, short breaks, long breaks or a custom countdown.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/tools/">Tools</a><span>/</span><span>Focus timer</span></div><div class="eyebrow" style="margin-top:19px">Planning / 017</div><h1>Focus timer</h1><p>A small, quiet timer to help give one task your attention.</p></div></section>
+  <section class="tool-workspace"><div class="container workspace-grid"><div class="workspace-main"><FocusTimer client:load /></div><aside class="workspace-aside"><div class="aside-block"><h3>Start with 25 minutes of focused work, then take a five-minute break. After a longer stretch, choose a 15-minute break.</h3><p>Choose a custom timer up to three hours. The timer keeps its place while this browser tab is in the background.</p></div><div class="aside-block"><h3>Local by default</h3><p>This tool runs in your browser. MINOAK does not need an account, database or file-processing server for this task.</p></div></aside></div></section>
+</SiteLayout>
