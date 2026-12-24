@@ -178,8 +178,8 @@ test('text diff highlights additions and removals', async ({ page }) => {
   await page.getByLabel('Original text').fill('First line\nOld sentence\nKeep this');
   await page.getByLabel('Updated text').fill('First line\nNew sentence\nKeep this\nOne more line');
   await expect(page.locator('.diff-removed')).toContainText('Old sentence');
-  await expect(page.locator('.diff-added')).toContainText('New sentence');
-  await expect(page.locator('.diff-added')).toContainText('One more line');
+  await expect(page.locator('.diff-added').nth(0)).toContainText('New sentence');
+  await expect(page.locator('.diff-added').nth(1)).toContainText('One more line');
   await expect(page.locator('.stats-inline')).toContainText('Added:');
 });
 
@@ -210,7 +210,7 @@ test('contrast checker evaluates WCAG levels and can suggest a readable colour',
   await expect(page.locator('.contrast-check-row').nth(0).locator('.contrast-status')).toHaveText('Pass');
   await expect(page.locator('.contrast-check-row').nth(1).locator('.contrast-status')).toHaveText('Does not pass');
   await page.getByLabel('Text / foreground').fill('#EEEEEE');
-  await page.getByLabel('Background').fill('#FFFFFF');
+  await page.locator('#contrast-background').fill('#FFFFFF');
   await page.getByRole('button', { name: 'Suggest AA colour' }).click();
   const ratioValue = Number((await ratio.textContent())?.replace(':1', '') ?? 0);
   expect(ratioValue).toBeGreaterThanOrEqual(4.5);
@@ -222,7 +222,7 @@ test('PWA manifest is served and recent tools are stored locally', async ({ page
   expect(recorded[0].path).toBe('/tools/json-formatter/');
   await page.goto('/tools/');
   await expect(page.getByRole('heading', { name: 'Recently used' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'JSON formatter' })).toBeVisible();
+  await expect(page.locator('.recent-tool-link', { hasText: 'JSON formatter' })).toBeVisible();
   const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
   expect(manifestHref).toBeTruthy();
   const manifest = await page.request.get(new URL(manifestHref, page.url()).toString());
