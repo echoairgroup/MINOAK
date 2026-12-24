@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, FilePlus2, FileText, Plus, Trash2 } from 'lucide-react';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
@@ -29,6 +29,8 @@ export default function InvoiceBuilder() {
   const [output, setOutput] = useState('');
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => () => { if (output) URL.revokeObjectURL(output); }, [output]);
 
   const totals = useMemo(() => {
     const subtotal = lines.reduce((sum, line) => {

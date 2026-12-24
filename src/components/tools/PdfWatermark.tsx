@@ -18,6 +18,7 @@ export default function PdfWatermark() {
 
   async function applyWatermark() {
     if (!file) { setNotice('Choose a PDF first.'); return; }
+    if (file.size > 100 * 1024 * 1024) { setNotice('PDF files are limited to 100 MB.'); return; }
     if (!text.trim()) { setNotice('Enter the watermark text first.'); return; }
     if (text.length > 80) { setNotice('Keep watermark text under 80 characters.'); return; }
     setBusy(true); setNotice(''); setOutput('');

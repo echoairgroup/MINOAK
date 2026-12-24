@@ -300,6 +300,7 @@ export function calculateExpression(source: string): number {
   const tokens: string[] = [];
   let offset = 0;
   while (offset < source.length) {
+    if (!source.slice(offset).trim()) break;
     tokenPattern.lastIndex = offset;
     const match = tokenPattern.exec(source);
     if (!match) throw new Error('Use numbers, brackets and supported maths operators only.');

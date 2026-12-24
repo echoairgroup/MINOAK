@@ -7,7 +7,7 @@ type Mode = 'base64' | 'url' | 'html';
 function transform(value: string, mode: Mode, action: 'encode' | 'decode'): string {
   if (mode === 'base64') return action === 'encode' ? encodeBase64(value) : decodeBase64(value);
   if (mode === 'url') {
-    try { return action === 'encode' ? encodeURIComponent(value) : decodeURIComponent(value.replaceAll('+', ' ')); }
+    try { return action === 'encode' ? encodeURIComponent(value) : decodeURIComponent(value); }
     catch { throw new Error('The URL-encoded value contains an invalid escape sequence.'); }
   }
   if (action === 'encode') return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
