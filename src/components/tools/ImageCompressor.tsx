@@ -128,7 +128,7 @@ export default function ImageCompressor() {
         <div className="form-group"><label className="field-label" htmlFor="max-width">Max width (optional)</label><input id="max-width" className="field" type="number" min="1" max={IMAGE_LIMITS.maxDimensionInput} value={maxWidth} placeholder="Keep original" disabled={working} onChange={(event) => changeSettings(() => setMaxWidth(event.target.value))}/></div>
         <div className="form-group"><label className="field-label" htmlFor="max-height">Max height (optional)</label><input id="max-height" className="field" type="number" min="1" max={IMAGE_LIMITS.maxDimensionInput} value={maxHeight} placeholder="Keep original" disabled={working} onChange={(event) => changeSettings(() => setMaxHeight(event.target.value))}/></div>
       </div>
-      <button className="primary-button" type="button" onClick={processAll} disabled={working}>{working ? <RefreshCw size={14} className="spin"/> : <SlidersHorizontal size={14}/>} {working ? 'Processing batch…' : 'Process ' + files.length + ' images'}</button>
+      <button className="primary-button" type="button" onClick={processAll} disabled={working}>{working ? <RefreshCw size={14} className="spin"/> : <SlidersHorizontal size={14}/>} {working ? 'Processing batch…' : 'Process ' + files.length + (files.length === 1 ? ' image' : ' images')}</button>
       {progress && <p className="status-message" role="status">{progress}</p>}
     </>}
     {results.length > 0 && <div className="result-panel">
