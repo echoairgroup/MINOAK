@@ -361,7 +361,7 @@ test('gradient builder updates its preview when a colour changes', async ({ page
     element.dispatchEvent(new Event('input', { bubbles: true }));
     element.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  await expect(preview).toHaveAttribute('style', /#112233/i);
+  await expect(preview).toHaveAttribute('style', /rgb\(17,\s*34,\s*51\)/i);
 });
 
 test('colour converter shows matching HEX, RGB and HSL values', async ({ page }) => {
