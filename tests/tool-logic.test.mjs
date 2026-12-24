@@ -238,3 +238,16 @@ test('palette exports CSS and JSON with all five swatches', () => {
   assert.match(buildPaletteCss(palette), /--colour-anchor: #[0-9A-F]{6}/);
   assert.equal(JSON.parse(buildPaletteJson(palette)).length, 5);
 });
+
+
+test('line diff handles an empty side without inventing a blank line', () => {
+  const added = buildLineDiff('', 'first\nsecond');
+  assert.equal(added.added, 2);
+  assert.equal(added.removed, 0);
+  assert.deepEqual(added.lines.map((line) => line.kind), ['added', 'added']);
+
+  const removed = buildLineDiff('first\nsecond', '');
+  assert.equal(removed.removed, 2);
+  assert.equal(removed.added, 0);
+  assert.deepEqual(removed.lines.map((line) => line.kind), ['removed', 'removed']);
+});

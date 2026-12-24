@@ -327,8 +327,8 @@ export interface TextDiffResult {
 
 /** Bounded LCS line diff. The cap keeps work predictable in a browser tab. */
 export function buildLineDiff(before: string, after: string, maxLines = 400): TextDiffResult {
-  const oldLines = before.replace(/\r\n?/gu, '\n').split('\n');
-  const newLines = after.replace(/\r\n?/gu, '\n').split('\n');
+  const oldLines = before === '' ? [] : before.replace(/\r\n?/gu, '\n').split('\n');
+  const newLines = after === '' ? [] : after.replace(/\r\n?/gu, '\n').split('\n');
   if (oldLines.length > maxLines || newLines.length > maxLines) {
     throw new Error('Compare up to ' + maxLines + ' lines on each side at a time.');
   }
