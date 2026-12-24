@@ -8,6 +8,7 @@ const tools = [
   { title: 'Colour palette', description: 'Build a five-colour palette from a colour you already like.', category: 'Design', href: '/tools/color-palette/', icon: 'palette' },
   { title: 'Meta preview', description: 'Draft a page title and description before publishing.', category: 'Web', href: '/tools/meta-preview/', icon: 'web' },
   { title: 'Text counter', description: 'Count words and characters, then tidy up your copy.', category: 'Text', href: '/tools/text-counter/', icon: 'text' },
+  { title: 'Contrast checker', description: 'Check colour pairs against WCAG contrast guidance.', category: 'Design', href: '/tools/contrast-checker/', icon: 'contrast' },
 ];
 ---
 <SiteLayout title="Free online tools for images, PDFs and text" description="Use free browser-based tools to compress images, merge PDF files, generate QR codes, build colour palettes, preview meta tags and count text. No account needed.">
@@ -16,19 +17,31 @@ const tools = [
       <div class="hero-copy">
         <div class="eyebrow">A small collection of useful things</div>
         <h1 class="display-title">A few good tools.<br/><em>Ready when you are.</em></h1>
-        <p class="lede">Free online tools for everyday digital tasks. Compress an image, merge PDF files, create a QR code or tidy up text — right in your browser.</p>
+        <p class="lede">Compress a picture, bring PDFs together, make a QR code or check a colour pair. No account is needed, and supported tools do their work right here in your browser.</p>
         <div class="hero-links"><a class="primary-button" href="/tools/">Browse all tools <Icon name="arrow" size={14}/></a><a class="text-link" href="/about/">Why Minoak? <Icon name="external" size={14}/></a></div>
-        <div class="hero-note"><Icon name="shield" size={14}/> No account for the basics. Files stay on your device in supported tools.</div>
+        <div class="hero-note"><Icon name="shield" size={14}/> No sign-up. No file upload for tools that run locally.</div>
       </div>
-      <div class="hero-visual" aria-label="Illustration of the Minoak image tool">
-        <div class="hero-stamp"><Icon name="sparkle" size={16}/><span>Made to be useful</span></div>
-        <a class="tool-sheet" href="/tools/image-compressor/" aria-label="Open the image compressor">
-          <div class="sheet-top"><span class="sheet-label">MINOAK / TOOL 001</span><span class="sheet-count">BROWSER TOOL</span></div>
-          <h2 class="sheet-title">Image compressor</h2>
-          <p class="sheet-sub">A smaller image, without the fuss.</p>
-          <div class="sheet-drop"><Icon name="image" size={27}/><strong>Compress an image</strong><span>Choose a file on the tool page to get started</span></div>
-          <div class="sheet-bottom"><span>JPG · PNG · WEBP</span><span class="sheet-button">OPEN TOOL ↗</span></div>
-        </a>
+      <div class="hero-visual" aria-label="Example of a colour contrast check">
+        <div class="hero-specimen">
+          <div class="hero-specimen-head"><span>MINOAK / COLOUR STUDY</span><span>NO. 007</span></div>
+          <div class="specimen-grid">
+            <div class="specimen-sample">
+              <span>TYPE SAMPLE</span>
+              <strong>Aa</strong>
+              <small>Readable by design.</small>
+            </div>
+            <div class="specimen-data">
+              <span>FOREGROUND</span><strong>#252A26</strong>
+              <span>BACKGROUND</span><strong>#F5F4EF</strong>
+              <span class="specimen-ratio">13.26:1</span>
+              <span class="specimen-pass">WCAG AAA · PASS</span>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <span>A quick check before you publish.</span>
+            <a href="/tools/contrast-checker/">Check your colours <Icon name="arrow" size={14}/></a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -36,14 +49,15 @@ const tools = [
   <section class="section" id="tools">
     <div class="container">
       <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>Start with what you need.</h2></div><p>A focused collection for files, pages, colours and words. Open a tool and get straight to work.</p></div>
-      <div class="tools-grid">
-        {tools.map((tool, index) => <a class="tool-card" href={tool.href}>
-          <span class="tool-icon">
-            {tool.icon === 'image' && <Icon name="image" size={18}/>} {tool.icon === 'pdf' && <Icon name="pdf" size={18}/>} {tool.icon === 'qr' && <Icon name="qr" size={18}/>} {tool.icon === 'palette' && <Icon name="palette" size={18}/>} {tool.icon === 'web' && <Icon name="code" size={18}/>} {tool.icon === 'text' && <Icon name="text" size={18}/>}
+      <div class="tools-index">
+        {tools.map((tool, index) => <a class="tools-index-item" href={tool.href}>
+          <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
+          <span class="tools-index-copy">
+            <span class="tools-index-category">{tool.category}</span>
+            <h3>{tool.title}</h3>
+            <span class="tools-index-description">{tool.description}</span>
           </span>
-          <span style="color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:16px">{tool.category} / 0{index + 1}</span>
-          <h3>{tool.title}</h3><p>{tool.description}</p>
-          <div class="tool-card-foot"><span>Open tool</span><Icon name="external" size={15}/></div>
+          <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
         </a>)}
       </div>
       <div style="display:flex;justify-content:center;margin-top:24px"><a class="text-link" href="/tools/">See the whole collection <Icon name="arrow" size={14}/></a></div>
@@ -52,11 +66,11 @@ const tools = [
 
   <section class="section principles">
     <div class="container">
-      <div class="section-header"><div><div class="eyebrow">The Minoak way</div><h2>Useful first. Always.</h2></div><p>We think a good tool should explain itself, respect your time and leave you with something you can actually use.</p></div>
+      <div class="section-header"><div><div class="eyebrow">A few principles</div><h2>Made for the job at hand.</h2></div><p>Small utilities should be easy to understand, careful with your files and honest about what they can and cannot do.</p></div>
       <div class="principle-grid">
-        <article class="principle"><span class="principle-number">01 / STRAIGHTFORWARD</span><h3>No learning curve.</h3><p>One clear job, sensible settings and a result you can understand. No account wall before you begin.</p></article>
-        <article class="principle"><span class="principle-number">02 / PRIVATE BY DESIGN</span><h3>Your work stays yours.</h3><p>Where a task can run in your browser, it does. Your files do not need a trip to a server to be useful.</p></article>
-        <article class="principle"><span class="principle-number">03 / CAREFULLY MADE</span><h3>Small details matter.</h3><p>Clear limits, helpful errors and sensible downloads are part of the tool, not extras to add later.</p></article>
+        <article class="principle"><span class="principle-number">01 / LOCAL BY DEFAULT</span><h3>Your files stay here.</h3><p>Image, PDF and text tasks that can run in the browser are processed on your device, not uploaded to a Minoak app server.</p></article>
+        <article class="principle"><span class="principle-number">02 / NO ACCOUNT</span><h3>Open and get on with it.</h3><p>The current tools are available without signing up or handing over an email address.</p></article>
+        <article class="principle"><span class="principle-number">03 / CLEAR LIMITS</span><h3>Keep the original.</h3><p>Browser formats and file features have limits. Check the result before you replace a source file or share it.</p></article>
       </div>
     </div>
   </section>
