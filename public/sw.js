@@ -1,6 +1,6 @@
-const CACHE_NAME = 'minoak-shell-v1';
+const CACHE_NAME = 'minoak-shell-v2';
 const PRECACHE = [
-  '', 'offline.html', 'tools/',
+  '', 'offline.html', 'manifest.webmanifest', 'favicon.svg', 'tools/',
   'tools/image-compressor/', 'tools/pdf-merger/', 'tools/qr-generator/',
   'tools/color-palette/', 'tools/meta-preview/', 'tools/text-counter/',
   'tools/contrast-checker/', 'tools/pdf-splitter/', 'tools/image-cropper/',
@@ -10,6 +10,32 @@ const PRECACHE = [
   'guides/offline-tools/'
 ];
 
+async function cachePageAndAssets(cache, pageUrl, response) {
+  if (!response.ok || response.type !== 'basic') return;
+  await cache.put(pageUrl, response.clone());
+  if (!response.headers.get('content-type')?.includes('text/html')) return;
+
+  const html = await response.clone().text();
+  const matches = html.matchAll(/(?:href|src)=["']([^"']+\.(?:css|js|mjs|woff2?|ttf|svg|png|jpe?g|webp|webmanifest)(?:\?[^"']*)?)["']/giu);
+  const assets = new Set();
+  for (const match of matches) {
+    try {
+      const url = new URL(match[1], pageUrl);
+      if (url.origin === self.location.origin) assets.add(url.href);
+    } catch {
+      // Ignore malformed asset references in generated HTML.
+    }
+  }
+
+  await Promise.allSettled([...assets].map(async (assetUrl) => {
+    const url = new URL(assetUrl);
+    const assetResponse = await fetch(url);
+    if (assetResponse.ok && assetResponse.type === 'basic') {
+      await cache.put(url, assetResponse);
+    }
+  }));
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -17,7 +43,7 @@ self.addEventListener('install', (event) => {
     await Promise.allSettled(PRECACHE.map(async (path) => {
       const url = new URL(path, base);
       const response = await fetch(url, { cache: 'reload' });
-      if (response.ok && response.type === 'basic') await cache.put(url, response);
+      await cachePageAndAssets(cache, url, response);
     }));
     await self.skipWaiting();
   })());
@@ -35,20 +61,23 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
+        if (response.ok) await cachePageAndAssets(cache, request.url, response.clone());
         return response;
       } catch {
         const cached = await caches.match(request);
         if (cached) return cached;
         const offline = await caches.match(new URL('offline.html', self.registration.scope));
-        return offline || new Response('You are offline. Reconnect to load this page.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+        return offline || new Response('You are offline. Reconnect to load this page.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
       }
     })());
     return;
@@ -59,7 +88,7 @@ self.addEventListener('fetch', (event) => {
     if (cached) return cached;
     try {
       const response = await fetch(request);
-      if (response.ok && response.type === 'basic') {
+      if (response.ok && response.type === 'basic' && /\.(?:css|js|mjs|woff2?|ttf|svg|png|jpe?g|webp|webmanifest)$/iu.test(url.pathname)) {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
       }
