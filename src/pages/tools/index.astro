@@ -8,17 +8,26 @@ const items = [
   { title: 'Colour palette', category: 'Design', description: 'Build a coordinated palette from a starting colour.', href: '/tools/color-palette/', icon: 'palette', state: 'Available' },
   { title: 'Meta preview', category: 'Web', description: 'Draft a search title and description with a live preview.', href: '/tools/meta-preview/', icon: 'code', state: 'Available' },
   { title: 'Text counter', category: 'Text', description: 'Count, format and clean up text in a few clicks.', href: '/tools/text-counter/', icon: 'text', state: 'Available' },
+  { title: 'Contrast checker', category: 'Design', description: 'Check colour pairs against WCAG contrast guidance.', href: '/tools/contrast-checker/', icon: 'contrast', state: 'Available' },
 ];
 ---
-<SiteLayout title="Free online tools" description="Browse free online tools for image compression, PDF merging, QR code generation, colour palettes, meta tag previews and word counting.">
+<SiteLayout title="Free online tools" description="Browse free online tools for image compression, PDF merging, QR codes, colour palettes, WCAG contrast checks, meta previews and word counting.">
   <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span> / </span><span>Tools</span></div><div class="eyebrow" style="margin-top:19px">The collection</div><h1>Free online tools for everyday tasks.</h1><p>Compress images, merge PDFs, create QR codes, build colour palettes, preview page metadata and count words or characters. Choose a tool and get started.</p></div></section>
   <section class="section"><div class="container">
     <div class="tools-search-row">
       <label class="tools-search" for="tool-search"><Icon name="search" size={16}/><input id="tool-search" type="search" placeholder="Search tools by name or task…" autocomplete="off"/><kbd>/</kbd></label>
-      <span class="tools-count" id="tools-count" aria-live="polite">6 tools</span>
+      <span class="tools-count" id="tools-count" aria-live="polite">7 tools</span>
     </div>
-    <div class="tools-grid" id="tools-grid">
-      {items.map((item, index) => <a class="tool-card" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`.toLowerCase()}><span class="tool-icon"><Icon name={item.icon} size={18}/></span><span style="color:var(--muted);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:16px">{item.category} / 0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p><div class="tool-card-foot"><span>Open tool</span><Icon name="external" size={15}/></div></a>)}
+    <div class="tools-index" id="tools-grid">
+      {items.map((item, index) => <a class="tools-index-item" href={item.href} data-tool-card data-search={`${item.title} ${item.category} ${item.description}`}>
+        <span class="tools-index-number">{String(index + 1).padStart(2, '0')}</span>
+        <div class="tools-index-copy">
+          <span class="tools-index-category">{item.category}</span>
+          <h3>{item.title}</h3>
+          <span class="tools-index-description">{item.description}</span>
+        </div>
+        <span class="tools-index-arrow"><Icon name="arrow" size={17}/></span>
+      </a>)}
     </div>
     <p class="tools-empty" id="tools-empty" hidden>No tools match that search. Try another word.</p>
   </div></section>
