@@ -20,7 +20,8 @@ test('all public pages respond and have a page title', async ({ page }) => {
     '/tools/pdf-watermark/', '/tools/color-converter/', '/tools/file-inspector/',
     '/tools/invoice-builder/', '/guides/', '/guides/image-formats/',
     '/guides/pdf-privacy/', '/guides/page-metadata/', '/guides/qr-codes/',
-    '/guides/offline-tools/', '/about/', '/privacy/', '/terms/',
+    '/guides/offline-tools/', '/guides/everyday-toolbox/', '/guides/security-privacy/',
+    '/about/', '/privacy/', '/terms/',
   ];
 
   for (const route of routes) {
@@ -233,6 +234,16 @@ test('PWA manifest is served and recent tools are stored locally', async ({ page
   expect(manifestHref).toBeTruthy();
   const manifest = await page.request.get(new URL(manifestHref, page.url()).toString());
   expect(manifest.ok()).toBeTruthy();
+  const manifestData = await manifest.json();
+  expect(manifestData.icons.some((icon) => icon.sizes === '192x192' && icon.type === 'image/png')).toBeTruthy();
+  expect(manifestData.icons.some((icon) => icon.sizes === '512x512' && icon.type === 'image/png')).toBeTruthy();
+  const iconDimensions = await page.evaluate(async () => Promise.all(['/icon-192.png', '/icon-512.png'].map(async (src) => {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  })));
+  expect(iconDimensions).toEqual([[192, 192], [512, 512]]);
   const worker = await page.request.get(new URL('sw.js', new URL(manifestHref, page.url())).toString());
   expect(worker.ok()).toBeTruthy();
   await page.getByRole('button', { name: 'Clear history' }).click();
@@ -432,4 +443,37 @@ test('focus timer starts and can be paused and reset', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start session' })).toBeVisible();
   await page.getByRole('button', { name: 'Reset' }).click();
   await expect(page.locator('.timer-face > span')).toHaveText('25:00');
+});
+
+
+test('homepage category shortcuts open the matching filtered tool list', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.home-category').filter({ hasText: 'Documents & PDF' }).click();
+  await expect(page).toHaveURL(/category-2$/);
+  await expect(page.locator('#category-2')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-tool-card]:visible')).toHaveCount(4);
+  await expect(page.locator('[data-tool-card]:visible').first()).toContainText('PDF merger');
+});
+
+test('skip link moves keyboard focus to the main content', async ({ page }) => {
+  await page.goto('/');
+  const skipLink = page.getByRole('link', { name: 'Skip to content' });
+  await skipLink.focus();
+  await expect(skipLink).toBeVisible();
+  await skipLink.press('Enter');
+  await expect(page.locator('#main-content')).toBeFocused();
+});
+
+test('homepage, tool catalogue and a file tool fit narrow mobile screens', async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of ['/', '/tools/', '/tools/pdf-merger/']) {
+      await page.goto(route);
+      const dimensions = await page.evaluate(() => ({
+        documentWidth: document.documentElement.scrollWidth,
+        viewportWidth: document.documentElement.clientWidth
+      }));
+      expect(dimensions.documentWidth, 'Horizontal overflow on ' + route + ' at ' + width + 'px').toBeLessThanOrEqual(dimensions.viewportWidth);
+    }
+  }
 });

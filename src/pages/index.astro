@@ -63,7 +63,7 @@ const tools = [
     <div class="container">
       <div class="section-header"><div><div class="eyebrow">The useful ones</div><h2>One place. A lot of little jobs.</h2></div><p>Browse the complete collection, or jump straight to the category that fits what you need.</p></div>
       <div class="home-category-grid">
-        {['Images','Documents & PDF','QR & sharing','Design & colour','Writing & text','Developer & data','Everyday & planning','Security & files','Web & publishing'].map((category, index) => <a class="home-category" href={'/tools/#category-' + index}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><Icon name="arrow" size={15}/></a>)}
+        {['Images','Documents & PDF','QR & sharing','Design & colour','Writing & text','Developer & data','Everyday & planning','Security & files','Web & publishing'].map((category, index) => <a class="home-category" href={'/tools/#category-' + (index + 1)}><span>{String(index + 1).padStart(2, '0')}</span><strong>{category}</strong><Icon name="arrow" size={15}/></a>)}
       </div>
       <div class="tools-index home-tools-index">
         {tools.map((tool, index) => <a class="tools-index-item" href={tool.href}>

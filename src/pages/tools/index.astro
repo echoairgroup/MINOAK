@@ -44,7 +44,7 @@ const categories = ['All tools', ...Array.from(new Set(items.map((item) => item.
       <span class="tools-count" id="tools-count" aria-live="polite">31 tools</span>
     </div>
     <div class="tool-category-filters" aria-label="Filter tools by category">
-      {categories.map((category, index) => <button type="button" class={index === 0 ? 'tool-category-filter active' : 'tool-category-filter'} id={'category-' + index} data-category-filter={category}>{category}{index === 0 ? ' · 31' : ''}</button>)}
+      {categories.map((category, index) => <button type="button" class={index === 0 ? 'tool-category-filter active' : 'tool-category-filter'} id={'category-' + index} data-category-filter={category} aria-pressed={index === 0 ? 'true' : 'false'}>{category}{index === 0 ? ' · 31' : ''}</button>)}
     </div>
     <section class="recent-tools-section" id="recent-tools" hidden aria-labelledby="recent-tools-title">
       <div class="recent-tools-heading"><div><span class="eyebrow">On this device</span><h2 id="recent-tools-title">Recently used</h2></div><button class="quiet-button" id="clear-recent-tools" type="button">Clear history</button></div>
@@ -89,7 +89,11 @@ const categories = ['All tools', ...Array.from(new Set(items.map((item) => item.
 
     categoryButtons.forEach((button) => button.addEventListener('click', () => {
       selectedCategory = button.dataset.categoryFilter ?? 'All tools';
-      categoryButtons.forEach((item) => item.classList.toggle('active', item === button));
+      categoryButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
       filterTools();
     }));
 
@@ -127,6 +131,17 @@ const categories = ['All tools', ...Array.from(new Set(items.map((item) => item.
       renderRecentTools();
     });
     renderRecentTools();
+    const categoryId = window.location.hash.startsWith('#category-') ? window.location.hash.slice(1) : '';
+    const target = categoryButtons.find((button) => button.id === categoryId);
+    if (target) {
+      selectedCategory = target.dataset.categoryFilter ?? 'All tools';
+      categoryButtons.forEach((button) => {
+        const active = button === target;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      filterTools();
+    }
     if (window.location.hash === '#tool-search') searchField?.focus();
   </script>
 </SiteLayout>
