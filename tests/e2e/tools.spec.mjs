@@ -37,7 +37,7 @@ test('contact page publishes a working email link and is reachable from the foot
   const emailLink = page.getByRole('link', { name: 'minoak.contact@gmail.com' }).first();
   await expect(emailLink).toHaveAttribute('href', 'mailto:minoak.contact@gmail.com?subject=MINOAK%20contact');
   await expect(page.locator('footer.site-footer').getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
-  await expect(page.getByText(/Do not send passwords, payment details or private files/)).toBeVisible();
+  await expect(page.getByText(/Do not send passwords, payment details, identity documents or private files/)).toBeVisible();
 });
 
 test('image compressor batch-processes a browser-readable image and downloads WebP', async ({ page }) => {
