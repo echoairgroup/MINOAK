@@ -1,6 +1,6 @@
 const CACHE_NAME = 'minoak-shell-v3';
 const PRECACHE = [
-  '', 'offline.html', 'manifest.webmanifest', 'favicon.svg', 'tools/',
+  '', 'offline.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'tools/',
   'tools/image-compressor/', 'tools/image-cropper/',
   'tools/pdf-merger/', 'tools/pdf-splitter/', 'tools/pdf-watermark/', 'tools/invoice-builder/',
   'tools/qr-generator/', 'tools/qr-templates/',

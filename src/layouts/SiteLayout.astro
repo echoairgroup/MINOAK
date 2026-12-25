@@ -66,6 +66,7 @@ const structuredData = JSON.stringify(
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="icon" type="image/svg+xml" href={publicBasePath + 'favicon.svg'} />
+    <link rel="apple-touch-icon" href={publicBasePath + 'icon-192.png'} />
     <link rel="manifest" href={publicBasePath + 'manifest.webmanifest'} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={canonicalUrl} />
@@ -82,13 +83,14 @@ const structuredData = JSON.stringify(
     <script type="application/ld+json" set:html={structuredData}></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-shell">
       <SiteHeader />
       <div class="pwa-install" id="pwa-install" hidden>
         <span>Install MINOAK to open your tools offline.</span>
         <div><button type="button" class="secondary-button" id="pwa-install-button">Install</button><button type="button" class="quiet-button" id="pwa-dismiss-button" aria-label="Dismiss install prompt">Not now</button></div>
       </div>
-      <main><slot /></main>
+      <main id="main-content" tabindex="-1"><slot /></main>
       <SiteFooter />
     </div>
   <script>
