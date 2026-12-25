@@ -21,7 +21,7 @@ test('all public pages respond and have a page title', async ({ page }) => {
     '/tools/invoice-builder/', '/guides/', '/guides/image-formats/',
     '/guides/pdf-privacy/', '/guides/page-metadata/', '/guides/qr-codes/',
     '/guides/offline-tools/', '/guides/everyday-toolbox/', '/guides/security-privacy/',
-    '/about/', '/privacy/', '/terms/',
+    '/about/', '/privacy/', '/terms/', '/contact/',
   ];
 
   for (const route of routes) {
@@ -30,6 +30,14 @@ test('all public pages respond and have a page title', async ({ page }) => {
     await expect(page.locator('header.site-header')).toBeVisible();
     await expect(page).toHaveTitle(/.+/);
   }
+});
+
+test('contact page publishes a working email link and is reachable from the footer', async ({ page }) => {
+  await page.goto('/contact/');
+  const emailLink = page.getByRole('link', { name: 'minoak.contact@gmail.com' }).first();
+  await expect(emailLink).toHaveAttribute('href', 'mailto:minoak.contact@gmail.com?subject=MINOAK%20contact');
+  await expect(page.locator('footer.site-footer').getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
+  await expect(page.getByText(/Do not send passwords, payment details or private files/)).toBeVisible();
 });
 
 test('image compressor batch-processes a browser-readable image and downloads WebP', async ({ page }) => {
