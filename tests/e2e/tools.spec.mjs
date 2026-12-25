@@ -36,7 +36,9 @@ test('contact page publishes a working email link and is reachable from the foot
   await page.goto('/contact/');
   const emailLink = page.getByRole('link', { name: 'minoak.contact@gmail.com' }).first();
   await expect(emailLink).toHaveAttribute('href', 'mailto:minoak.contact@gmail.com?subject=MINOAK%20contact');
-  await expect(page.locator('footer.site-footer').getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
+  await expect(page.locator('footer.site-footer').getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '/contact/');
+  await page.locator('footer.site-footer').getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(page).toHaveURL(/\/contact\/$/);
   await expect(page.getByText(/Do not send passwords, payment details, identity documents or private files/)).toBeVisible();
 });
 
