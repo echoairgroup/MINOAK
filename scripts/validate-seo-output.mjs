@@ -33,6 +33,68 @@ function readTitle(html) {
   return html.match(/<title>(.*?)<\/title>/is)?.[1]?.trim() ?? null;
 }
 
+async function assertAdSense(htmlFiles) {
+  const clientId = (process.env.PUBLIC_ADSENSE_CLIENT_ID ?? '').trim();
+  const adsTxtPath = join(DIST, 'ads.txt');
+  const adsTxtInfo = await stat(adsTxtPath).catch(() => null);
+  const htmlEntries = await Promise.all(htmlFiles.map(async (path) => ({
+    path: relative(DIST, path).split(sep).join('/'),
+    html: await readFile(path, 'utf8'),
+  })));
+
+  const privacyPage = htmlEntries.find((entry) => entry.path === 'privacy/index.html');
+  if (!privacyPage) throw new Error('The generated privacy page could not be found.');
+
+  const forbiddenPrivacyMarkers = [
+    'pagead2.googlesyndication.com',
+    'google-adsense-account',
+    'fundingchoicesmessages.google.com',
+  ];
+  if (forbiddenPrivacyMarkers.some((marker) => privacyPage.html.includes(marker))) {
+    throw new Error('The privacy policy page must not load AdSense or Funding Choices scripts.');
+  }
+
+  if (TARGET !== 'firebase' || !clientId) {
+    if (adsTxtInfo?.isFile()) {
+      throw new Error('An ads.txt file exists without an active Firebase AdSense configuration.');
+    }
+    if (htmlEntries.some(({ html }) => html.includes('pagead2.googlesyndication.com') || html.includes('google-adsense-account'))) {
+      throw new Error('AdSense code was generated without a configured publisher client ID.');
+    }
+    return;
+  }
+
+  const publisherMatch = clientId.match(/^ca-pub-(\\d{16})$/);
+  if (!publisherMatch) {
+    throw new Error('PUBLIC_ADSENSE_CLIENT_ID must use the format ca-pub- followed by 16 digits.');
+  }
+
+  const homepage = htmlEntries.find((entry) => entry.path === 'index.html');
+  if (!homepage?.html.includes(`<meta name="google-adsense-account" content="${clientId}"`)) {
+    throw new Error('The Firebase homepage is missing its AdSense ownership-verification meta tag.');
+  }
+  if (!homepage.html.includes(`pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`)) {
+    throw new Error('The Firebase homepage is missing the configured AdSense loader.');
+  }
+
+  const expectedAdsTxt = `google.com, ${publisherMatch[1] ? 'pub-' + publisherMatch[1] : ''}, DIRECT, f08c47fec0942fa0\\n`;
+  if (!adsTxtInfo?.isFile()) {
+    throw new Error('The Firebase build is missing ads.txt for the configured publisher ID.');
+  }
+  const actualAdsTxt = await readFile(adsTxtPath, 'utf8');
+  if (actualAdsTxt !== expectedAdsTxt) {
+    throw new Error('The generated ads.txt does not match the configured AdSense publisher ID.');
+  }
+
+  for (const { path, html } of htmlEntries) {
+    const shouldLoadAdsense = path === 'index.html' || path.startsWith('guides/');
+    const hasLoader = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
+    if (hasLoader !== shouldLoadAdsense) {
+      throw new Error('Unexpected AdSense loader presence on ' + path + '. Only the homepage and editorial guide pages should load it.');
+    }
+  }
+}
+
 async function assertSitemap() {
   const indexPath = join(DIST, 'sitemap-index.xml');
   const indexInfo = await stat(indexPath).catch(() => null);
@@ -106,6 +168,8 @@ async function main() {
     }
     titles.set(title, relativePath);
   }
+
+  await assertAdSense(htmlFiles);
 
   const robotsTxt = await readFile(join(DIST, 'robots.txt'), 'utf8');
   if (TARGET === 'firebase') {

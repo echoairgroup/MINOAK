@@ -26,12 +26,13 @@ The current public beta contains **31 tools across 9 categories**. The public si
 
 ## Before advertising, subscriptions or other commercial features
 
-- [ ] A responsible adult must arrange the appropriate legal operator and provider accounts.
-- [ ] Confirm provider age and eligibility requirements. Do not bypass identity or age checks.
-- [ ] Add server-side payment verification and subscription lifecycle handling before accepting payments.
-- [ ] Publish complete pricing, cancellation, refund, tax, privacy and consumer terms.
-- [ ] Implement legally appropriate consent controls before non-essential analytics or advertising.
-- [ ] Verify all provider costs and free-tier limits. Never enable automatic paid upgrades.
+- [ ] A responsible adult must own and manage the AdSense account and confirm the site's legal operator details.
+- [ ] Confirm provider age, identity and payment requirements privately in the adult's account. Do not bypass checks.
+- [ ] Review the privacy notice for the actual data controller, advertising vendors, cookies and user choices.
+- [ ] Publish a Google-certified CMP integrated with IAB TCF for EEA, UK and Switzerland traffic before serving personalised ads.
+- [ ] Keep AdSense Auto ads disabled until deliberate placements have been reviewed; never put ads on tool interfaces, privacy, terms, contact or error pages.
+- [ ] Confirm the publisher ID, generated ads.txt and site ownership verification in AdSense.
+- [ ] Review applicable legal, tax and consumer obligations with the responsible adult before activating commercial features.
 
 ## Product principles
 

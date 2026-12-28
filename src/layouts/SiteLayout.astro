@@ -28,6 +28,11 @@ const canonicalUrl = new URL(routePath, `${primaryOrigin}/`).toString();
 const isPrimarySite = Astro.site?.hostname === 'minoak-73d16.web.app';
 const robotsContent = isPrimarySite && indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow';
 const isHomepage = routePath === '';
+const isPrivacyPage = routePath.replace(/\/+$/, '') === 'privacy';
+const hasEditorialContent = isHomepage || routePath.startsWith('guides/');
+const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
+const hasValidAdsenseClientId = /^ca-pub-\d{16}$/.test(adsenseClientId);
+const canLoadAdsense = isPrimarySite && hasEditorialContent && !isPrivacyPage && hasValidAdsenseClientId;
 
 const pageStructuredData = {
   '@context': 'https://schema.org',
@@ -63,6 +68,8 @@ const structuredData = JSON.stringify(
     <meta name="theme-color" content="#f5f4ef" />
     <meta name="application-name" content="Minoak" />
     <meta name="google-site-verification" content="lV5xsyjtyjuONBALa6pXfqkYJY5syzdBhp6jA_T_GNU" />
+    {isPrimarySite && !isPrivacyPage && hasValidAdsenseClientId && <meta name="google-adsense-account" content={adsenseClientId} />}
+    {canLoadAdsense && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`} crossorigin="anonymous"></script>}
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="icon" type="image/svg+xml" href={publicBasePath + 'favicon.svg'} />

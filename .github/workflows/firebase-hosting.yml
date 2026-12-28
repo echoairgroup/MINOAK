@@ -34,6 +34,7 @@ jobs:
         run: npm run build
         env:
           SITE_TARGET: firebase
+          PUBLIC_ADSENSE_CLIENT_ID: ${{ vars.PUBLIC_ADSENSE_CLIENT_ID }}
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
