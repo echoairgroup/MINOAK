@@ -11,13 +11,13 @@ if (TARGET !== 'firebase' || !clientId) {
   process.exit(0);
 }
 
-const publisherMatch = clientId.match(/^ca-pub-(\\d{16})$/);
+const publisherMatch = clientId.match(/^ca-pub-(\d{16})$/);
 if (!publisherMatch) {
   throw new Error('PUBLIC_ADSENSE_CLIENT_ID must use the format ca-pub- followed by 16 digits.');
 }
 
 await mkdir(DIST, { recursive: true });
-const adsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\\n`;
+const adsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\n`;
 await writeFile(join(DIST, 'ads.txt'), adsTxt, 'utf8');
 
 console.log('Generated Firebase ads.txt for the configured AdSense publisher.');
