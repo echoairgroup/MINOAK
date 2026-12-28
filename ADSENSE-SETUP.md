@@ -64,7 +64,7 @@ AdSense is not enabled on tool interfaces. The tools are task-focused workspaces
 - Error, offline and not-found pages.
 - Any screen that has little original publisher content.
 
-The AdSense loader is limited to the homepage and the editorial guide pages. The privacy page deliberately does not load the AdSense tag. Auto ads should remain disabled. After the site is approved, create manual ad units and add placements only within appropriate guide articles, with clear spacing and no misleading styling.
+The AdSense loader is limited to individual editorial guide articles. It is not loaded on the homepage, tool directory, tool interfaces or privacy page. Auto ads should remain disabled. After the site is approved, create manual ad units and add placements only within appropriate guide articles, with clear spacing and no misleading styling.
 
 No display ad units are currently configured. Enabling the publisher ID alone does not insert ad boxes into the tools.
 
@@ -73,8 +73,8 @@ No display ad units are currently configured. Enabling the publisher ID alone do
 The Firebase Hosting workflow reads both repository variables during its build. Its validation checks that:
 
 - The publisher client ID is correctly formatted.
-- The homepage contains the AdSense ownership tag and loader.
-- The loader is limited to the homepage and guide pages, and is absent until the consent-ready flag is enabled.
+- The homepage contains the AdSense publisher ownership meta-tag when a valid publisher ID is configured.
+- The loader is limited to individual editorial guide articles, and is absent until the consent-ready flag is enabled.
 - The privacy policy page contains no AdSense or Funding Choices tag.
 - `ads.txt` exactly matches the configured publisher ID.
 
