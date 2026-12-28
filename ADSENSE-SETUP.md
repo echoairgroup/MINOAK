@@ -47,7 +47,7 @@ After the adult has confirmed that the European regulations message is published
 - Name: `PUBLIC_ADSENSE_CONSENT_READY`
 - Value: `true`
 
-The next successful Firebase build will load AdSense only on the homepage and editorial guide pages. The publisher verification meta tag and `ads.txt` can exist before this setting; the ad script cannot load until this separate consent-ready flag is enabled. Leave this variable unset until the consent message has been published and checked.
+The next successful Firebase build will load AdSense only on individual editorial guide articles. The publisher verification meta tag and `ads.txt` can exist before this setting; the ad script cannot load until this separate consent-ready flag is enabled. Leave this variable unset until the consent message has been published and checked.
 
 ## 5. Submit the site for review
 
@@ -64,7 +64,7 @@ AdSense is not enabled on tool interfaces. The tools are task-focused workspaces
 - Error, offline and not-found pages.
 - Any screen that has little original publisher content.
 
-The AdSense loader is limited to the homepage and the editorial guide pages. The privacy page deliberately does not load the AdSense tag. Auto ads should remain disabled until the adult account holder has reviewed the layout. After the site is approved, create manual ad units and add placements only to appropriate editorial pages, with clear spacing and no misleading styling.
+The AdSense loader is limited to the homepage and the editorial guide pages. The privacy page deliberately does not load the AdSense tag. Auto ads should remain disabled. After the site is approved, create manual ad units and add placements only within appropriate guide articles, with clear spacing and no misleading styling.
 
 No display ad units are currently configured. Enabling the publisher ID alone does not insert ad boxes into the tools.
 

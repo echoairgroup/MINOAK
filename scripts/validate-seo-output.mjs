@@ -88,10 +88,10 @@ async function assertAdSense(htmlFiles) {
   }
 
   for (const { path, html } of htmlEntries) {
-    const shouldLoadAdsense = consentReady && (path === 'index.html' || path.startsWith('guides/'));
+    const shouldLoadAdsense = consentReady && path.startsWith('guides/') && path !== 'guides/index.html';
     const hasLoader = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
     if (hasLoader !== shouldLoadAdsense) {
-      throw new Error('Unexpected AdSense loader presence on ' + path + '. Only the homepage and editorial guide pages should load it.');
+      throw new Error('Unexpected AdSense loader presence on ' + path + '. Only individual editorial guide articles should load it.');
     }
   }
 }

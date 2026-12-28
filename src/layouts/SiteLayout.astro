@@ -29,11 +29,11 @@ const isPrimarySite = Astro.site?.hostname === 'minoak-73d16.web.app';
 const robotsContent = isPrimarySite && indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow';
 const isHomepage = routePath === '';
 const isPrivacyPage = routePath.replace(/\/+$/, '') === 'privacy';
-const hasEditorialContent = isHomepage || routePath.startsWith('guides/');
+const isGuideArticle = routePath.startsWith('guides/') && routePath !== 'guides/';
 const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
 const hasValidAdsenseClientId = /^ca-pub-\d{16}$/.test(adsenseClientId);
 const consentMessagePublished = import.meta.env.PUBLIC_ADSENSE_CONSENT_READY === 'true';
-const canLoadAdsense = isPrimarySite && hasEditorialContent && !isPrivacyPage && hasValidAdsenseClientId && consentMessagePublished;
+const canLoadAdsense = isPrimarySite && isGuideArticle && !isPrivacyPage && hasValidAdsenseClientId && consentMessagePublished;
 
 const pageStructuredData = {
   '@context': 'https://schema.org',
