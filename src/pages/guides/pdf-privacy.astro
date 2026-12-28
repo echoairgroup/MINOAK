@@ -1,13 +1,32 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="Is editing a PDF online private? Browser processing explained" description="Learn how browser-local PDF processing differs from uploading a document to a remote server, what local processing protects and what it cannot guarantee.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>PDF privacy</span></div><div class="eyebrow" style="margin-top:19px">Privacy · 3 min read</div><h1>What happens when you edit a PDF online?</h1><p>“Online” does not always mean “uploaded”. The way a tool is built makes a difference.</p></div></section>
+<SiteLayout title="Is editing a PDF online private? Browser processing explained" description="Learn how browser-local PDF processing differs from uploading a document, which PDF features may change and how to check the exported result.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>PDF privacy</span></div><div class="eyebrow" style="margin-top:19px">Privacy · 6 min read</div><h1>What happens when you edit a PDF online?</h1><p>“Online” does not always mean “uploaded”. The way a tool is built makes a difference, and the exported file still needs checking.</p></div></section>
   <section class="content-wrap"><div class="container content-narrow">
-    <p>Some web services send your file to a remote server for processing. Other tools download the code needed for the task and then work with the file inside your browser. Both approaches can be useful, but they have different privacy and reliability considerations.</p>
-    <h2>Browser-local processing</h2><p>A browser tool can read a file selected through the file picker and process its contents in memory. In that design, the service does not need to receive the document. The file may remain in the browser's temporary memory until the page is closed or the result is downloaded.</p>
-    <h2>What local processing does not mean</h2><p>It does not automatically make every website private. A page may still load analytics, embedded services or remote scripts. A browser extension may have its own permissions. The device itself may also be shared or managed by someone else. The actual network behaviour and privacy policy matter.</p>
-    <h2>Check the result</h2><p>PDF operations can affect features such as forms, bookmarks, signatures, annotations or document metadata. A merged PDF should be opened and checked before it is relied on. Do not treat merging or rearranging pages as secure redaction: removed content may remain embedded in a document in some workflows.</p>
-    <p>The <a href="/tools/pdf-merger/" style="color:var(--rust-dark);text-decoration:underline">Minoak PDF merger</a> processes selected input files in the browser. It is intended for ordinary page merging, not for sanitising sensitive documents or guaranteeing preservation of every advanced PDF feature.</p>
+    <p>Some web services send a selected document to a remote server for processing. Other tools download the code needed for a task and then work with the file inside the browser. Both approaches can be useful, but they have different privacy and reliability considerations. The important questions are what is sent, what the tool changes and whether the resulting PDF preserves the features you need.</p>
+    <h2>How browser-local processing works</h2>
+    <p>A browser tool can read a file selected through the file picker and process its contents in memory. In that design, the service does not need to receive the document on a processing server. MINOAK's supported PDF operations run in the browser and do not upload source documents to a MINOAK file-processing API.</p>
+    <p>The page itself still loads from website hosting and may use scripts and other resources. Local file processing should not be confused with complete anonymity or a guarantee about the device. Browser extensions, shared accounts and device-management software may have separate access. Read the <a href="/privacy/">MINOAK privacy notice</a> for details about the website and browser storage.</p>
+    <h2>Choose the PDF operation that matches the job</h2>
+    <p>Use the <a href="/tools/pdf-merger/">PDF merger</a> when you need to combine files, reorder pages or rotate them. Use the <a href="/tools/pdf-splitter/">PDF splitter</a> when selected pages need to become separate documents. A <a href="/tools/pdf-watermark/">PDF watermark</a> can add a visible label, such as “Draft”, to a working copy.</p>
+    <p>These are document-organisation tasks. They do not automatically repair a damaged PDF, make a document legally valid or remove confidential information securely. Keep a clean original before making changes.</p>
+    <h2>PDF features may not survive every operation</h2>
+    <p>PDF is a container for more than visible page text. Files can include interactive forms, signatures, annotations, bookmarks, embedded attachments, layers, links and metadata. A tool focused on moving or combining pages may not preserve every advanced feature in every source file. Password protection and encryption can also affect whether a file can be processed.</p>
+    <p>If a document contains a digital signature, editing or exporting it may invalidate that signature. If it contains form fields, verify that the fields still work. If bookmarks or links matter, test them in the software where the document will be used. Do not assume that a visual match means the internal structure is unchanged.</p>
+    <h2>Do not treat a watermark as secure redaction</h2>
+    <p>A watermark places a visible mark over a page. It does not encrypt the document or remove the text below it. Similarly, covering a paragraph with a black rectangle is not necessarily secure redaction. Original text or objects may remain in the file and could still be extracted. Use a dedicated redaction tool for confidential information, then verify the sanitised output with an appropriate process.</p>
+    <h2>How to check an exported PDF</h2>
+    <ol>
+      <li>Open the exported file in a PDF reader rather than relying only on the browser preview.</li>
+      <li>Check the page count, page order, orientation and margins.</li>
+      <li>Zoom in on small text, images, tables and any page that was rotated or rearranged.</li>
+      <li>Test important links, form fields and bookmarks if the source document used them.</li>
+      <li>Check file size and metadata when those details matter to the recipient.</li>
+      <li>Keep the original file until the exported version has passed these checks.</li>
+    </ol>
+    <h2>When to avoid a simple browser workflow</h2>
+    <p>Use specialist software and an approved process when a PDF is legally significant, contains sensitive personal information, relies on a digital signature or must preserve complex forms and document structure. A quick merge or split is convenient for ordinary documents, but it is not a replacement for professional document handling.</p>
+    <p>The <a href="/tools/pdf-merger/">MINOAK PDF merger</a> is intended for ordinary page merging and organisation. It does not promise to preserve every advanced PDF feature or sanitise sensitive documents.</p>
   </div></section>
 </SiteLayout>

@@ -1,14 +1,31 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="JPEG vs PNG vs WebP – choosing an image format" description="Compare JPEG, PNG and WebP image formats. Learn which format works well for photographs, transparent graphics, screenshots and website images.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Image formats</span></div><div class="eyebrow" style="margin-top:19px">Images · 4 min read</div><h1>Choosing the right image format.</h1><p>The best format depends on what the image contains and where you plan to use it.</p></div></section>
+<SiteLayout title="JPEG vs PNG vs WebP – choosing an image format" description="Compare JPEG, PNG and WebP for photos, transparent graphics, screenshots and website images. Learn how dimensions and compression affect file size and quality.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Image formats</span></div><div class="eyebrow" style="margin-top:19px">Images · 6 min read</div><h1>Choosing the right image format.</h1><p>The best format depends on what the image contains, how it will be displayed and whether it needs transparency.</p></div></section>
   <section class="content-wrap"><div class="container content-narrow">
-    <p>There is no single image format that is best for every job. Photographs, logos, illustrations and interface graphics have different needs. The useful starting point is to choose a format that preserves the details you care about without making the file unnecessarily large.</p>
-    <h2>JPEG for photographs</h2><p>JPEG is widely supported and works well for photographs and complex images with many colours. It uses lossy compression, which means some visual information is discarded to reduce file size. Repeatedly saving a JPEG can introduce more compression artefacts, so keep an original when the image matters.</p>
-    <h2>PNG for sharp edges and transparency</h2><p>PNG uses lossless compression and supports transparency. It is often a sensible choice for screenshots, interface graphics, line art and logos with transparent backgrounds. For a full-colour photograph, a PNG file can be much larger than a comparable JPEG or WebP export.</p>
-    <h2>WebP for modern web delivery</h2><p>WebP supports both lossy and lossless compression and can include transparency. It is useful for website images when the audience's browsers support it. Keep an original file and check that any publishing workflow or downstream system accepts WebP before replacing existing assets.</p>
-    <h2>A practical decision</h2><ul><li>Photographs: start with JPEG or WebP.</li><li>Logos and transparent graphics: consider PNG or WebP.</li><li>Screenshots with text and sharp edges: compare PNG and WebP output carefully.</li><li>When a file will be edited again: keep a high-quality original.</li></ul>
-    <p>The <a href="/tools/image-compressor/" style="color:var(--rust-dark);text-decoration:underline">Minoak image compressor</a> lets you compare WebP, JPEG and PNG exports in your browser. The result depends on the source image, chosen dimensions and quality setting.</p>
+    <p>There is no single image format that is best for every job. A photograph, a transparent logo and a screenshot with small text place different demands on an image file. The practical aim is to preserve the details that matter while avoiding unnecessary file size. Format, dimensions and compression settings all affect the result.</p>
+    <h2>Lossy and lossless compression</h2>
+    <p>Lossy compression reduces file size by discarding some visual information. The change may be difficult to notice at a normal display size, but it can become visible around fine text, sharp edges, gradients or repeated patterns. JPEG is a familiar lossy format. WebP can also use lossy compression.</p>
+    <p>Lossless compression keeps the image information while finding a more efficient way to store it. PNG is lossless and supports transparency. WebP also supports lossless images. A lossless file is not automatically small: a large photograph saved as PNG can be much larger than a visually similar compressed photograph.</p>
+    <h2>When JPEG makes sense</h2>
+    <p>JPEG is widely supported and is often a practical choice for photographs, product images and other pictures with many colours and smooth changes in tone. It does not support an alpha-transparent background. Avoid repeatedly opening and re-saving the same JPEG at lower quality, because each lossy export can add further compression damage. Keep the camera original or a high-quality master and create a delivery copy from it.</p>
+    <h2>When PNG is useful</h2>
+    <p>PNG is useful for logos, interface graphics, line drawings and screenshots where sharp edges or transparency matter. It is also a dependable choice when an application expects PNG. For a photograph, however, the file can be unnecessarily large. A transparent image should be checked against both light and dark backgrounds after export so that a missing or altered transparent area does not go unnoticed.</p>
+    <h2>When to consider WebP</h2>
+    <p>WebP supports both lossy and lossless compression and can retain transparency. It is useful for many website images because it can produce a smaller file than an equivalent older format. Before replacing an existing asset, confirm that the website, publishing system, editor or recipient accepts WebP. A smaller file is only useful when the next part of the workflow can open it.</p>
+    <h2>Reduce dimensions before chasing quality settings</h2>
+    <p>An image that is several thousand pixels wide may not need to be that large when it will appear as a small thumbnail. Reducing the pixel dimensions to a sensible display size can save more space than lowering the quality setting. Do not enlarge a small source image and expect extra detail to appear; upscaling creates more pixels, not new original information.</p>
+    <h2>A careful export workflow</h2>
+    <ol>
+      <li><strong>Keep the original.</strong> Work from a copy so you can return to the source if the export is too soft or the wrong format.</li>
+      <li><strong>Choose the intended use.</strong> A website thumbnail, a print file and a transparent logo need different dimensions and format choices.</li>
+      <li><strong>Export two candidates.</strong> Compare a suitable JPEG or WebP version for a photograph, or PNG and WebP for a graphic with sharp edges.</li>
+      <li><strong>Inspect at the actual display size.</strong> Look for blocky details, halos, banding, blurry text or missing transparency.</li>
+      <li><strong>Check the file itself.</strong> Confirm the dimensions, extension and approximate size before uploading or sending it.</li>
+    </ol>
+    <h2>Use the MINOAK image compressor</h2>
+    <p>The <a href="/tools/image-compressor/">image compressor</a> can process a batch of images in the browser and export JPEG, PNG or WebP with dimension and quality options. The best setting depends on each source image, so preview the result rather than assuming one quality value will work for everything. The <a href="/tools/image-cropper/">image cropper</a> can help remove unused areas before an image is compressed.</p>
+    <p>For important artwork, photographs or documents, keep an untouched original and review the exported file in the application where it will actually be used.</p>
   </div></section>
 </SiteLayout>

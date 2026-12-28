@@ -1,13 +1,31 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="QR codes: formats, scanning and safe sharing" description="Learn which QR code format to use for a website, Wi-Fi network or contact card, and how to test contrast and privacy before sharing.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>QR codes</span></div><div class="eyebrow" style="margin-top:19px">QR codes · 4 min read</div><h1>Make a QR code people can use.</h1><p>Pick the right content format, keep it scannable and think about what the code reveals.</p></div></section>
+<SiteLayout title="QR codes: formats, scanning and safe sharing" description="Learn which QR code format to use for a website, Wi-Fi network or contact card, and how to test contrast, print size and privacy before sharing.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>QR codes</span></div><div class="eyebrow" style="margin-top:19px">QR codes · 6 min read</div><h1>Make a QR code people can use.</h1><p>Choose the right content, keep the pattern easy to scan and check what the code reveals before sharing it.</p></div></section>
   <section class="content-wrap"><div class="container content-narrow">
-    <h2>Choose a format that matches the action</h2><p>A QR code stores text. The phone that scans it decides how to interpret that text. A website address opens in a browser; a Wi-Fi code can offer to join a network; a vCard can add contact details. Use MINOAK’s <a href="/tools/qr-templates/">QR templates</a> to build the common formats correctly.</p>
-    <h2>Keep it easy to scan</h2><p>Use a dark code on a light background, leave a quiet margin around it and avoid making the image too small. Longer content creates a denser pattern. Test the final file on a second device before printing or distributing it.</p>
-    <h2>Be careful with Wi-Fi and contact data</h2><p>A Wi-Fi QR code includes the network name and password in readable encoded form. Anyone who can scan it may be able to retrieve those details. Share it only with the intended audience. The same applies to phone numbers, email addresses and contact cards.</p>
-    <h2>Use SVG when resizing</h2><p>SVG scales cleanly for most print and web layouts. PNG is widely compatible. If a design application changes an SVG, test the exported result again; the final image is what matters.</p>
+    <p>A QR code stores text in a pattern that a compatible camera or scanner can read. The phone then decides what to do with that text. A website address can open a browser, a Wi-Fi string can offer to join a network and a contact card can offer to save details. The code does not verify that the destination is trustworthy, so people should still check links before opening them.</p>
+    <h2>Choose a format that matches the action</h2>
+    <p>For a website, use the complete HTTPS address and check spelling before generating the code. An email QR can prefill an email address, while a phone or SMS QR can prepare a call or message. A vCard stores contact fields such as a name, phone number and email address. A Wi-Fi QR stores network details in a format that supported devices can recognise.</p>
+    <p>Use MINOAK's <a href="/tools/qr-templates/">QR templates</a> for common Wi-Fi, email, phone, SMS and contact formats. For a simple address or short text string, use the <a href="/tools/qr-generator/">QR generator</a>.</p>
+    <h2>Keep the encoded content focused</h2>
+    <p>A QR code has a limited amount of space. The more text it contains, the denser the pattern may become. For a printed poster, a short destination address is generally easier to scan than a very long string. Avoid adding details that the person scanning the code does not need. If the code points to a web page, make sure that page is stable and has a clear purpose.</p>
+    <h2>Make scanning easier</h2>
+    <p>Use a strong contrast between the code and its background, and leave an empty margin around the outside of the pattern. Avoid placing decorative elements over the code unless the final result has been carefully tested. A code that looks attractive on a large desktop preview may be difficult to scan when printed small or viewed from a distance.</p>
+    <p>Think about the real viewing conditions. A code on a table tent, a shop window and a presentation slide will be scanned from different distances and under different lighting. There is no single print size that works for every situation. Make the code large enough for the expected distance and test it from where the audience will actually stand.</p>
+    <h2>Choose a suitable image format</h2>
+    <p>PNG is widely supported and works well for ordinary digital sharing. SVG is useful when a code needs to be resized for a layout or printed at different dimensions, because vector artwork can scale without becoming pixelated. If a graphics editor changes or rasterises the file, scan the final exported version rather than assuming it still works.</p>
+    <h2>Test the finished code</h2>
+    <ol>
+      <li>Scan the exported image with a phone camera or a trusted QR scanner.</li>
+      <li>Confirm that the phone recognises the expected action and displays the right destination or details.</li>
+      <li>Open the destination and check the page, address or contact information.</li>
+      <li>Test a printed copy at its real size, viewing distance and lighting conditions.</li>
+      <li>Ask another person to scan it on a different device before distributing it widely.</li>
+    </ol>
+    <h2>Remember the privacy implications</h2>
+    <p>A Wi-Fi QR code contains the network name and password in readable encoded form. Anyone who can scan the code may be able to retrieve those details. Share it only with people who should have access to the network. The same care applies to phone numbers, email addresses and contact cards. A QR code is a convenient way to share information, not a private or encrypted container.</p>
+    <p>Also treat unexpected QR codes with the same caution as unknown links. Check the destination address before opening it, especially when a code is attached to an unfamiliar poster, message or sticker.</p>
     <p><a href="/tools/qr-generator/">Create a simple QR code</a> or <a href="/tools/qr-templates/">use a QR template</a>.</p>
   </div></section>
 </SiteLayout>

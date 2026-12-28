@@ -1,13 +1,31 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
-<SiteLayout title="How to write SEO page titles and meta descriptions" description="Learn to write clear page titles and meta descriptions that accurately describe a page, help searchers understand it and improve your search-result preview.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Page metadata</span></div><div class="eyebrow" style="margin-top:19px">Web publishing · 3 min read</div><h1>Writing a clearer page title and description.</h1><p>Help people understand what they will find before they open the page.</p></div></section>
+<SiteLayout title="How to write useful SEO page titles and meta descriptions" description="Write accurate page titles and meta descriptions, align headings with page content and check canonical and social preview metadata without keyword stuffing.">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Page metadata</span></div><div class="eyebrow" style="margin-top:19px">Web publishing · 6 min read</div><h1>Writing a clearer page title and description.</h1><p>Help people understand what they will find before they open a page, then make sure the page delivers on that promise.</p></div></section>
   <section class="content-wrap"><div class="container content-narrow">
-    <p>A page title and meta description are small pieces of information with a useful job: they help summarise a page. They can appear in search results, browser tabs and links shared with other services. Search engines may decide to show different text when they think another part of the page better matches a search.</p>
-    <h2>Write the title for the page that exists</h2><p>Start with the page's actual subject. Make each title specific enough to distinguish that page from other pages on the same site. Avoid repeating the same phrase across the whole website or adding keywords that do not belong there.</p>
-    <h2>Make the description useful</h2><p>A good description tells a reader what the page offers and what they can do with it. Use ordinary language, keep it accurate and avoid claims the page does not support. A description should not read like a list of search terms.</p>
-    <h2>Preview, then review in context</h2><p>A preview helps spot awkward wording or an overly long snippet. It cannot predict exactly what a search engine will display. Check the actual page, its headings and the content around the title to make sure they tell the same story.</p>
-    <p>Use the <a href="/tools/meta-preview/" style="color:var(--rust-dark);text-decoration:underline">Minoak meta preview</a> to draft a title and description and copy the corresponding HTML tags.</p>
+    <p>A page title and meta description are small pieces of information with an important job: they summarise a page for people and services that link to it. A title can appear in a browser tab and may be used as the main link text in a search result. A description may be used as a search snippet. Search engines can choose different wording when another part of the page better matches a query, so metadata is a summary, not a guaranteed script for the search result.</p>
+    <h2>Make each title describe one real page</h2>
+    <p>Start with the page's actual subject. A tool page should identify the task the tool performs; an article should state the question or decision it helps with. Give each page a distinct title so visitors can tell similar pages apart. Repeating the same generic title across dozens of pages makes it harder to understand what is different about them.</p>
+    <p>Put the main topic near the beginning when that reads naturally. Add the site name only when it helps identify the publisher. Avoid strings of repeated keywords, exaggerated claims and words that do not describe the page.</p>
+    <h2>Write a description that sets the right expectation</h2>
+    <p>A useful description tells a reader what the page offers, who it may help and what they can do next. Be specific. “Free online tools for everything” gives little information; “Combine PDF files, reorder pages and export one document in your browser” describes a clearer task. Do not promise features, results or privacy guarantees that the page cannot support.</p>
+    <p>There is no universal character count that guarantees a search snippet will display in full. Keep the wording concise enough to scan, but prioritise clarity over hitting an arbitrary number. Search snippets can vary by query and device.</p>
+    <h2>Keep the visible page consistent</h2>
+    <p>The title, main heading and opening paragraph should describe the same subject. A page titled “PDF privacy” should explain file handling and its limitations near the top, not make visitors scroll past unrelated text. Use headings to organise real sections, not to repeat search phrases. Internal links should help visitors move to a relevant next step, such as a tool or a more detailed guide.</p>
+    <h2>Understand the different metadata fields</h2>
+    <p>The HTML title and meta description help describe the page. A canonical link identifies the preferred URL when similar versions of a page are available. Open Graph fields provide a title, description and image for many social sharing previews. A robots directive gives crawlers instructions about indexing or following links. These fields have different purposes; one does not replace the others.</p>
+    <p>Metadata cannot make thin or unhelpful content valuable by itself. A technically correct title does not guarantee that a page will be indexed, rank for a particular search or receive visitors. Make the actual page useful first, then make its summary accurate.</p>
+    <h2>Check the page before publishing</h2>
+    <ol>
+      <li>Read the page as a visitor and identify its main purpose.</li>
+      <li>Write a unique title and a factual description that match the visible content.</li>
+      <li>Check that the main heading and first paragraph support the same topic.</li>
+      <li>Open internal links and verify the canonical URL points to the intended page.</li>
+      <li>Preview the social card and test the page on a narrow screen.</li>
+    </ol>
+    <h2>Use the MINOAK meta preview</h2>
+    <p>The <a href="/tools/meta-preview/">meta preview tool</a> lets you draft a page title and description and copy common HTML metadata, including Open Graph and X/Twitter tags. Treat the preview as an editing aid: it shows how text may appear, not a guarantee of how every search engine or social platform will display it.</p>
+    <p>For a site-wide check, review the actual pages in a browser and use Search Console to monitor crawling and indexing. Make changes because they improve clarity for visitors, not simply to add more keywords.</p>
   </div></section>
 </SiteLayout>

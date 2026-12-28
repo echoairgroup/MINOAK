@@ -2,13 +2,34 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 <SiteLayout title="Privacy and security guide – browser tools and safe data" description="Learn what MINOAK processes locally, what browser storage means, how to handle password generation and why hashes and encoded text are not encryption.">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Privacy and security</span></div><div class="eyebrow" style="margin-top:19px">Privacy & security · 5 min read</div><h1>Understand what stays on your device.</h1><p>Browser-first tools can reduce file uploads, but it is still worth understanding what they do and do not protect.</p></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Privacy and security</span></div><div class="eyebrow" style="margin-top:19px">Privacy & security · 7 min read</div><h1>Understand what stays on your device.</h1><p>Browser-first tools can reduce file uploads, but local processing is only one part of a sensible privacy and security routine.</p></div></section>
   <section class="content-wrap"><div class="container content-narrow">
-    <h2>Local processing is not cloud storage</h2><p>MINOAK's supported file and text features run in the current browser. Source files are read locally for the operation and are not sent to a MINOAK processing API. The website itself still has to load its pages and JavaScript assets from hosting.</p>
-    <h2>Offline mode caches the app, not your files</h2><p>The Service Worker can cache available pages and supporting website assets after they have been loaded online. This lets some pages open without a connection. It does not back up source documents, synchronise work or create a cloud account. Browser storage can be cleared by you or by browser settings.</p>
-    <h2>Use password generation carefully</h2><p>The <a href="/tools/password-generator/">password generator</a> uses the browser's cryptographic random-number generator. It does not keep a password vault or store generated values on a MINOAK server. Copy generated passwords into a trusted password manager, do not reuse them across accounts and avoid showing them on shared screens.</p>
-    <h2>A hash is not encryption</h2><p>The <a href="/tools/hash-generator/">hash generator</a> creates a fingerprint using SHA-256, SHA-384 or SHA-512. Hashing is one-way; it does not hide the original content or prove that a file is safe. Similarly, Base64 and URL encoding are formats, not protection. Do not use them to conceal passwords or confidential information.</p>
-    <h2>Review files before sharing</h2><p>A PDF watermark or file metadata report does not certify a document. Inspect the exported result in the software where it will be used. Treat QR codes containing Wi-Fi credentials, email addresses or phone numbers as information that can be read by anyone who scans them.</p>
-    <p><a href="/tools/file-inspector/">Inspect a file</a> or <a href="/tools/">browse all tools</a>.</p>
+    <p>When a tool runs in a browser, it can often read a file selected through the file picker and perform the operation on the current device. That can avoid sending the source file to a remote processing server. It is useful, but it does not automatically make every website or device private. The scripts a page loads, the browser profile and the device itself still matter.</p>
+    <h2>Local processing is not cloud storage</h2>
+    <p>MINOAK's supported file and text features run in the current browser. Source files are read locally for the operation and are not sent to a MINOAK file-processing API. The website still needs to load its pages and JavaScript assets from Firebase Hosting. This is different from uploading a document to a server so that the server can process it.</p>
+    <p>Browser extensions, shared-device accounts, parental or workplace management software and other applications may have their own access. Avoid processing sensitive files on a device you do not control. The <a href="/privacy/">privacy notice</a> explains local storage, hosting and the advertising arrangements that may apply if ads are enabled.</p>
+    <h2>Use generated passwords carefully</h2>
+    <p>The <a href="/tools/password-generator/">password generator</a> uses the browser's cryptographic random-number generator to create random values. A generated password is not stored in a MINOAK password vault. Copy it directly into a trusted password manager, do not reuse it across accounts and avoid leaving it visible on a shared screen or in a clipboard history that other people can access.</p>
+    <p>A password manager can help you keep a unique password for each account. Multi-factor authentication adds another layer of protection where a service supports it. A password generator cannot protect an account if the password is later shared, reused or entered into a fake sign-in page.</p>
+    <h2>A hash is not encryption</h2>
+    <p>The <a href="/tools/hash-generator/">hash generator</a> creates a fingerprint using SHA-256, SHA-384 or SHA-512. Hashing is designed to produce a fixed-size digest from input data. It is useful for comparing whether two files have matching contents, but it does not hide the original content and it does not prove that a file is safe.</p>
+    <p>Encryption is different: it is designed to protect data so that it can be recovered only with the appropriate key. A plain hash is not a substitute for encrypting a document, and a short or predictable password should not be treated as protected just because its hash is difficult to read at a glance.</p>
+    <h2>Encoding is a format, not a lock</h2>
+    <p>Base64 and URL encoding change how information is represented. They are useful for transporting text through systems that expect a particular format, but anyone can decode them. Do not use encoding to conceal passwords, access tokens or private information. The <a href="/tools/text-encoder/">text encoder</a> is a formatting utility, not a security tool.</p>
+    <h2>Understand what a file inspector can tell you</h2>
+    <p>The <a href="/tools/file-inspector/">file inspector</a> can report properties such as file type, size, date, image dimensions and PDF page count. Some files also contain metadata that can identify the software used to create them or record author and date information. A metadata report is useful for checking what may be present, but it is not a malware scan or a guarantee that a file is safe to open.</p>
+    <p>File extensions can be misleading. A filename ending in .pdf does not prove that its contents are a valid PDF. Open files only when you trust their source and keep security software and your browser up to date.</p>
+    <h2>Review a document before sharing it</h2>
+    <p>Check whether a PDF contains hidden metadata, form fields, annotations or content outside the area you can see. A visible watermark does not remove underlying text. A normal page merge or split is not secure redaction. If you need to permanently remove confidential content, use a specialist redaction process and verify the result independently.</p>
+    <h2>A sensible checklist</h2>
+    <ul>
+      <li>Use a device and browser profile you trust for sensitive work.</li>
+      <li>Keep original files until exported results have been checked.</li>
+      <li>Use unique passwords and store them in a trusted password manager.</li>
+      <li>Do not confuse hashes, encoding, watermarks or file inspection with encryption or malware protection.</li>
+      <li>Review a file before sharing it, including metadata and any sensitive content.</li>
+    </ul>
+    <p>MINOAK can help with focused browser tasks. It is not a secure document vault, password manager, antivirus product or professional security service.</p>
+    <p><a href="/tools/">Browse all tools</a> or read <a href="/guides/pdf-privacy/">how browser-based PDF processing works</a>.</p>
   </div></section>
 </SiteLayout>
