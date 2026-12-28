@@ -72,6 +72,7 @@ const structuredData = JSON.stringify(
     <meta name="google-site-verification" content="lV5xsyjtyjuONBALa6pXfqkYJY5syzdBhp6jA_T_GNU" />
     {isPrimarySite && hasValidAdsenseClientId && <meta name="google-adsense-account" content={adsenseClientId} />}
     {canLoadAdsense && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`} crossorigin="anonymous"></script>}
+    {isPrimarySite && <script is:inline data-goatcounter="https://christianohms.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>}
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
     <link rel="icon" type="image/svg+xml" href={publicBasePath + 'favicon.svg'} />
