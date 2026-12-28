@@ -1,6 +1,7 @@
 ---
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import adsenseConfig from '../../adsense.config.json';
 import '../styles/global.css';
 
 interface Props {
@@ -30,7 +31,7 @@ const robotsContent = isPrimarySite && indexable ? 'index,follow,max-image-previ
 const isHomepage = routePath === '';
 const isPrivacyPage = routePath.replace(/\/+$/, '') === 'privacy';
 const isGuideArticle = routePath.startsWith('guides/') && routePath !== 'guides/';
-const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
+const adsenseClientId = adsenseConfig.publisherId.trim();
 const hasValidAdsenseClientId = /^ca-pub-\d{16}$/.test(adsenseClientId);
 const consentMessagePublished = import.meta.env.PUBLIC_ADSENSE_CONSENT_READY === 'true';
 const canLoadAdsense = isPrimarySite && isGuideArticle && !isPrivacyPage && hasValidAdsenseClientId && consentMessagePublished;
@@ -69,7 +70,7 @@ const structuredData = JSON.stringify(
     <meta name="theme-color" content="#f5f4ef" />
     <meta name="application-name" content="Minoak" />
     <meta name="google-site-verification" content="lV5xsyjtyjuONBALa6pXfqkYJY5syzdBhp6jA_T_GNU" />
-    {isPrimarySite && !isPrivacyPage && hasValidAdsenseClientId && <meta name="google-adsense-account" content={adsenseClientId} />}
+    {isPrimarySite && hasValidAdsenseClientId && <meta name="google-adsense-account" content={adsenseClientId} />}
     {canLoadAdsense && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`} crossorigin="anonymous"></script>}
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />

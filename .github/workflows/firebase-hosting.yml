@@ -34,7 +34,6 @@ jobs:
         run: npm run build
         env:
           SITE_TARGET: firebase
-          PUBLIC_ADSENSE_CLIENT_ID: ${{ vars.PUBLIC_ADSENSE_CLIENT_ID }}
           PUBLIC_ADSENSE_CONSENT_READY: ${{ vars.PUBLIC_ADSENSE_CONSENT_READY }}
 
       - name: Install Chromium

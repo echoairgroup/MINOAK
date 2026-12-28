@@ -34,8 +34,10 @@ function readTitle(html) {
 }
 
 async function assertAdSense(htmlFiles) {
-  const clientId = (process.env.PUBLIC_ADSENSE_CLIENT_ID ?? '').trim();
   const consentReady = process.env.PUBLIC_ADSENSE_CONSENT_READY === 'true';
+  const configPath = fileURLToPath(new URL('../adsense.config.json', import.meta.url));
+  const adsenseConfig = JSON.parse(await readFile(configPath, 'utf8'));
+  const publisherId = typeof adsenseConfig.publisherId === 'string' ? adsenseConfig.publisherId.trim() : '';
   const adsTxtPath = join(DIST, 'ads.txt');
   const adsTxtInfo = await stat(adsTxtPath).catch(() => null);
   const htmlEntries = await Promise.all(htmlFiles.map(async (path) => ({
@@ -48,37 +50,40 @@ async function assertAdSense(htmlFiles) {
 
   const forbiddenPrivacyMarkers = [
     'pagead2.googlesyndication.com',
-    'google-adsense-account',
     'fundingchoicesmessages.google.com',
   ];
   if (forbiddenPrivacyMarkers.some((marker) => privacyPage.html.includes(marker))) {
     throw new Error('The privacy policy page must not load AdSense or Funding Choices scripts.');
   }
 
-  if (TARGET !== 'firebase' || !clientId) {
+  if (TARGET !== 'firebase') {
     if (adsTxtInfo?.isFile()) {
-      throw new Error('An ads.txt file exists without an active Firebase AdSense configuration.');
+      throw new Error('The noindex GitHub Pages fallback must not publish the canonical ads.txt file.');
     }
-    if (htmlEntries.some(({ html }) => html.includes('pagead2.googlesyndication.com') || html.includes('google-adsense-account'))) {
-      throw new Error('AdSense code was generated without a configured publisher client ID.');
+    if (htmlEntries.some(({ html }) => html.includes('google-adsense-account') || html.includes('pagead2.googlesyndication.com'))) {
+      throw new Error('AdSense code must not be emitted on the GitHub Pages fallback.');
     }
     return;
   }
 
-  const publisherMatch = clientId.match(/^ca-pub-(\d{16})$/);
+  const publisherMatch = publisherId.match(/^ca-pub-(\\d{16})$/);
   if (!publisherMatch) {
-    throw new Error('PUBLIC_ADSENSE_CLIENT_ID must use the format ca-pub- followed by 16 digits.');
+    throw new Error('adsense.config.json must contain a publisherId in the format ca-pub- followed by 16 digits.');
   }
 
-  const homepage = htmlEntries.find((entry) => entry.path === 'index.html');
-  if (!homepage?.html.includes(`<meta name="google-adsense-account" content="${clientId}"`)) {
-    throw new Error('The Firebase homepage is missing its AdSense ownership-verification meta tag.');
-  }
-  if (!homepage.html.includes(`pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`)) {
-    throw new Error('The Firebase homepage is missing the configured AdSense loader.');
+  for (const { path, html } of htmlEntries) {
+    if (!html.includes(`<meta name="google-adsense-account" content="${publisherId}"`)) {
+      throw new Error('The AdSense ownership-verification meta tag is missing from ' + path + '.');
+    }
+
+    const shouldLoadAdsense = consentReady && path.startsWith('guides/') && path !== 'guides/index.html';
+    const hasLoader = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
+    if (hasLoader !== shouldLoadAdsense) {
+      throw new Error('Unexpected AdSense loader presence on ' + path + '. Only individual editorial guide articles should load it after consent is published.');
+    }
   }
 
-  const expectedAdsTxt = `google.com, ${publisherMatch[1] ? 'pub-' + publisherMatch[1] : ''}, DIRECT, f08c47fec0942fa0\n`;
+  const expectedAdsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\\n`;
   if (!adsTxtInfo?.isFile()) {
     throw new Error('The Firebase build is missing ads.txt for the configured publisher ID.');
   }
@@ -86,16 +91,7 @@ async function assertAdSense(htmlFiles) {
   if (actualAdsTxt !== expectedAdsTxt) {
     throw new Error('The generated ads.txt does not match the configured AdSense publisher ID.');
   }
-
-  for (const { path, html } of htmlEntries) {
-    const shouldLoadAdsense = consentReady && path.startsWith('guides/') && path !== 'guides/index.html';
-    const hasLoader = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
-    if (hasLoader !== shouldLoadAdsense) {
-      throw new Error('Unexpected AdSense loader presence on ' + path + '. Only individual editorial guide articles should load it.');
-    }
-  }
 }
-
 async function assertSitemap() {
   const indexPath = join(DIST, 'sitemap-index.xml');
   const indexInfo = await stat(indexPath).catch(() => null);

@@ -14,24 +14,22 @@ The GitHub Pages address is a noindex fallback and is not the monetisation site.
 
 Google requires AdSense publishers to be at least 18. When the site owner is under 18, a parent or guardian may sign up using their own Google Account; Google pays the adult responsible for the site. The adult must manage the account and remain responsible for the information submitted to Google.
 
-## 2. Add the publisher client ID to GitHub
+## 2. Publisher ID configuration
 
-After the adult account holder has an AdSense publisher ID, find the client ID that looks like `ca-pub-1234567890123456`.
+The publisher ID is stored in the public project configuration file `adsense.config.json`. It is a public publisher identifier, not a password or payment credential.
 
-In the GitHub repository:
+The Firebase build uses that single configuration value to:
 
-1. Open **Settings → Secrets and variables → Actions → Variables**.
-2. Add a repository variable named `PUBLIC_ADSENSE_CLIENT_ID`.
-3. Set its value to the exact `ca-pub-...` client ID from AdSense.
-4. Do not use a placeholder or someone else's publisher ID.
+- Add Google's `google-adsense-account` verification meta tag to every canonical page.
+- Generate the matching root-level `ads.txt` file.
 
-The ID is not a password. The workflow uses it for the public site-verification meta tag and to generate the matching root-level `ads.txt` file. At this stage the AdSense JavaScript stays disabled.
+Do not put account passwords, tax information, identity documents, bank details or private credentials in this file or in GitHub. The AdSense JavaScript remains disabled until the separate consent-ready setting is enabled.
 
 ## 3. Verify the site and publish European consent
 
-1. In the adult's AdSense account, open **Sites** and add `minoak-73d16.web.app`.
-2. Push the repository variable change or run the Firebase Hosting workflow manually so the verification meta tag and `ads.txt` are published.
-3. Return to AdSense and choose the meta-tag verification method, then verify ownership.
+1. In the AdSense account, open **Sites** and add `minoak-73d16.web.app`.
+2. The GitHub Actions deployment publishes the verification meta tag and `ads.txt` from `adsense.config.json`.
+3. In AdSense, select **Metatag** as the verification method and request verification. The tag is present on every canonical page.
 4. Check that the generated file is reachable at https://minoak-73d16.web.app/ads.txt.
 5. Open **Privacy & messaging** in AdSense.
 6. Create or manage the **European regulations** message for MINOAK, using https://minoak-73d16.web.app/privacy/ as the privacy policy URL.
@@ -70,15 +68,15 @@ No display ad units are currently configured. Enabling the publisher ID alone do
 
 ## 7. Deployment and verification
 
-The Firebase Hosting workflow reads both repository variables during its build. Its validation checks that:
+The Firebase Hosting workflow reads the publisher ID from `adsense.config.json` and the consent-ready switch from the repository variable. Its validation checks that:
 
-- The publisher client ID is correctly formatted.
+- The configured publisher client ID is correctly formatted.
 - The homepage contains the AdSense publisher ownership meta-tag when a valid publisher ID is configured.
 - The loader is limited to individual editorial guide articles, and is absent until the consent-ready flag is enabled.
 - The privacy policy page contains no AdSense or Funding Choices tag.
 - `ads.txt` exactly matches the configured publisher ID.
 
-If the publisher-ID variable is removed, the next build removes the AdSense tags and does not generate `ads.txt`. If the consent-ready variable is removed or is not exactly `true`, the publisher verification and `ads.txt` remain available but the AdSense JavaScript loader is not included.
+The publisher ID is managed in `adsense.config.json`. If `PUBLIC_ADSENSE_CONSENT_READY` is missing or is not exactly `true`, the publisher verification tag and `ads.txt` remain available but the AdSense JavaScript loader is not included.
 
 ## Official Google guidance
 
