@@ -32,7 +32,8 @@ const isPrivacyPage = routePath.replace(/\/+$/, '') === 'privacy';
 const hasEditorialContent = isHomepage || routePath.startsWith('guides/');
 const adsenseClientId = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
 const hasValidAdsenseClientId = /^ca-pub-\d{16}$/.test(adsenseClientId);
-const canLoadAdsense = isPrimarySite && hasEditorialContent && !isPrivacyPage && hasValidAdsenseClientId;
+const consentMessagePublished = import.meta.env.PUBLIC_ADSENSE_CONSENT_READY === 'true';
+const canLoadAdsense = isPrimarySite && hasEditorialContent && !isPrivacyPage && hasValidAdsenseClientId && consentMessagePublished;
 
 const pageStructuredData = {
   '@context': 'https://schema.org',

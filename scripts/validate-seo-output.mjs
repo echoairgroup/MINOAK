@@ -35,6 +35,7 @@ function readTitle(html) {
 
 async function assertAdSense(htmlFiles) {
   const clientId = (process.env.PUBLIC_ADSENSE_CLIENT_ID ?? '').trim();
+  const consentReady = process.env.PUBLIC_ADSENSE_CONSENT_READY === 'true';
   const adsTxtPath = join(DIST, 'ads.txt');
   const adsTxtInfo = await stat(adsTxtPath).catch(() => null);
   const htmlEntries = await Promise.all(htmlFiles.map(async (path) => ({
@@ -87,7 +88,7 @@ async function assertAdSense(htmlFiles) {
   }
 
   for (const { path, html } of htmlEntries) {
-    const shouldLoadAdsense = path === 'index.html' || path.startsWith('guides/');
+    const shouldLoadAdsense = consentReady && (path === 'index.html' || path.startsWith('guides/'));
     const hasLoader = html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
     if (hasLoader !== shouldLoadAdsense) {
       throw new Error('Unexpected AdSense loader presence on ' + path + '. Only the homepage and editorial guide pages should load it.');
