@@ -19,7 +19,7 @@ if (!publisherMatch) {
 }
 
 await mkdir(DIST, { recursive: true });
-const adsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\\n`;
+const adsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\n`;
 await writeFile(join(DIST, 'ads.txt'), adsTxt, 'utf8');
 
 console.log('Generated Firebase ads.txt for the configured AdSense publisher.');

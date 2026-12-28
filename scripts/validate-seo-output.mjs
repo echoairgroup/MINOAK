@@ -66,7 +66,7 @@ async function assertAdSense(htmlFiles) {
     return;
   }
 
-  const publisherMatch = publisherId.match(/^ca-pub-(\\d{16})$/);
+  const publisherMatch = publisherId.match(/^ca-pub-(\d{16})$/);
   if (!publisherMatch) {
     throw new Error('adsense.config.json must contain a publisherId in the format ca-pub- followed by 16 digits.');
   }
@@ -83,7 +83,7 @@ async function assertAdSense(htmlFiles) {
     }
   }
 
-  const expectedAdsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\\n`;
+  const expectedAdsTxt = `google.com, pub-${publisherMatch[1]}, DIRECT, f08c47fec0942fa0\n`;
   if (!adsTxtInfo?.isFile()) {
     throw new Error('The Firebase build is missing ads.txt for the configured publisher ID.');
   }
